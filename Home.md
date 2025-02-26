@@ -5359,8 +5359,7 @@ class Solution {
             }
             depth++;
         }
-        return depth;
-        
+        return depth;  
     }
 }
  
