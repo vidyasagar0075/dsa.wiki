@@ -1,0 +1,5366 @@
+
+                                    SORTING
+
+
+Selection sort:
+
+Companies :
+Microsoft,Medlife
+
+Input: arr[] = [4, 1, 3, 9, 7] 
+Output: [1, 3, 4, 7, 9]
+ Explanation: Maintain sorted (in bold) and unsorted subarrays. Select 1. Array becomes 1 4 3 9 7. Select 3. Array becomes 1 3 4 9 7. Select 4. Array becomes 1 3 4 9 7. Select 7. Array becomes 1 3 4 7 9. Select 9. Array becomes 1 3 4 7 9.
+Input: arr[] = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+ Output: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Input: arr[] = [38, 31, 20, 14, 30] 
+Output: [14, 20, 30, 31, 38]
+
+class Solution {
+    void selectionSort(int[] arr) {
+        int len = arr.length;
+        for(int i = 0;i<len-1;i++){
+            int min = i;
+            for(int j = i+1;j<len;j++){
+                if(arr[min] > arr[j]){
+                    min = j;
+                }
+            }
+            
+            int temp = arr[min];
+            arr[min] = arr[i];
+            arr[i] = temp;
+        }
+    }
+}
+
+Bubble sort:
+Companies:
+Microsoft,Wipro,SAP Labs,Cisco,Nagarro,redBus,Accenture,Huawei
+
+Examples :
+Input: arr[] = [4, 1, 3, 9, 7] 
+Output: [1, 3, 4, 7, 9]
+Input: arr[] = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1] 
+Output: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Input: arr[] = [1, 2, 3, 4, 5] 
+Output: [1, 2, 3, 4, 5]
+Explanation: An array that is already sorted should remain unchanged after applying bubble sort.
+
+Solution:
+// User function Template for Java
+
+class Solution {
+    // Function to sort the array using bubble sort algorithm.
+    public static void bubbleSort(int arr[]) {
+        int len = arr.length;
+        for(int i = len-2;i>=0;i--){
+            for(int j = i;j<len-1;j++){
+                if(arr[j] > arr[j+1]){
+                    int temp = arr[j+1];
+                    arr[j+1] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+        }
+    }
+}
+
+
+Insertion sort
+
+Companies:
+Microsoft,MAQ Software,Juniper Networks,Cisco,Accenture,Dell,Veritas,Grofers
+
+Input: arr[] = [4, 1, 3, 9, 7] 
+Output: [1, 3, 4, 7, 9]
+Explanation: The sorted array will be [1, 3, 4, 7, 9].
+Input: arr[] = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1] 
+Output: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Explanation: The sorted array will be [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].
+Input: arr[] = [4, 1, 9]
+ Output: [1, 4, 9]
+Explanation: The sorted array will be [1, 4, 9].
+
+
+class Solution {
+    // Please change the array in-place
+    public void insertionSort(int arr[]) {
+      int len = arr.length;
+      for(int i = 0;i<len;i++){
+          int j = i;
+          while(j>0 && arr[j-1] > arr[j]){
+              int temp = arr[j];
+              arr[j] = arr[j-1];
+              arr[j-1] = temp;
+              j--;
+          }
+      }
+    }
+}
+
+
+Merge Sort
+
+Companies:
+Paytm,Amazon,Microsoft,Snapdeal,Oracle,Goldman Sachs,Wipro,Qualcomm,BoomerangCommerce,Grofers,Target Corporation,Medlife
+
+Given an array arr[], its starting position l and its ending position r. Sort the array using the merge sort algorithm.
+Examples:
+Input: arr[] = [4, 1, 3, 9, 7] 
+Output: [1, 3, 4, 7, 9]
+Input: arr[] = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1] 
+Output: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Input: arr[] = [1, 3 , 2] 
+Output: [1, 2, 3] 
+Constraints: 1 <= arr.size() <= 105 1 <= arr[i] <= 105
+
+Solution:
+
+class Solution {
+    public static void merge(int[] arr,int low,int mid,int high){
+        
+        ArrayList<Integer> lst = new ArrayList<>();
+        
+        int left = low;
+        int right = mid+1;
+        
+        while(left <= mid && right <= high){
+            if(arr[left] <= arr[right]){
+                lst.add(arr[left]);
+                left++;
+            }
+            else{
+                lst.add(arr[right]);
+                right++;
+            }
+        }
+        
+        while(left <= mid){
+            lst.add(arr[left]);
+            left++;
+        }
+        while(right <= high){
+            lst.add(arr[right]);
+            right++;
+        }
+        for(int i = low;i<=high;i++){
+            arr[i] = lst.get(i - low);
+        }
+    }
+
+    void mergeSort(int arr[], int l, int r) {
+        
+        if(l >= r)  return;
+        
+        int len = arr.length;
+        int mid = (l + r) / 2;
+        
+        mergeSort(arr,l,mid);
+        mergeSort(arr,mid+1,r);
+        merge(arr,l,mid,r);
+    }
+}
+
+
+
+
+
+
+
+Pascals triangle
+118. Pascal's Triangle
+
+Easy
+
+Companies:
+Given an integer numRows, return the first numRows of Pascal's triangle.
+In Pascal's triangle, each number is the sum of the two numbers directly above it as shown:
+￼
+ 
+Example 1:
+Input: numRows = 5
+Output: [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]
+Example 2:
+Input: numRows = 1
+Output: [[1]]
+  companies:  Amazon ✯   Adobe ✯   Google ✯   Samsung ✯   Capgemini ✯   JPMorgan and Chase   Inca Infotech   ServiceNow   Mindtree   IBM (Phemesoft)   Apple   Grab   TCS   Microsoft   Goldman Sachs   Snapchat   Uber   Yahoo     solution:  class Solution {
+
+    public List<Integer> generateRow(int row){
+        List<Integer> temp = new ArrayList<>();
+        temp.add(1);
+        int ans = 1;
+        for(int i = 1;i<row;i++){
+            ans = ans * (row-i) / i;
+            temp.add(ans);
+        }
+        return temp;
+    }
+    public List<List<Integer>> generate(int numRows) {
+        List<List<Integer>> ret = new ArrayList<>();
+        for(int i = 1;i<=numRows;i++)
+            ret.add(generateRow(i));
+        
+
+        return ret;
+    }
+}
+
+
+
+
+31. Next Permutation
+
+Medium
+
+Companies:
+ Facebook ✯   Amazon ✯   Microsoft ✯   Adobe ✯   Apple ✯   JPMorgan and Chase   LinkedIn   Bloomberg   TikTok   Google   Yahoo   Uber   DoorDash   Rubrik   Walmart Labs   DE Shaw   ByteDance   Goldman Sachs   Grab   Zoho  
+
+
+A permutation of an array of integers is an arrangement of its members into a sequence or linear order.
+* For example, for arr = [1,2,3], the following are all the permutations of arr: [1,2,3], [1,3,2], [2, 1, 3], [2, 3, 1], [3,1,2], [3,2,1].
+The next permutation of an array of integers is the next lexicographically greater permutation of its integer. More formally, if all the permutations of the array are sorted in one container according to their lexicographical order, then the next permutation of that array is the permutation that follows it in the sorted container. If such arrangement is not possible, the array must be rearranged as the lowest possible order (i.e., sorted in ascending order).
+* For example, the next permutation of arr = [1,2,3] is [1,3,2].
+* Similarly, the next permutation of arr = [2,3,1] is [3,1,2].
+* While the next permutation of arr = [3,2,1] is [1,2,3] because [3,2,1] does not have a lexicographical larger rearrangement.
+Given an array of integers nums, find the next permutation of nums.
+The replacement must be in place and use only constant extra memory.
+ 
+Example 1:
+Input: nums = [1,2,3]
+Output: [1,3,2]
+Example 2:
+Input: nums = [3,2,1]
+Output: [1,2,3]
+Example 3:
+Input: nums = [1,1,5]
+Output: [1,5,1]
+  solution:
+
+class Solution {
+    public void nextPermutation(int[] nums) {
+        // first the array was given convert this to list
+
+        List<Integer> lst = new ArrayList<>(Arrays.stream(nums).boxed().toList());
+
+        int len = lst.size();
+        int ind = -1;
+        for(int i = len-2;i>=0;i--){
+            if(lst.get(i) < lst.get(i+1)){
+                ind = i;
+                break;
+            }
+        }
+        if(ind == -1){
+            Collections.reverse(lst);
+            
+        }
+        else{
+        for(int i = len-1;i>ind;i--){
+            if(lst.get(i) > lst.get(ind)){
+                int temp = lst.get(i);
+                lst.set(i,lst.get(ind));
+                lst.set(ind,temp);
+                break;
+            }
+        }
+
+        List<Integer> subLst = lst.subList(ind+1,len);
+        Collections.reverse(subLst);
+        }
+
+        for(int i = 0;i<len;i++){
+            nums[i] = lst.get(i);
+        }
+        
+        
+    }
+}
+
+
+53. Maximum Subarray
+
+Medium
+
+Companies: 
+
+ LinkedIn ✯   Amazon ✯   Apple ✯   Microsoft ✯   Adobe ✯   Google   Facebook   Cisco   JPMorgan   Shopee   Bloomberg   Uber   VMware   Oracle   Salesforce   ByteDance   Docusign   Samsung   Goldman Sachs   ServiceNow   Walmart Global Tech   PayTM   Infosys  
+
+
+Given an integer array nums, find the 
+subarray
+
+ with the largest sum, and return its sum.
+
+ 
+Example 1:
+Input: nums = [-2,1,-3,4,-1,2,1,-5,4]
+Output: 6
+Explanation: The subarray [4,-1,2,1] has the largest sum 6.
+Example 2:
+Input: nums = [1]
+Output: 1
+Explanation: The subarray [1] has the largest sum 1.
+Example 3:
+Input: nums = [5,4,-1,7,8]
+Output: 23
+Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
+
+Solution:
+
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int sum = 0;
+        int max =Integer.MIN_VALUE;
+
+        for(int i = 0;i<nums.length;i++){
+            sum += nums[i];
+            max = Math.max(sum,max);
+
+            if(sum <0)
+                sum = 0;
+        }
+        return max;
+    }
+}
+
+
+
+75. Sort Colors
+
+Medium
+
+
+Companies:
+ Microsoft ✯   Amazon ✯   VMware ✯   Adobe ✯   Salesforce ✯   Nvidia   	Grab   Uber   Facebook   Intel  
+
+Hint
+Given an array nums with n objects colored red, white, or blue, sort them in-place so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
+We will use the integers 0, 1, and 2 to represent the color red, white, and blue, respectively.
+You must solve this problem without using the library's sort function.
+ 
+Example 1:
+Input: nums = [2,0,2,1,1,0]
+Output: [0,0,1,1,2,2]
+Example 2:
+Input: nums = [2,0,1]
+Output: [0,1,2]
+ 
+Constraints:
+* n == nums.length
+* 1 <= n <= 300
+* nums[i] is either 0, 1, or 2.
+
+Solution:
+
+class Solution {
+    public void sortColors(int[] nums) {
+        int len = nums.length;
+        int cnt1 = 0,cnt2 = 0,cnt3 = 0;
+
+        for(int i =0;i< nums.length;i++){
+            if(nums[i] == 0)
+                cnt1++;
+            else if(nums[i] == 1)
+                cnt2++;
+            else if(nums[i] == 2)
+                cnt3++;
+            
+        }
+
+        for(int i = 0;i<cnt1;i++)
+            nums[i] = 0;
+
+        for(int i = cnt1;i<cnt1+cnt2;i++)
+            nums[i] = 1;
+        for(int i = cnt1+cnt2;i<len;i++)
+            nums[i] = 2;
+        
+    }
+}
+
+
+
+121. Best Time to Buy and Sell Stock
+Solved
+
+Easy
+
+Companies : 
+ Amazon ✯   Facebook ✯   Microsoft ✯   Bloomberg ✯   Google ✯   Goldman Sachs   Adobe   Apple   Uber   Expedia   Oracle   Capital One   JPMorgan   Walmart Global Tech   ByteDance   Paypal   VMware   eBay   Cisco   Salesforce   Atlassian   ServiceNow   Visa   Docusign   Alation   tcs   tiktok   Zoho   Netflix   Zoom   GEICO  
+
+
+
+You are given an array prices where prices[i] is the price of a given stock on the ith day.
+You want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.
+Return the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.
+ 
+Example 1:
+Input: prices = [7,1,5,3,6,4]
+Output: 5
+Explanation: Buy on day 2 (price = 1) and sell on day 5 (price = 6), profit = 6-1 = 5.
+Note that buying on day 2 and selling on day 1 is not allowed because you must buy before you sell.
+Example 2:
+Input: prices = [7,6,4,3,1]
+Output: 0
+Explanation: In this case, no transactions are done and the max profit = 0.
+
+
+Solution:
+
+class Solution {
+    public int maxProfit(int[] prices) {
+
+        int len = prices.length,min = prices[0],profit = 0;
+        for(int i = 1;i<len;i++){
+            
+            int cost = prices[i] - min;
+            profit= Math.max(cost,profit);
+            min = Math.min(min,prices[i]);
+            
+        }
+        return profit;
+    }
+}
+
+
+
+48. Rotate Image
+
+Medium
+
+Companies:
+
+ Cisco ✯   Facebook ✯   Microsoft ✯   Amazon ✯   Apple ✯   Adobe   				Google   Bloomberg   Rubrik   Uber  
+
+You are given an n x n 2D matrix representing an image, rotate the image by 90 degrees (clockwise).
+You have to rotate the image in-place, which means you have to modify the input 2D matrix directly. DO NOT allocate another 2D matrix and do the rotation.
+ 
+Example 1:
+￼
+Input: matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [[7,4,1],[8,5,2],[9,6,3]]
+Example 2:
+￼
+Input: matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]
+Output: [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]
+
+
+Solution:
+
+class Solution {
+    public void rotate(int[][] matrix) {
+        int rowL = matrix.length;
+        int colL = matrix[0].length;
+
+        for(int i = 0;i<rowL;i++){
+            for(int j = i+1;j<colL;j++){
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[j][i];
+                matrix[j][i] = temp;
+            }
+        }
+
+        for(int i = 0;i<rowL;i++){
+            for(int j = 0;j<colL/2;j++){
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[i][colL-1-j];
+                matrix[i][colL-1-j] = temp;
+            }
+        }
+        
+    }
+}
+
+
+
+56. Merge Intervals
+
+Medium
+
+Topics
+
+Companies:
+
+ Facebook ✯   Amazon ✯   Google ✯   Bloomberg ✯   Salesforce ✯   Apple   Microsoft   Uber   Adobe   IBM   LinkedIn   Snapchat   Walmart Global Tech   VMware   Oracle   Yandex   Shopee   Twitter   Cisco   Intuit   Nvidia   Morgan Stanley   ByteDance   tiktok   GEICO  
+
+
+Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.
+ 
+Example 1:
+Input: intervals = [[1,3],[2,6],[8,10],[15,18]]
+Output: [[1,6],[8,10],[15,18]]
+Explanation: Since intervals [1,3] and [2,6] overlap, merge them into [1,6].
+Example 2:
+Input: intervals = [[1,4],[4,5]]
+Output: [[1,5]]
+Explanation: Intervals [1,4] and [4,5] are considered overlapping.
+
+
+Solution:
+
+class Solution {
+    public int[][] merge(int[][] intervals) {
+        int len = intervals.length;
+        List<int[]> ret = new ArrayList<>();
+
+        if(len == 0) return ret.toArray(new int[0][]);
+
+        Arrays.sort(intervals,(a,b)->{
+            return a[0] - b[0];
+        });
+
+        int start = intervals[0][0];
+        int end = intervals[0][1];
+
+        for(int[] it : intervals){
+            if(it[0] <= end){
+                end = Math.max(end,it[1]);
+            }
+            else{
+                ret.add(new int[]{start,end});
+                start = it[0];
+                end = it[1];
+            }
+        }
+        ret.add(new int[]{start,end});
+        return ret.toArray(new int[ret.size()][]);
+    }
+}
+
+
+Companies:
+Payu,Adobe
+
+You are given an array arr of positive integers. Your task is to find all the leaders in the array. An element is considered a leader if it is greater than or equal to all elements to its right. The rightmost element is always a leader.
+Examples:
+Input: arr = [16, 17, 4, 3, 5, 2] 
+Output: [17, 5, 2] 
+Explanation: Note that there is nothing greater on the right side of 17, 5 and, 2.
+
+Input: arr = [10, 4, 2, 4, 1]
+ Output: [10, 4, 4, 1]
+Explanation: Note that both of the 4s are in output, as to be a leader an equal element is also allowed on the right. side
+
+Input: arr = [5, 10, 20, 40]
+Output: [40]
+Explanation: When an array is sorted in increasing order, only the rightmost element is leader.
+
+Input: arr = [30, 10, 10, 5]
+Output: [30, 10, 10, 5]
+Explanation: When an array is sorted in non-increasing order, all elements are leaders.
+
+Constraints: 1 <= arr.size() <= 106 0 <= arr[i] <= 106
+
+
+Solutions:
+
+class Solution {
+    static ArrayList<Integer> leaders(int arr[]) {
+        int len = arr.length;
+        ArrayList<Integer> ans = new ArrayList<>();
+        int max = arr[len-1];
+        ans.add(max);
+        for(int i = len-2;i>= 0;i--){
+           if(arr[i] >= max){
+               ans.add(arr[i]);
+               max = arr[i];
+            }
+        }
+        Collections.sort(ans,Collections.reverseOrder());
+        return ans;
+    }
+}
+
+
+
+Longest Consecutive Subsequence
+
+Difficulty: Medium
+
+Companies:
+Amazon,Microsoft,Walmart
+
+Given an array arr[] of non-negative integers. Find the length of the longest sub-sequence such that elements in the subsequence are consecutive integers, the consecutive numbers can be in any order.
+Examples:
+Input: arr[] = [2, 6, 1, 9, 4, 5, 3] 
+Output: 6 
+Explanation: The consecutive numbers here are 1, 2, 3, 4, 5, 6. These 6 numbers form the longest consecutive subsquence.
+
+Input: arr[] = [1, 9, 3, 10, 4, 20, 2] 
+Output: 4 
+Explanation: 1, 2, 3, 4 is the longest consecutive subsequence.
+
+Input: arr[] = [15, 13, 12, 14, 11, 10, 9] 
+Output: 7 
+Explanation: The longest consecutive subsequence is 9, 10, 11, 12, 13, 14, 15, which has a length of 7.
+
+Constraints: 1 <= arr.size() <= 105 0 <= arr[i] <= 105
+Try more examples
+
+
+Solution:
+
+class Solution {
+
+    // Function to return length of longest subsequence of consecutive integers.
+    public int findLongestConseqSubseq(int[] arr) {
+        int len = arr.length;
+        int min = Integer.MAX_VALUE;
+        int longest = 1;
+        
+        Set<Integer> st = new HashSet<>();
+        
+        for(int i = 0;i<len;i++){
+            st.add(arr[i]);
+        }
+        
+        for(int val : arr){
+            if(!st.contains(val-1)){
+                int count = 1;
+                int x = val;
+                while(st.contains(x + 1)){
+                    x = x +1;
+                    count = count +1;
+                }
+                longest = Math.max(count,longest);
+            }
+        }
+        
+        return longest;
+    }
+}
+
+
+
+
+15. 3Sum
+
+Medium
+
+Companies:
+ Amazon ✯   Facebook ✯   Microsoft ✯   Apple ✯   Adobe ✯   Google   Walmart Global Tech   Bloomberg   Uber   Qualtrics   Yahoo   Goldman Sachs   tiktok   Salesforce   VMware   ByteDance   Morgan Stanley   Cisco   Oracle   Tesla   American Express   Infosys  
+
+Hint
+Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.
+Notice that the solution set must not contain duplicate triplets.
+ 
+Example 1:
+Input: nums = [-1,0,1,2,-1,-4]
+Output: [[-1,-1,2],[-1,0,1]]
+Explanation: 
+nums[0] + nums[1] + nums[2] = (-1) + 0 + 1 = 0.
+nums[1] + nums[2] + nums[4] = 0 + 1 + (-1) = 0.
+nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0.
+The distinct triplets are [-1,0,1] and [-1,-1,2].
+Notice that the order of the output and the order of the triplets does not matter.
+Example 2:
+Input: nums = [0,1,1]
+Output: []
+Explanation: The only possible triplet does not sum up to 0.
+Example 3:
+Input: nums = [0,0,0]
+Output: [[0,0,0]]
+Explanation: The only possible triplet sums up to 0.
+ 
+Constraints:
+* 3 <= nums.length <= 3000
+* -105 <= nums[i] <= 105
+
+
+Solution:
+
+class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+        int len = nums.length;
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(nums);
+        for(int i = 0;i<len;i++){
+            
+            if(i != 0 && nums[i] == nums[i-1])
+                continue;
+
+            int j = i+1,k = len-1;
+
+            while(j < k){
+                int sum = nums[i] + nums[j] + nums[k];
+                if(sum < 0)
+                    j++;
+                else if(sum > 0)
+                    k--;
+                else{
+                    List<Integer> temp = Arrays.asList(nums[i],nums[j],nums[k]);
+                    ans.add(temp);
+                    j++;
+                    k--;
+                    while(j < k && nums[j] == nums[j-1]) j++;
+                    while(j < k && nums[k] == nums[k+1]) k--;
+                }  
+            }
+        }
+        return ans;
+    }
+}
+
+
+
+18. 4Sum
+
+Medium
+
+Companies:
+ Amazon ✯   Facebook ✯   Apple ✯   Microsoft ✯   Adobe ✯   Google   Yahoo   Infosys   LinkedIn  
+
+Given an array nums of n integers, return an array of all the unique quadruplets [nums[a], nums[b], nums[c], nums[d]] such that:
+* 0 <= a, b, c, d < n
+* a, b, c, and d are distinct.
+* nums[a] + nums[b] + nums[c] + nums[d] == target
+You may return the answer in any order.
+ 
+Example 1:
+Input: nums = [1,0,-1,0,-2,2], target = 0
+Output: [[-2,-1,1,2],[-2,0,0,2],[-1,0,0,1]]
+Example 2:
+Input: nums = [2,2,2,2,2], target = 8
+Output: [[2,2,2,2]]
+ 
+Constraints:
+* 1 <= nums.length <= 200
+* -109 <= nums[i] <= 109
+* -109 <= target <= 109
+
+Solution:
+
+class Solution {
+    public List<List<Integer>> fourSum(int[] nums, int target) {
+        int len = nums.length;
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(nums);
+
+        for(int i = 0;i<len-3;i++){    
+            if(i != 0 && nums[i] == nums[i-1])
+                continue;
+            for(int j = i+1;j<len-2;j++){
+                if(j > i+1 && nums[j] == nums[j-1])
+                    continue;
+
+                int k = j+1;
+                int l = len-1;
+                
+                while(k<l){
+                    long sum = (long)nums[i] + nums[j] + nums[k] + nums[l];
+                    if(sum == target){
+                        List<Integer> temp = Arrays.asList(nums[i],nums[j],nums[k],nums[l]);
+                        ans.add(temp);
+                        k++;
+                        l--;
+                        while(k<l && nums[k] == nums[k-1]) k++;
+                        while(k<l && nums[l] == nums[l+1]) l--;
+                    }
+                    else if(sum < target)
+                        k++;
+                    else
+                        l--; 
+                }
+            }
+        }
+        return ans;
+    }
+}
+
+
+
+Largest subarray with 0 sum
+
+Difficulty: Medium
+
+Given an array arr containing both positive and negative integers, the task is to compute the length of the largest subarray that has a sum of 0.
+Examples:
+Input: arr[] = [15, -2, 2, -8, 1, 7, 10, 23] 
+Output: 5 
+Explanation: The largest subarray with a sum of 0 is [-2, 2, -8, 1, 7].
+
+Input: arr[] = [2, 10, 4]
+Output: 0
+Explanation: There is no subarray with a sum of 0.
+
+Input: arr[] = [1, 0, -4, 3, 1, 0] 
+Output: 5 
+Explanation: The subarray is [0, -4, 3, 1, 0].
+
+Constraints: 1 ≤ arr.size() ≤ 106 −103 ≤ arr[i] ≤ 103, for each valid i
+Try more examples
+
+Company Tags
+Amazon,Microsoft,MakeMyTrip
+
+class Solution {
+    int maxLen(int arr[]) {
+        int len = arr.length;
+        int max = 0,sum =0;
+        HashMap<Integer,Integer> map = new HashMap<>();
+        
+        for(int i = 0;i<len;i++){
+            sum += arr[i];
+            if(sum == 0)
+                max = i + 1;
+            else{
+                if(map.get(sum) != null){
+                    max = Math.max(i - map.get(sum),max);
+                }
+                else{
+                    map.put(sum,i);
+                }
+            }
+        }
+        return max;
+    }
+}
+
+
+2965. Find Missing and Repeated Values
+
+Easy
+
+Companies: No data as of now
+
+You are given a 0-indexed 2D integer matrix grid of size n * n with values in the range [1, n2]. Each integer appears exactly once except a which appears twice and b which is missing. The task is to find the repeating and missing numbers a and b.
+Return a 0-indexed integer array ans of size 2 where ans[0] equals to a and ans[1] equals to b.
+ 
+Example 1:
+Input: grid = [[1,3],[2,2]]
+Output: [2,4]
+Explanation: Number 2 is repeated and number 4 is missing so the answer is [2,4].
+Example 2:
+Input: grid = [[9,1,7],[8,9,2],[3,4,6]]
+Output: [9,5]
+Explanation: Number 9 is repeated and number 5 is missing so the answer is [9,5].
+ 
+Constraints:
+* 2 <= n == grid.length == grid[i].length <= 50
+* 1 <= grid[i][j] <= n * n
+* For all x that 1 <= x <= n * n there is exactly one x that is not equal to any of the grid members.
+* For all x that 1 <= x <= n * n there is exactly one x that is equal to exactly two of the grid members.
+* For all x that 1 <= x <= n * n except two of them there is exatly one pair of i, j that 0 <= i, j <= n - 1 and grid[i][j] == x.
+
+
+Solution:
+class Solution {
+    public int[] findMissingAndRepeatedValues(int[][] grid) {
+
+        int totEle = grid.length*grid[0].length;
+        int tot = totEle*(totEle+1) / 2;
+        HashSet<Integer> vis = new HashSet<>();
+        int missing= -1,repeated = 0,sum = 0;
+
+        for(int[] row : grid){
+            for(int ele : row){
+                if(vis.contains(ele)){
+                    repeated = ele;
+                }
+                else{
+                    vis.add(ele);
+                }
+                sum += ele;
+            }
+        }
+        missing = tot - (sum - repeated);
+        return new int[] {repeated,missing};
+        
+    }
+}
+
+
+152. Maximum Product Subarray
+
+Medium
+
+Companies:
+LinkedIn ✯   Amazon ✯   Microsoft ✯   Bloomberg ✯   Infosys ✯   Google   Adobe  
+
+Given an integer array nums, find a 
+subarray
+
+ that has the largest product, and return the product.
+
+The test cases are generated so that the answer will fit in a 32-bit integer.
+ 
+Example 1:
+Input: nums = [2,3,-2,4]
+Output: 6
+Explanation: [2,3] has the largest product 6.
+Example 2:
+Input: nums = [-2,0,-1]
+Output: 0
+Explanation: The result cannot be 2, because [-2,-1] is not a subarray.
+ 
+Constraints:
+* 1 <= nums.length <= 2 * 104
+* -10 <= nums[i] <= 10
+* The product of any subarray of nums is guaranteed to fit in a 32-bit integer.
+
+Solution:
+
+class Solution {
+    public int maxProduct(int[] nums) {
+        int len = nums.length;
+        if(len == 1) return nums[0];
+        int max = Integer.MIN_VALUE,prefix = 1,suffix = 1;
+        for(int i = 0;i<len;i++){
+            prefix = prefix * nums[i];
+            suffix = suffix * nums[len-i-1];
+            max = Math.max(max,Math.max(prefix,suffix)); 
+            if(prefix == 0) prefix = 1;
+            if(suffix == 0) suffix = 1;
+        }
+        return max;
+    }
+}
+
+
+                                   BINARY SEARCH
+
+704. Binary Search
+
+Easy
+
+Companies:
+ Amazon ✯   Apple ✯   Google ✯   Microsoft ✯   Bloomberg ✯   Adobe   Facebook   Uber   Yahoo  
+
+Given an array of integers nums which is sorted in ascending order, and an integer target, write a function to search target in nums. If target exists, then return its index. Otherwise, return -1.
+You must write an algorithm with O(log n) runtime complexity.
+ 
+Example 1:
+Input: nums = [-1,0,3,5,9,12], target = 9
+Output: 4
+Explanation: 9 exists in nums and its index is 4
+Example 2:
+Input: nums = [-1,0,3,5,9,12], target = 2
+Output: -1
+Explanation: 2 does not exist in nums so return -1
+ 
+Constraints:
+* 1 <= nums.length <= 104
+* -104 < nums[i], target < 104
+* All the integers in nums are unique.
+* nums is sorted in ascending order.
+
+
+Solution:
+class Solution {
+    public int search(int[] nums, int target) {
+        int len = nums.length;
+        int low = 0,high = len-1;
+        while(low <= high){
+            int mid = (high + low) / 2;
+            if(target == nums[mid])
+                return mid;
+            else if(target > nums[mid])
+                low = mid +1;
+            else
+                high = mid -1;
+        }
+
+        return -1;
+        
+    }
+}
+
+
+Floor in a Sorted Array
+
+
+Given a sorted array arr[] (with unique elements) and an integer k, find the index (0-based) of the largest element in arr[] that is less than or equal to k. This element is called the "floor" of k. If such an element does not exist, return -1.
+Examples
+Input: arr[] = [1, 2, 8, 10, 11, 12, 19], k = 0
+Output: -1 
+Explanation: No element less than 0 is found. So output is -1.
+Input: arr[] = [1, 2, 8, 10, 11, 12, 19], k = 5 
+Output: 1 
+Explanation: Largest Number less than 5 is 2 , whose index is 1.
+Input: arr[] = [1, 2, 8], k = 1 
+Output: 0 
+Explanation: Largest Number less than or equal to 1 is 1 , whose index is 0.
+Constraints: 1 ≤ arr.size() ≤ 106 1 ≤ arr[i] ≤ 106 0 ≤ k ≤ arr[n-1]
+
+Companies:
+Amazon
+
+Solution:  class Solution {
+    static int findFloor(int[] arr, int k) {
+        int len = arr.length;
+        int low = 0,high = len -1;
+        int ind = -1;
+        while(low <= high){
+            int mid = (high + low) / 2;
+               
+            if(arr[mid] <= k){
+                low = mid +1;
+                ind = mid;
+            }
+            else{
+                high = mid-1;
+            }          
+        }
+        return ind;
+    }
+}
+
+
+Given an unsorted array arr[] of integers and an integer x, find the floor and ceiling of x in arr[].
+Floor of x is the largest element which is smaller than or equal to x. Floor of x doesn’t exist if x is smaller than smallest element of arr[]. Ceil of x is the smallest element which is greater than or equal to x. Ceil of x doesn’t exist if x is greater than greatest element of arr[].
+Return an array of integers denoting the [floor, ceil]. Return -1 for floor or ceiling if the floor or ceiling is not present.
+Examples:
+Input: x = 7 , arr[] = [5, 6, 8, 9, 6, 5, 5, 6] 
+Output: 6, 8 
+Explanation: Floor of 7 is 6 and ceil of 7 is 8.
+
+Input: x = 10 , arr[] = [5, 6, 8, 8, 6, 5, 5, 6] 
+Output: 8, -1 
+Explanation: Floor of 10 is 8 but ceil of 10 is not possible.
+
+Expected Time Complexity: O(n) Expected Auxiliary Space: O(1)
+Constraints : 1 ≤ arr.size ≤ 105 1 ≤ arr[i], x ≤ 106
+
+Companies:
+Not asked yet
+
+Solution:
+class Solution {
+    public int[] getFloorAndCeil(int x, int[] arr) {
+        int len = arr.length;
+        Arrays.sort(arr);
+        int floor= -1,ceil = -1;
+        int low = 0,high = len-1;
+        while(low <= high){
+            int mid = (high + low) /2;
+            
+                if(arr[mid] == x){
+                    floor = arr[mid];
+                    ceil = arr[mid];
+                    break;
+                }
+                else if(arr[mid] < x){
+                    floor = arr[mid];
+                    low = mid + 1;
+                }
+                else{
+                    ceil = arr[mid];
+                    high = mid -1;
+                }
+
+        }
+    
+        return new int[] {floor,ceil};
+    }
+}
+
+
+
+35. Search Insert Position
+
+
+Companies:
+ Amazon ✯   Apple ✯   Adobe ✯   Google ✯   Bloomberg ✯   Uber   Facebook   VMware   tiktok  
+
+Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order.
+You must write an algorithm with O(log n) runtime complexity.
+ 
+Example 1:
+Input: nums = [1,3,5,6], target = 5
+Output: 2
+Example 2:
+Input: nums = [1,3,5,6], target = 2
+Output: 1
+Example 3:
+Input: nums = [1,3,5,6], target = 7
+Output: 4
+ 
+Constraints:
+* 1 <= nums.length <= 104
+* -104 <= nums[i] <= 104
+* nums contains distinct values sorted in ascending order.
+* -104 <= target <= 104
+
+
+Solution:
+class Solution {
+    public int searchInsert(int[] nums, int target) {
+        int len = nums.length;
+        int low = 0,high = len-1,least = len;
+        while(low <= high){
+            int mid = (low + high) / 2;
+            if(nums[mid] >= target) {
+                least = mid;
+                high = mid-1;
+            }
+            else{
+                low = mid+1;
+            }
+        }
+        return least;
+    }
+}
+
+
+
+34. Find First and Last Position of Element in Sorted Array
+
+Medium
+
+Companies:
+ Amazon ✯   Bloomberg ✯   ByteDance ✯   Facebook ✯   Google ✯   Microsoft   Oracle   Uber   LinkedIn   Goldman Sachs   Adobe   Wipro   Amadeus Software   Ion Trading   Verifone   VMWare   Airtel   Qualys   Apptad Inc.  
+
+Given an array of integers nums sorted in non-decreasing order, find the starting and ending position of a given target value.
+If target is not found in the array, return [-1, -1].
+You must write an algorithm with O(log n) runtime complexity.
+ 
+Example 1:
+Input: nums = [5,7,7,8,8,10], target = 8
+Output: [3,4]
+Example 2:
+Input: nums = [5,7,7,8,8,10], target = 6
+Output: [-1,-1]
+Example 3:
+Input: nums = [], target = 0
+Output: [-1,-1]
+ 
+Constraints:
+* 0 <= nums.length <= 105
+* -109 <= nums[i] <= 109
+* nums is a non-decreasing array.
+* -109 <= target <= 109
+
+Solution:
+class Solution {
+    public int findFirstOcc(int[] nums,int target){
+        int len = nums.length;
+        int low = 0,high = len-1;
+        int first  = -1;
+        while(low <= high){
+            int mid = (low + high) / 2;
+            if(nums[mid]== target){
+                first = mid;
+                high = mid -1;
+            }
+            else if(nums[mid] < target){
+                low = mid +1;
+            }
+            else
+                high = mid -1;
+            
+        }
+        return first;
+    }
+
+    public int findLastOcc(int[] nums,int target){
+        int len = nums.length;
+        int low = 0,high = len-1;
+        int last  = -1;
+        while(low <= high){
+            int mid = (low + high) / 2;
+            if(nums[mid]== target){
+                last = mid;
+                low = mid +1;
+            }
+            else if(nums[mid] < target){
+                low = mid +1;
+            }
+            else
+                high = mid -1;
+            
+        }
+        return last;
+    }
+
+    public int[] searchRange(int[] nums, int target) {
+        int first = findFirstOcc(nums,target);
+        if(first == -1) return new int[]{-1,-1};     
+        int second = findLastOcc(nums,target);
+
+        return new int[]{first,second};
+    }
+} 
+
+
+
+
+33. Search in Rotated Sorted Array
+
+Medium
+
+Companies:
+ Amazon ✯   Paytm ✯   Flipkart ✯   Snapdeal ✯   DE Shaw ✯   FactSet   Hike   MakeMyTrip   Intuit   BankBazaar   Times Internet   Facebook   tcs   Disney+ Hotstar   Qualcomm   Siemens   Optum   PhonePe   OYO   Arcesium   ZS Associates   Paytm   Park+   Microsoft   Freecharge   Travclan   Spinny   NCR Corporation   JPMorgan   Proteum   Freshworks   Cognizant   PayPal   SAP Labs   LinkedIn   Expedia   American Express   Innovacer   Informatica   Grab   Curefit   Capgemini   Accenture   Cisco   ShareChat   Apple   Delhivery   Eaton   Kempston Global   Groupon   Redbus   Qualys   ION Trading   InMobi   Practo   Maersk   Bloomberg   Airtel   Rippling   MindTree   Samsung   Sigmoid   Prystin Care   EagleView India   HashedIn   Nagarro   Adobe   Interics Tech   Citicorp   Traveloka   Vimana Aerotech   Navi Technologies   Veridic Private Limited   ByteDance   Alibaba   Tencent   Twitch   Yahoo   Yandex   Zillow   Zulily   Walmart Global Tech   Oracle   tiktok   VMware   Google   Visa   ServiceNow   Expedia   Nvidia   Salesforce   Goldman Sachs   Morgan Stanley   Splunk  
+
+
+There is an integer array nums sorted in ascending order (with distinct values).
+Prior to being passed to your function, nums is possibly rotated at an unknown pivot index k (1 <= k < nums.length) such that the resulting array is [nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]] (0-indexed). For example, [0,1,2,4,5,6,7] might be rotated at pivot index 3 and become [4,5,6,7,0,1,2].
+Given the array nums after the possible rotation and an integer target, return the index of target if it is in nums, or -1 if it is not in nums.
+You must write an algorithm with O(log n) runtime complexity.
+ 
+Example 1:
+Input: nums = [4,5,6,7,0,1,2], target = 0
+Output: 4
+Example 2:
+Input: nums = [4,5,6,7,0,1,2], target = 3
+Output: -1
+Example 3:
+Input: nums = [1], target = 0
+Output: -1
+ 
+Constraints:
+* 1 <= nums.length <= 5000
+* -104 <= nums[i] <= 104
+* All values of nums are unique.
+* nums is an ascending array that is possibly rotated.
+* -104 <= target <= 104
+
+
+Solution:
+class Solution {
+    public int search(int[] nums, int target) {
+        int len = nums.length;
+        int low = 0,high = len-1;
+        while(low <= high){
+            int mid = (high + low)/2;
+            if(nums[mid] == target) return mid;
+
+            if(nums[low] <= nums[mid]){
+                if(target >= nums[low] && target <= nums[mid]){
+                    high = mid -1;
+                }
+                else
+                    low = mid +1;
+            }
+            else{
+
+                if(target >= nums[mid] && target <= nums[high]){
+                    low = mid +1;
+                }
+                else
+                    high = mid -1;
+            }
+        }
+        return -1;  
+    }
+}
+
+
+
+81. Search in Rotated Sorted Array II
+
+Medium
+
+Companies:
+ Amazon ✯   Apple ✯   LinkedIn ✯   Adobe ✯   Facebook ✯  
+
+There is an integer array nums sorted in non-decreasing order (not necessarily with distinct values).
+Before being passed to your function, nums is rotated at an unknown pivot index k (0 <= k < nums.length) such that the resulting array is [nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]] (0-indexed). For example, [0,1,2,4,4,4,5,6,6,7] might be rotated at pivot index 5 and become [4,5,6,6,7,0,1,2,4,4].
+Given the array nums after the rotation and an integer target, return true if target is in nums, or false if it is not in nums.
+You must decrease the overall operation steps as much as possible.
+ 
+Example 1:
+Input: nums = [2,5,6,0,0,1,2], target = 0
+Output: true
+Example 2:
+Input: nums = [2,5,6,0,0,1,2], target = 3
+Output: false
+ 
+Constraints:
+* 1 <= nums.length <= 5000
+* -104 <= nums[i] <= 104
+* nums is guaranteed to be rotated at some pivot.
+* -104 <= target <= 104
+
+Solution:
+
+class Solution {
+    public boolean search(int[] nums, int target) {
+        int len = nums.length;
+        int low = 0,high = len-1;
+        while(low <= high){
+            int mid = (low + high)/2;
+            if(nums[mid] == target) return true;
+
+            if(nums[low] == nums[mid] && nums[mid] == nums[high]){
+                low = low +1;
+                high= high -1;
+                continue;
+            }
+
+            if(nums[low] <= nums[mid]){
+                if(target >= nums[low] && target <= nums[mid]){
+                    high = mid -1;
+                }
+                else
+                    low = mid +1;
+            }
+            else{
+                if(target >= nums[mid] && target <= nums[high]){
+                    low = mid +1;
+                }
+                else
+                    high = mid -1;
+            }
+        }
+        return false;   
+    }
+}
+
+
+153. Find Minimum in Rotated Sorted Array
+
+Medium
+
+Companies:
+Amazon ✯   Facebook ✯   Microsoft ✯   Adobe ✯   Goldman Sachs ✯   Uber   Oracle  
+
+Hint
+Suppose an array of length n sorted in ascending order is rotated between 1 and n times. For example, the array nums = [0,1,2,4,5,6,7] might become:
+* [4,5,6,7,0,1,2] if it was rotated 4 times.
+* [0,1,2,4,5,6,7] if it was rotated 7 times.
+Notice that rotating an array [a[0], a[1], a[2], ..., a[n-1]] 1 time results in the array [a[n-1], a[0], a[1], a[2], ..., a[n-2]].
+Given the sorted rotated array nums of unique elements, return the minimum element of this array.
+You must write an algorithm that runs in O(log n) time.
+ 
+Example 1:
+Input: nums = [3,4,5,1,2]
+Output: 1
+Explanation: The original array was [1,2,3,4,5] rotated 3 times.
+Example 2:
+Input: nums = [4,5,6,7,0,1,2]
+Output: 0
+Explanation: The original array was [0,1,2,4,5,6,7] and it was rotated 4 times.
+Example 3:
+Input: nums = [11,13,15,17]
+Output: 11
+Explanation: The original array was [11,13,15,17] and it was rotated 4 times. 
+ 
+Constraints:
+* n == nums.length
+* 1 <= n <= 5000
+* -5000 <= nums[i] <= 5000
+* All the integers of nums are unique.
+* nums is sorted and rotated between 1 and n times.
+
+Solution:
+
+class Solution {
+    public int findMin(int[] nums) {
+        int len = nums.length;
+        int low = 0,high = len-1,min = Integer.MAX_VALUE;
+
+        while(low <= high){
+            int mid = (low + high) /2;
+            
+            if(nums[low] <= nums[mid]){
+                min = Math.min(nums[low],min);
+                low = mid +1;
+            }
+            else{
+                min = Math.min(nums[mid],min);
+                high = mid-1;
+            }
+        }
+        return min;    
+    }
+}
+
+
+
+540. Single Element in a Sorted Array
+
+Medium
+
+Companies:
+ Amazon ✯   Facebook ✯   Microsoft ✯   Google ✯   Apple ✯   Nvidia  
+
+You are given a sorted array consisting of only integers where every element appears exactly twice, except for one element which appears exactly once.
+Return the single element that appears only once.
+Your solution must run in O(log n) time and O(1) space.
+ 
+Example 1:
+Input: nums = [1,1,2,3,3,4,4,8,8]
+Output: 2
+Example 2:
+Input: nums = [3,3,7,7,10,11,11]
+Output: 10
+ 
+Constraints:
+* 1 <= nums.length <= 105
+* 0 <= nums[i] <= 105
+
+Solution:
+
+class Solution {
+    public int singleNonDuplicate(int[] nums) {
+        int len = nums.length;
+        int low = 1,high = len-2;
+        if(len == 1) return nums[0];
+        if(nums[len-1] != nums[len-2]) return nums[len-1];
+        if(nums[0] != nums[1]) return nums[0];
+
+        while(low <= high){
+            int mid = (low + high)/2;
+            if(nums[mid] != nums[mid+1] && nums[mid] != nums[mid-1]) return nums[mid];
+
+            if(mid % 2 == 0 && nums[mid] == nums[mid+1] || mid %2 == 1 && nums[mid] == nums[mid-1])
+                low = mid+1;
+            else
+                high = mid-1;
+        }
+        return -1;
+    }
+}
+
+
+
+Find Kth Rotation
+
+
+Given an increasing sorted rotated array arr of distinct integers. The array is right-rotated k times. Find the value of k. Let's suppose we have an array arr = [2, 4, 6, 9], so if we rotate it by 2 times so that it will look like this: After 1st Rotation : [9, 2, 4, 6] After 2nd Rotation : [6, 9, 2, 4]
+
+Examples:
+
+Input: arr = [5, 1, 2, 3, 4] 
+Output: 1 
+Explanation: The given array is 5 1 2 3 4. The original sorted array is 1 2 3 4 5. We can see that the array was rotated 1 times to the right.
+
+Input: arr = [1, 2, 3, 4, 5] 
+Output: 0 
+Explanation: The given array is not rotated.
+
+Expected Time Complexity: O(log(n)) Expected Auxiliary Space: O(1)
+Companies:
+Flipkart,Amazon,ABCO
+
+Solution:
+
+class Solution {
+    public int findKRotation(List<Integer> arr) {
+        int len = arr.size();
+        int low = 0,high = len-1,ind = -1,ans = Integer.MIN_VALUE;
+        
+        ans = Math.max(arr.get(low),arr.get(high));
+        
+        while(low <= high){
+            int mid = (low + high)/2;
+    
+            if(arr.get(low) <= arr.get(mid)){
+                if(arr.get(mid) < ans){
+                    
+                    ans = arr.get(low);
+                }
+                low = mid +1;
+            }
+            else{
+                high = mid -1;
+                if(arr.get(mid) < ans){
+                    ans = arr.get(mid);
+                }
+                
+            }
+        }
+        return arr.indexOf(ans);
+    }
+}
+
+
+
+875. Koko Eating Bananas
+
+Medium
+
+
+Companies:
+ Facebook ✯   Amazon ✯   Google ✯   Microsoft ✯   Airbnb ✯  
+
+Koko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. The guards have gone and will come back in h hours.
+Koko can decide her bananas-per-hour eating speed of k. Each hour, she chooses some pile of bananas and eats k bananas from that pile. If the pile has less than k bananas, she eats all of them instead and will not eat any more bananas during this hour.
+Koko likes to eat slowly but still wants to finish eating all the bananas before the guards return.
+Return the minimum integer k such that she can eat all the bananas within h hours.
+ 
+Example 1:
+Input: piles = [3,6,7,11], h = 8
+Output: 4
+Example 2:
+Input: piles = [30,11,23,4,20], h = 5
+Output: 30
+Example 3:
+Input: piles = [30,11,23,4,20], h = 6
+Output: 23
+
+
+class Solution {
+    public int findMax(int[] arr){
+        int max = Integer.MIN_VALUE;
+        for(int i = 0;i<arr.length;i++){
+            max = Math.max(max,arr[i]);
+        }
+        return max;
+
+    }
+    public int findMin(int[] arr,int hourly){
+        int len = arr.length,total = 0;
+        for(int i = 0;i<len;i++){
+            total += Math.ceil((double)arr[i]/(double)hourly);
+        }
+        return total;
+
+    }
+    public int minEatingSpeed(int[] piles, int h) {
+        int len = piles.length;
+        int max = findMax(piles);
+        int low = 1,high = max,ans = max;;
+        while(low <= high){
+            int mid = (low + high) /2;
+            int min = findMin(piles,mid);
+            if(min <= h){
+                ans = min;
+                high = mid-1;
+            }
+            else
+                low = mid +1;
+        }
+        return low;
+        
+    }
+}
+
+1482. Minimum Number of Days to Make m Bouquets
+Medium
+
+Companies:
+ Google ✯  
+
+Hint
+You are given an integer array bloomDay, an integer m and an integer k.
+You want to make m bouquets. To make a bouquet, you need to use k adjacent flowers from the garden.
+The garden consists of n flowers, the ith flower will bloom in the bloomDay[i] and then can be used in exactly one bouquet.
+Return the minimum number of days you need to wait to be able to make m bouquets from the garden. If it is impossible to make m bouquets return -1.
+ 
+Example 1:
+Input: bloomDay = [1,10,3,10,2], m = 3, k = 1
+Output: 3
+Explanation: Let us see what happened in the first three days. x means flower bloomed and _ means flower did not bloom in the garden.
+We need 3 bouquets each should contain 1 flower.
+After day 1: [x, _, _, _, _]   // we can only make one bouquet.
+After day 2: [x, _, _, _, x]   // we can only make two bouquets.
+After day 3: [x, _, x, _, x]   // we can make 3 bouquets. The answer is 3.
+Example 2:
+Input: bloomDay = [1,10,3,10,2], m = 3, k = 2
+Output: -1
+Explanation: We need 3 bouquets each has 2 flowers, that means we need 6 flowers. We only have 5 flowers so it is impossible to get the needed bouquets and we return -1.
+Example 3:
+Input: bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3
+Output: 12
+Explanation: We need 2 bouquets each should have 3 flowers.
+Here is the garden after the 7 and 12 days:
+After day 7: [x, x, x, x, _, x, x]
+We can make one bouquet of the first three flowers that bloomed. We cannot make another bouquet from the last three flowers that bloomed because they are not adjacent.
+After day 12: [x, x, x, x, x, x, x]
+It is obvious that we can make two bouquets in different ways.
+
+
+class Solution {
+    public boolean isPossible(int[] bloomDay,int day,int noOfBo,int noOfFlo){
+        int count = 0,noOfBoPos=0;
+        for(int i = 0;i<bloomDay.length;i++){
+            if(bloomDay[i] <= day){
+                count++;
+            }
+            else{
+                noOfBoPos += count/noOfFlo;
+                count = 0;
+            }            
+        }
+        noOfBoPos += count/noOfFlo;
+        return noOfBoPos >= noOfBo;
+    }
+    public int minDays(int[] bloomDay, int m, int k) {
+        long len = (long)bloomDay.length;
+        long val = (long)m*k;
+        if(val > len) return -1;
+
+        int max = Integer.MIN_VALUE,min = Integer.MAX_VALUE;
+
+        for(int day : bloomDay){
+            min = Math.min(min,day);
+            max = Math.max(max,day);
+        }
+        
+        int low = min,high = max;
+
+        while(low <= high){
+            int mid = (low + high)/2;
+            if(isPossible(bloomDay,mid,m,k)){
+                high = mid-1;
+            }
+            else{
+                low = mid +1;
+            }
+        }
+        return low;        
+    }
+}
+
+
+1283. Find the Smallest Divisor Given a Threshold
+
+Medium
+
+Companies
+Salesforce ✯   Airbnb ✯  
+
+Hint
+Given an array of integers nums and an integer threshold, we will choose a positive integer divisor, divide all the array by it, and sum the division's result. Find the smallest divisor such that the result mentioned above is less than or equal to threshold.
+Each result of the division is rounded to the nearest integer greater than or equal to that element. (For example: 7/3 = 3 and 10/2 = 5).
+The test cases are generated so that there will be an answer.
+ 
+Example 1:
+Input: nums = [1,2,5,9], threshold = 6
+Output: 5
+Explanation: We can get a sum to 17 (1+2+5+9) if the divisor is 1. 
+If the divisor is 4 we can get a sum of 7 (1+1+2+3) and if the divisor is 5 the sum will be 5 (1+1+1+2). 
+Example 2:
+Input: nums = [44,22,33,11,1], threshold = 5
+Output: 44
+ 
+Constraints:
+* 1 <= nums.length <= 5 * 104
+* 1 <= nums[i] <= 106
+* nums.length <= threshold <= 106
+
+
+class Solution {
+    public boolean findDiv(int[] nums,int threshold,int div){
+        int count = 0;
+        for(int num : nums){
+            count += Math.ceil((double)num/(double)div);
+            if(count > threshold) return false;
+        }
+        return count <= threshold;
+
+    }
+    public int smallestDivisor(int[] nums, int threshold) {
+        int len = nums.length;
+        int max = Integer.MIN_VALUE;
+        for(int num : nums){
+            max = Math.max(max,num);
+        }
+        int low = 1,high = max;
+        while(low <= high){
+            int mid = (low + high)/2;
+            if(findDiv(nums,threshold,mid)){
+                high = mid-1;
+            }else{
+                low = mid+1;
+            }
+        }
+        return low;     
+    }
+}  1011. Capacity To Ship Packages Within D Days
+
+Medium
+
+
+Companies:
+ Facebook ✯   TikTok ✯   Flipkart ✯   Expedia ✯   Amazon ✯   Bloomberg   Oracle   Goldman Sachs   Salesforce   Agoda   Google   Apple   Uber   Adobe   Microsoft   DoorDash   CureFit  
+
+
+Hint
+A conveyor belt has packages that must be shipped from one port to another within days days.
+The ith package on the conveyor belt has a weight of weights[i]. Each day, we load the ship with packages on the conveyor belt (in the order given by weights). We may not load more weight than the maximum weight capacity of the ship.
+Return the least weight capacity of the ship that will result in all the packages on the conveyor belt being shipped within days days.
+ 
+Example 1:
+Input: weights = [1,2,3,4,5,6,7,8,9,10], days = 5
+Output: 15
+Explanation: A ship capacity of 15 is the minimum to ship all the packages in 5 days like this:
+1st day: 1, 2, 3, 4, 5
+2nd day: 6, 7
+3rd day: 8
+4th day: 9
+5th day: 10
+
+Note that the cargo must be shipped in the order given, so using a ship of capacity 14 and splitting the packages into parts like (2, 3, 4, 5), (1, 6, 7), (8), (9), (10) is not allowed.
+Example 2:
+Input: weights = [3,2,2,4,1,4], days = 3
+Output: 6
+Explanation: A ship capacity of 6 is the minimum to ship all the packages in 3 days like this:
+1st day: 3, 2
+2nd day: 2, 4
+3rd day: 1, 4
+Example 3:
+Input: weights = [1,2,3,1,1], days = 4
+Output: 3
+Explanation:
+1st day: 1
+2nd day: 2
+3rd day: 3
+4th day: 1, 1
+ 
+Constraints:
+* 1 <= days <= weights.length <= 5 * 104
+* 1 <= weights[i] <= 500
+
+
+class Solution {
+    public boolean findDays(int[] weights,int cap,int max){
+        int load = 0,day = 1;
+        for(int weight : weights){
+            load += weight;
+            if(load > cap){
+                day += 1;
+                if(day > max) return false;
+                load = weight;
+            }
+        }
+        return true;
+    }
+
+    public int shipWithinDays(int[] weights, int days) {
+        int len = weights.length;
+        int low = Integer.MIN_VALUE,high = 0;
+        for(int weight : weights){
+            low = Math.max(low,weight);
+            high += weight;
+        }
+        while(low <= high){
+            int mid = (low + high)/2;
+            if(findDays(weights,mid,days)){
+                high = mid-1;
+            }
+            else{
+                low = mid+1;
+            }
+        }
+        return low;
+        
+    }
+}
+
+
+1539. Kth Missing Positive Number
+
+Easy
+
+Topics
+
+Companies:
+ Facebook ✯   tiktok ✯   Microsoft ✯   Google ✯   Amazon ✯  
+
+Hint
+Given an array arr of positive integers sorted in a strictly increasing order, and an integer k.
+Return the kth positive integer that is missing from this array.
+ 
+Example 1:
+Input: arr = [2,3,4,7,11], k = 5
+Output: 9
+Explanation: The missing positive integers are [1,5,6,8,9,10,12,13,...]. The 5th missing positive integer is 9.
+Example 2:
+Input: arr = [1,2,3,4], k = 2
+Output: 6
+Explanation: The missing positive integers are [5,6,7,...]. The 2nd missing positive integer is 6.
+ 
+Constraints:
+* 1 <= arr.length <= 1000
+* 1 <= arr[i] <= 1000
+* 1 <= k <= 1000
+* arr[i] < arr[j] for 1 <= i < j <= arr.length
+ 
+Follow up:
+Could you solve this problem in less than O(n) complexity?
+
+Solution:
+
+class Solution {
+    public int findKthPositive(int[] arr, int k) {
+        int len = arr.length;
+        int low = 0,high = len-1;
+
+        if(len == 1 && k<arr[0]) return arr[0]-k;
+
+        while(low <= high){
+            int mid = (low + high)/2;
+            int missing = arr[mid] - (mid + 1);
+            if(missing < k){
+                low = mid +1;
+            }
+            else
+                high = mid-1;
+            
+        }
+        return low+k;
+
+        
+    }
+}
+
+
+
+
+You are given an array with unique elements of stalls[], which denote the position of a stall. You are also given an integer k which denotes the number of aggressive cows. Your task is to assign stalls to k cows such that the minimum distance between any two of them is the maximum possible.
+Examples :
+Input: stalls[] = [1, 2, 4, 8, 9], k = 3 
+Output: 3 
+Explanation: The first cow can be placed at stalls[0], 
+the second cow can be placed at stalls[2] and the third cow can be placed at stalls[3]. The minimum distance between cows, in this case, is 3, which also is the largest among all possible ways.
+
+Input: stalls[] = [10, 1, 2, 7, 5], k = 3 
+Output: 4 
+Explanation: The first cow can be placed at stalls[0], the second cow can be placed at stalls[1] and the third cow can be placed at stalls[4]. The minimum distance between cows, in this case, is 4, which also is the largest among all possible ways.
+
+Input: stalls[] = [2, 12, 11, 3, 26, 7], k = 5 
+Output: 1 
+Explanation: Each cow can be placed in any of the stalls, as the no. of stalls are exactly equal to the number of cows. The minimum distance between cows, in this case, is 1, which also is the largest among all possible ways.
+
+Constraints: 2 <= stalls.size() <= 106 0 <= stalls[i] <= 108 1 <= k <= stalls.size()
+
+Solution:
+
+class Solution {
+    public static boolean isPossible(int[] arr,int dist,int maxCows){
+        Arrays.sort(arr);
+        int least = arr[0],cows = 1;
+        for(int i = 1;i<arr.length;i++){
+            if(arr[i] - least >= dist){
+                cows++;
+                least = arr[i];
+            }
+            if(cows >= maxCows) return true;
+        }
+        return false;
+    }
+    public static int aggressiveCows(int[] stalls, int k) {
+        int len = stalls.length;
+        int max = Integer.MIN_VALUE;
+        for(int stall : stalls){
+            max = Math.max(max,stall);
+        }
+        int low = 1,high = max;
+        
+        while(low <= high){
+            int mid = (low + high)/2;
+            if(isPossible(stalls,mid,k)){
+                low = mid + 1;
+            }
+            else{
+                high = mid -1;
+            }
+        }
+        return high;
+       
+    }
+}
+
+410. Split Array Largest Sum
+Hard
+
+Topics
+
+Companies:
+Google ✯   Amazon ✯   tiktok ✯   Facebook ✯   ByteDance ✯   Apple  
+
+Given an integer array nums and an integer k, split nums into k non-empty subarrays such that the largest sum of any subarray is minimized.
+Return the minimized largest sum of the split.
+A subarray is a contiguous part of the array.
+ 
+Example 1:
+Input: nums = [7,2,5,10,8], k = 2
+Output: 18
+Explanation: There are four ways to split nums into two subarrays.
+The best way is to split it into [7,2,5] and [10,8], where the largest sum among the two subarrays is only 18.
+Example 2:
+Input: nums = [1,2,3,4,5], k = 2
+Output: 9
+Explanation: There are four ways to split nums into two subarrays.
+The best way is to split it into [1,2,3] and [4,5], where the largest sum among the two subarrays is only 9.
+ 
+Constraints:
+* 1 <= nums.length <= 1000
+* 0 <= nums[i] <= 106
+* 1 <= k <= min(50, nums.length)
+
+
+Solution:
+class Solution {
+    public int countPossible(int[] arr,int mid){
+        int least = arr[0],count = 1;
+        for(int i = 1;i<arr.length;i++){
+            if(least + arr[i] <= mid){
+                least += arr[i];
+            }
+            else{
+                count++;
+                least = arr[i];
+            }
+        }
+        return count;
+
+    }
+    public int splitArray(int[] nums, int k) {
+        int len = nums.length,max = Integer.MIN_VALUE;
+        int high = 0;
+        for(int  num : nums){
+            max  = Math.max(max,num);
+            high += num;
+        }
+        int low = max;
+        while(low <= high){
+            int mid = (low + high)/2;
+            if(countPossible(nums,mid) > k){
+                low = mid+1;
+            }
+            else
+                high = mid -1;
+        }
+        return low; 
+        
+    }
+}
+
+
+4. Median of Two Sorted Arrays
+Hard
+
+Topics
+
+Companies:
+ Amazon ✯   Samsung ✯   ByteDance ✯   Wish ✯   Grab ✯   Optum   Atlassian   Wells Fargo   Adobe   IBM   Tata   Intuit   Paypal   Coding Ninjas   BYJUS   Meddo Health   Nagarro   Hyper Verge   Paytm   Congnizant   AlphaSense Inc.   Accolite   Hashedin   Kempston   Amdocs   LTI - Larsen & Toubro Infotech   JP Morgan Chase   Tokopedia   Goldman Sachs   Microsoft   Apple   Google   Facebook   ServiceNow   Paypal   Bloomberg   VMware   LinkedIn   Walmart Global Tech   Yandex  
+
+
+Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays.
+The overall run time complexity should be O(log (m+n)).
+ 
+Example 1:
+Input: nums1 = [1,3], nums2 = [2]
+Output: 2.00000
+Explanation: merged array = [1,2,3] and median is 2.
+Example 2:
+Input: nums1 = [1,2], nums2 = [3,4]
+Output: 2.50000
+Explanation: merged array = [1,2,3,4] and median is (2 + 3) / 2 = 2.5.
+ 
+Constraints:
+* nums1.length == m
+* nums2.length == n
+* 0 <= m <= 1000
+* 0 <= n <= 1000
+* 1 <= m + n <= 2000
+* -106 <= nums1[i], nums2[i] <= 106
+
+
+Solution:
+class Solution {
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+        int len1 = nums1.length,len2 = nums2.length;
+        if(len1 > len2) return findMedianSortedArrays(nums2,nums1);
+        int low = 0,high = len1;
+        int left = (len1+len2+1)/2;
+        while(low <= high){
+            int mid1 = (low + high)/2;
+            int mid2 = left-mid1;
+            int l1 = Integer.MIN_VALUE,l2 = Integer.MIN_VALUE;
+            int r1 = Integer.MAX_VALUE,r2 = Integer.MAX_VALUE;
+            if(mid1<len1) r1 = nums1[mid1];
+            if(mid2<len2) r2 = nums2[mid2];
+            if(mid1-1 >= 0) l1 = nums1[mid1-1];
+            if(mid2-1 >= 0) l2 = nums2[mid2-1];
+
+            if(l1 <= r2 && l2 <= r1){
+                if((len1+len2) %2 == 1) return Math.max(l1,l2);
+                else return (double)((Math.max(l1,l2)+Math.min(r1,r2))/2.0);
+
+            }
+            else if(l1 > r2)
+                high = mid1 -1;
+            else
+                low = mid1 +1;
+
+        }
+
+        return 0;
+    }
+}   K-th element of two Arrays
+Difficulty: Medium
+
+Given two sorted arrays a[] and b[] and an element k, the task is to find the element that would be at the kth position of the combined sorted array.
+Examples :
+Input: a[] = [2, 3, 6, 7, 9], b[] = [1, 4, 8, 10], k = 5 
+Output: 6 
+Explanation: The final combined sorted array would be [1, 2, 3, 4, 6, 7, 8, 9, 10]. The 5th element of this array is 6.
+
+Input: a[] = [100, 112, 256, 349, 770], b[] = [72, 86, 113, 119, 265, 445, 892], k = 7 
+Output: 256 
+Explanation: Combined sorted array is [72, 86, 100, 112, 113, 119, 256, 265, 349, 445, 770, 892]. The 7th element of this array is 256.
+
+Constraints:
+* 1 <= a.size(), b.size() <= 106
+* 1 <= k <= a.size() + b.size()
+* 0 <= a[i], b[i] < 108
+Try more examples
+
+Company Tags
+
+FlipkartMicrosoft
+Solution:
+
+class Solution {
+    public int kthElement(int a[], int b[], int k) {
+       int len1 = a.length,len2 = b.length;
+       if(len1 > len2) return kthElement(b,a,k);
+       
+       int low = Math.max(0,k-len2),high = Math.min(k,len1);
+       while(low <= high){
+           int mid1 = (low + high)/2;
+           int mid2 = k-mid1;
+           int l1 = Integer.MIN_VALUE,l2 = Integer.MIN_VALUE;
+           int r1 = Integer.MAX_VALUE,r2 = Integer.MAX_VALUE;
+           
+           if(mid1 < len1) r1 = a[mid1];
+           if(mid2 < len2) r2 = b[mid2];
+           
+           if(mid1-1 >= 0) l1 = a[mid1-1];
+           if(mid2-1 >= 0) l2 = b[mid2-1];
+           
+           if(l1<=r2 && l2 <= r1){
+               return Math.max(l1,l2);
+           }
+           else if(l1 > l2) high = mid1 -1;
+           else low = mid1 +1;
+           
+       }
+       return 0;
+    }
+}
+
+
+
+
+74. Search a 2D Matrix
+
+Medium
+
+Topics
+
+Companies:
+ Facebook ✯   Uber ✯   Accenture ✯   Cisco ✯   Publicis Sapient ✯   HSBC   Novus Platform   Gainsight   Accolite   Xperi   Quest Tech   Amazon   Codenation   Samsung   PhonePe   Wipro   Microsoft   Bloomberg   Apple   Adobe   Goldman Sachs   Oracle   Nvidia   Salesforce  
+
+You are given an m x n integer matrix matrix with the following two properties:
+* Each row is sorted in non-decreasing order.
+* The first integer of each row is greater than the last integer of the previous row.
+Given an integer target, return true if target is in matrix or false otherwise.
+You must write a solution in O(log(m * n)) time complexity.
+ 
+Example 1:
+￼
+Input: matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3
+Output: true
+Example 2:
+￼
+Input: matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13
+Output: false
+ 
+Constraints:
+* m == matrix.length
+* n == matrix[i].length
+* 1 <= m, n <= 100
+* -104 <= matrix[i][j], target <= 104 
+Solution:
+
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        int n = matrix.length;
+        int m = matrix[0].length;
+        int high = n * m-1;
+        int low = 0;
+        while(low <= high){
+            int mid = (low + high) /2;
+            int row = mid / m;
+            int col = mid % m;
+            if(matrix[row][col] == target) return true;
+            else if(matrix[row][col] > target) high = mid-1;
+            else low = mid +1;
+        }
+        return false;
+    }
+}
+
+
+
+240. Search a 2D Matrix II
+Solved
+
+Medium
+
+Topics
+
+Companies
+Write an efficient algorithm that searches for a value target in an m x n integer matrix matrix. This matrix has the following properties:
+* Integers in each row are sorted in ascending from left to right.
+* Integers in each column are sorted in ascending from top to bottom.
+ 
+Example 1:
+￼
+Input: matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 5
+Output: true
+Example 2:
+￼
+Input: matrix = [[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]], target = 20
+Output: false
+ 
+Constraints:
+* m == matrix.length
+* n == matrix[i].length
+* 1 <= n, m <= 300
+* -109 <= matrix[i][j] <= 109
+* All the integers in each row are sorted in ascending order.
+* All the integers in each column are sorted in ascending order.
+* -109 <= target <= 109
+
+Solution:
+
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        int len1 = matrix.length;
+        int len2 = matrix[0].length;
+        int row = 0,col = len2-1;
+        while(row<len1 && col >=0){
+            if(matrix[row][col] == target)
+                return true;
+            else if(matrix[row][col] > target)
+                col--;
+            else
+                row++;
+
+        }
+        return false;  
+    }
+}
+
+
+1901. Find a Peak Element II
+
+Medium
+
+Companies:
+Tiktok ✯   Facebook ✯   Google ✯   Amazon ✯   Xing ✯  
+
+Hint
+A peak element in a 2D grid is an element that is strictly greater than all of its adjacent neighbors to the left, right, top, and bottom.
+Given a 0-indexed m x n matrix mat where no two adjacent cells are equal, find any peak element mat[i][j] and return the length 2 array [i,j].
+You may assume that the entire matrix is surrounded by an outer perimeter with the value -1 in each cell.
+You must write an algorithm that runs in O(m log(n)) or O(n log(m)) time.
+ 
+Example 1:
+￼
+Input: mat = [[1,4],[3,2]]
+Output: [0,1]
+Explanation: Both 3 and 4 are peak elements so [1,0] and [0,1] are both acceptable answers.
+Example 2:
+￼
+Input: mat = [[10,20,15],[21,30,14],[7,16,32]]
+Output: [1,1]
+Explanation: Both 30 and 32 are peak elements so [1,1] and [2,2] are both acceptable answers.
+ 
+Constraints:
+* m == mat.length
+* n == mat[i].length
+* 1 <= m, n <= 500
+* 1 <= mat[i][j] <= 105
+* No two adjacent cells are equal.  
+Solution:
+class Solution {
+    public int findMaxEle(int mid,int[][] mat){
+        int max = -1,ind = -1;
+        for(int i = 0;i<mat.length;i++){
+            if(mat[i][mid] > max){
+                max = mat[i][mid];
+                ind = i;
+            }
+        }
+        return ind;
+    }
+    public int[] findPeakGrid(int[][] mat) {
+        int len = mat.length;
+        int cLen  = mat[0].length;
+
+        int low = 0,high = cLen-1;
+        while(low <= high){
+            int mid = (low + high)/2;
+            int ind = findMaxEle(mid,mat);
+            int left = mid -1 >=0 ? mat[ind][mid-1]: -1;
+            int right = mid+1 < cLen? mat[ind][mid+1]: -1;
+            if(mat[ind][mid] > left && mat[ind][mid] > right){
+                return new int[]{ind,mid};
+            }
+            else if(mat[ind][mid] < left) high = mid -1;
+            else low = mid +1;
+        }
+        return new int[] {-1,-1};
+        
+    }
+}
+                                     SLIDING WINDOW AND TWO POINTERS
+3. Longest Substring Without Repeating Characters
+
+Medium
+
+Companies:
+ Amazon ✯   Microsoft ✯   Facebook ✯   Bloomberg ✯   Apple ✯   Google   Spotify   Adobe   Uber   VMware   Yahoo   Goldman Sachs   Oracle   Walmart Global Tech   Salesforce   Paypal   Samsung   Intuit   Yandex   Zoho   JPMorgan  
+
+Example 1:
+Input: s = "abcabcbb"
+Output: 3
+Explanation: The answer is "abc", with the length of 3.
+Example 2:
+Input: s = "bbbbb"
+Output: 1
+Explanation: The answer is "b", with the length of 1.
+Example 3:
+Input: s = "pwwkew"
+Output: 3
+Explanation: The answer is "wke", with the length of 3.
+Notice that the answer must be a substring, "pwke" is a subsequence and not a substring.
+ 
+Constraints:
+* 0 <= s.length <= 5 * 104
+* s consists of English letters, digits, symbols and spaces.
+
+
+Solution:
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int len = s.length();
+        int left = 0,right = 0;
+        int[] hash = new int[256];
+        int maxLen = 0;
+        Arrays.fill(hash,-1);
+
+        while(right < len){
+            if(hash[s.charAt(right)] != -1){
+                if(hash[s.charAt(right)]>=left){
+                    left = hash[s.charAt(right)]+1;;
+                }
+            }
+            hash[s.charAt(right)] = right;
+            maxLen = Math.max(maxLen,right-left+1);
+            right++;
+        }
+        return maxLen;
+        
+    }
+}
+
+1004. Max Consecutive Ones III
+
+Medium
+
+Companies:
+ Facebook ✯   Microsoft ✯   Google ✯   Amazon ✯   ByteDance ✯   Apple   Bloomberg  
+
+Hint
+Given a binary array nums and an integer k, return the maximum number of consecutive 1's in the array if you can flip at most k 0's.
+ 
+Example 1:
+Input: nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2
+Output: 6
+Explanation: [1,1,1,0,0,1,1,1,1,1,1]
+Bolded numbers were flipped from 0 to 1. The longest subarray is underlined.
+Example 2:
+Input: nums = [0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k = 3
+Output: 10
+Explanation: [0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1]
+Bolded numbers were flipped from 0 to 1. The longest subarray is underlined.
+ 
+Constraints:
+* 1 <= nums.length <= 105
+* nums[i] is either 0 or 1.
+* 0 <= k <= nums.length
+
+Solution:
+class Solution {
+    public int longestOnes(int[] nums, int k) {
+      int len = nums.length;
+      int left = 0,right = 0,maxLen = 0,zeros = 0;
+      while(right < len){
+        if(nums[right] == 0)
+            zeros++;
+        if(zeros > k){
+            if(nums[left] == 0)
+                zeros--;
+            left++;
+        }
+        if(zeros <= k){
+            maxLen = Math.max(maxLen,right-left+1);
+        }
+        right++;
+      }   
+      return maxLen;      
+    }
+}
+ 
+424. Longest Repeating Character Replacement
+
+Medium
+
+Topics
+
+Companies:
+ Google ✯   Amazon ✯   Uber ✯   Adobe ✯  
+
+You are given a string s and an integer k. You can choose any character of the string and change it to any other uppercase English character. You can perform this operation at most k times.
+Return the length of the longest substring containing the same letter you can get after performing the above operations.
+ 
+Example 1:
+Input: s = "ABAB", k = 2
+Output: 4
+Explanation: Replace the two 'A's with two 'B's or vice versa.
+Example 2:
+Input: s = "AABABBA", k = 1
+Output: 4
+Explanation: Replace the one 'A' in the middle with 'B' and form "AABBBBA".
+The substring "BBBB" has the longest repeating letters, which is 4.
+There may exists other ways to achieve this answer too.
+ 
+Constraints:
+* 1 <= s.length <= 105
+* s consists of only uppercase English letters.
+* 0 <= k <= s.length
+
+Solution:
+class Solution {
+    public int characterReplacement(String s, int k) {
+        int len = s.length();
+        int[] hash = new int[26];
+        int left = 0,right = 0,maxLen = 0,maxFreq = 0;
+        while(right < len){
+            hash[s.charAt(right)-'A']++;
+            maxFreq = Math.max(maxFreq,hash[s.charAt(right)-'A']);
+
+            if((right-left+1)-maxFreq > k){
+                hash[s.charAt(left)-'A']--;
+                left++;
+            }
+            
+            if((right-left + 1)-maxFreq <= k){
+                maxLen = Math.max(maxLen,(right-left+1));
+            }
+            right++;
+        }
+        return maxLen;
+    }
+}
+
+930. Binary Subarrays With Sum
+
+Medium
+
+Topics
+
+Companies:
+ Amazon ✯   Google ✯   Apple ✯   Uber ✯   C3 IoT ✯  
+
+Given a binary array nums and an integer goal, return the number of non-empty subarrays with a sum goal.
+A subarray is a contiguous part of the array.
+ 
+Example 1:
+Input: nums = [1,0,1,0,1], goal = 2
+Output: 4
+Explanation: The 4 subarrays are bolded and underlined below:
+[1,0,1,0,1]
+[1,0,1,0,1]
+[1,0,1,0,1]
+[1,0,1,0,1]
+Example 2:
+Input: nums = [0,0,0,0,0], goal = 0
+Output: 15
+ 
+Constraints:
+* 1 <= nums.length <= 3 * 104
+* nums[i] is either 0 or 1.
+* 0 <= goal <= nums.length
+
+Solution:
+class Solution {
+    public int countSubArrays(int[] nums,int goal){
+        if(goal < 0) return 0;
+        int len = nums.length,sum = 0;
+        int l = 0,r = 0,count = 0;
+
+        while(r < len){
+            sum+= nums[r];
+            while(sum > goal){
+                sum = sum - nums[l];
+                l++;
+            }
+            count = count + (r-l+1);
+            r++;
+        }
+        return count;
+    }
+    public int numSubarraysWithSum(int[] nums, int goal) {
+
+        return countSubArrays(nums,goal)-countSubArrays(nums,goal-1);
+
+    }
+}
+
+1248. Count Number of Nice Subarrays
+
+Medium
+
+Topics
+
+Companies:
+ Amazon ✯   Adobe ✯   Robolox ✯   Booking.Com ✯ 
+ 
+Hint
+Given an array of integers nums and an integer k. A continuous subarray is called nice if there are k odd numbers on it.
+Return the number of nice sub-arrays.
+ 
+Example 1:
+Input: nums = [1,1,2,1,1], k = 3
+Output: 2
+Explanation: The only sub-arrays with 3 odd numbers are [1,1,2,1] and [1,2,1,1].
+Example 2:
+Input: nums = [2,4,6], k = 1
+Output: 0
+Explanation: There are no odd numbers in the array.
+Example 3:
+Input: nums = [2,2,2,1,2,2,1,2,2,2], k = 2
+Output: 16
+
+Solution:
+class Solution {
+    public int countSubArray(int[] nums,int k){
+        int r = 0,l = 0,sum = 0,count = 0;
+        while(r < nums.length){
+            sum += nums[r]%2;
+            while(sum > k){
+                sum = sum - nums[l]%2;
+                l++;
+            }
+            count  = count + (r-l+1);
+            r++;   
+        }
+        return count;
+    }
+    public int numberOfSubarrays(int[] nums, int k) {
+
+        return countSubArray(nums,k)-countSubArray(nums,k-1);
+    }
+}
+
+1358. Number of Substrings Containing All Three Characters
+
+Medium
+
+Topics
+
+Companies:
+ Microsoft ✯   Adobe ✯   DE Shaw ✯  
+
+Hint
+Given a string s consisting only of characters a, b and c.
+Return the number of substrings containing at least one occurrence of all these characters a, b and c.
+ 
+Example 1:
+Input: s = "abcabc"
+Output: 10
+Explanation: The substrings containing at least one occurrence of the characters a, b and c are "abc", "abca", "abcab", "abcabc", "bca", "bcab", "bcabc", "cab", "cabc" and "abc" (again). 
+Example 2:
+Input: s = "aaacb"
+Output: 3
+Explanation: The substrings containing at least one occurrence of the characters a, b and c are "aaacb", "aacb" and "acb". 
+Example 3:
+Input: s = "abc"
+Output: 1
+ 
+Constraints:
+* 3 <= s.length <= 5 x 10^4
+* s only consists of a, b or c characters.
+
+Solution:
+
+class Solution {
+    public int findMin(int[] lastSeen){
+        int min = Integer.MAX_VALUE;
+        for(int lstSeen : lastSeen){
+            min = Math.min(lstSeen,min);
+        }
+        return min;
+
+    }
+    public int numberOfSubstrings(String s) {
+        int len = s.length();
+        int[] lastSeen = new int[3];
+        int count = 0;
+        Arrays.fill(lastSeen,-1);
+
+        for(int i = 0;i<len;i++){
+            lastSeen[s.charAt(i)-'a'] = i;
+            if(lastSeen[0] != -1 && lastSeen[1] != -1 && lastSeen[2] != -1){
+                count = count + (1+findMin(lastSeen));
+            }
+        }
+        return count;
+    }
+}
+
+1423. Maximum Points You Can Obtain from Cards
+
+Medium
+
+Topics
+
+Companies:
+ Google ✯   Amazon ✯   Adobe ✯  
+
+Hint
+There are several cards arranged in a row, and each card has an associated number of points. The points are given in the integer array cardPoints.
+In one step, you can take one card from the beginning or from the end of the row. You have to take exactly k cards.
+Your score is the sum of the points of the cards you have taken.
+Given the integer array cardPoints and the integer k, return the maximum score you can obtain.
+ 
+Example 1:
+Input: cardPoints = [1,2,3,4,5,6,1], k = 3
+Output: 12
+Explanation: After the first step, your score will always be 1. However, choosing the rightmost card first will maximize your total score. The optimal strategy is to take the three cards on the right, giving a final score of 1 + 6 + 5 = 12.
+Example 2:
+Input: cardPoints = [2,2,2], k = 2
+Output: 4
+Explanation: Regardless of which two cards you take, your score will always be 4.
+Example 3:
+Input: cardPoints = [9,7,7,9,7,7,9], k = 7
+Output: 55
+Explanation: You have to take all the cards. Your score is the sum of points of all cards.
+ 
+Constraints:
+* 1 <= cardPoints.length <= 105
+* 1 <= cardPoints[i] <= 104
+* 1 <= k <= cardPoints.length 
+Solution:
+class Solution {
+    public int maxScore(int[] cardPoints, int k) {
+        int len = cardPoints.length;
+        int left = 0,right= len-1,maxPoints = 0;
+        int leftSum = 0,rightSum = 0;
+
+        for(int i = 0;i<k;i++){
+            leftSum += cardPoints[i];
+        }
+        maxPoints = leftSum;
+
+        for(int i = k-1;i>=0;i--){
+            leftSum = leftSum - cardPoints[i];
+            rightSum = rightSum + cardPoints[right];
+            right--;
+            maxPoints = Math.max(maxPoints,leftSum+rightSum);
+        }
+        return maxPoints;        
+    }
+}
+
+
+Longest Substring with K Uniques
+
+Difficulty: Medium
+Companies:
+Amazon,Google,SAP Labs
+
+Given a string s, you need to print the size of the longest possible substring with exactly k unique characters. If no possible substring exists, print -1.
+
+Examples:
+Input: s = "aabacbebebe", k = 3 Output: 7 
+Explanation: "cbebebe" is the longest substring with 3 distinct characters.
+
+Input: s = "aaaa", k = 2 Output: -1 
+Explanation: There's no substring with 2 distinct characters.
+
+Input: s = "aabaaab", k = 2 Output: 7 
+Explanation: "aabaaab" is the longest substring with 2 distinct characters.
+
+Constraints: 1 ≤ s.size() ≤ 105 1 ≤ k ≤ 26 All characters are lowercase letters
+
+SolutIon:
+
+class Solution {
+    public int longestkSubstr(String s, int k) {
+        int len = s.length();
+        int left = 0,right = 0,maxLen = -1;
+        HashMap<Character,Integer> mp = new HashMap<>();
+        
+        while(right < len){
+            
+            char ch = s.charAt(right);
+            mp.put(ch,mp.getOrDefault(ch,0)+1);
+            
+            
+            if(mp.size() > k){
+                char leftChr = s.charAt(left);
+                mp.put(leftChr,mp.get(leftChr)-1);
+                if(mp.get(leftChr) == 0)
+                    mp.remove(leftChr);
+                left++;
+            }
+            
+            if(mp.size() == k){
+                maxLen = Math.max(maxLen,(right-left+1));
+            }
+            
+            right++;
+        }
+        return maxLen;
+    }
+}
+
+
+992. Subarrays with K Different Integers
+
+Hard
+
+Topics
+
+Companies:
+ TikTok ✯   Oracle ✯   Amazon ✯   Adobe ✯   Uber ✯   Expedia   Apple   Facebook   Google   Airbnb   DE Shaw  
+
+Hint
+Given an integer array nums and an integer k, return the number of good subarrays of nums.
+A good array is an array where the number of different integers in that array is exactly k.
+* For example, [1,2,3,1,2] has 3 different integers: 1, 2, and 3.
+A subarray is a contiguous part of an array.
+ 
+Example 1:
+Input: nums = [1,2,1,2,3], k = 2
+Output: 7
+Explanation: Subarrays formed with exactly 2 different integers: [1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], [1,2,1,2]
+Example 2:
+Input: nums = [1,2,1,3,4], k = 3
+Output: 3
+Explanation: Subarrays formed with exactly 3 different integers: [1,2,1,3], [2,1,3], [1,3,4].
+
+Solution:
+class Solution {
+    public int findCount(int[] nums,int k){
+        int len = nums.length;
+        int right = 0,left = 0,max = 0;
+        HashMap<Integer,Integer> map = new HashMap<>();
+        while(right<len){
+            map.put(nums[right],map.getOrDefault(nums[right],0)+1);
+
+            while(map.size() > k){
+               map.put(nums[left],map.get(nums[left])-1);
+               if(map.get(nums[left]) == 0)
+                    map.remove(nums[left]);
+               left++;
+            }
+            if(map.size() <= k)
+                max += right-left+1;
+            right++;
+        }
+
+        return max;
+    }
+    public int subarraysWithKDistinct(int[] nums, int k) {
+        return findCount(nums,k)-findCount(nums,k-1);
+        
+    }
+}
+76. Minimum Window Substring
+
+Hard
+
+Companies:
+ Facebook ✯   Amazon ✯   LinkedIn ✯   Lyft ✯   Microsoft ✯   Airbnb   Apple   Adobe   Snapchat   Oracle  
+
+Hint
+Given two strings s and t of lengths m and n respectively, return the minimum window 
+substring
+
+ of s such that every character in t (including duplicates) is included in the window. If there is no such substring, return the empty string "".
+
+The testcases will be generated such that the answer is unique.
+ 
+Example 1:
+Input: s = "ADOBECODEBANC", t = "ABC"
+Output: "BANC"
+Explanation: The minimum window substring "BANC" includes 'A', 'B', and 'C' from string t.
+Example 2:
+Input: s = "a", t = "a"
+Output: "a"
+Explanation: The entire string s is the minimum window.
+Example 3:
+Input: s = "a", t = "aa"
+Output: ""
+Explanation: Both 'a's from t must be included in the window.
+Since the largest window of s only has one 'a', return empty string.
+ 
+Constraints:
+* m == s.length
+* n == t.length
+* 1 <= m, n <= 105
+* s and t consist of uppercase and lowercase English letters.
+ 
+Follow up: Could you find an algorithm that runs in O(m + n) time?
+  2. Add Two Numbers
+
+Medium
+
+Companies:
+ Amazon ✯   Apple ✯   Facebook ✯   Microsoft ✯   Bloomberg ✯   Google   Adobe   Yahoo   Oracle   Uber   JPMorgan   SAP   Capital One   Visa   Huawei  
+
+You are given two non-empty linked lists representing two non-negative integers. The digits are stored in reverse order, and each of their nodes contains a single digit. Add the two numbers and return the sum as a linked list.
+You may assume the two numbers do not contain any leading zero, except the number 0 itself.
+ 
+Example 1:
+￼
+Input: l1 = [2,4,3], l2 = [5,6,4]
+Output: [7,0,8]
+Explanation: 342 + 465 = 807.
+Example 2:
+Input: l1 = [0], l2 = [0]
+Output: [0]
+Example 3:
+Input: l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]
+Output: [8,9,9,9,0,0,0,1]
+ 
+Constraints:
+* The number of nodes in each linked list is in the range [1, 100].
+* 0 <= Node.val <= 9
+* It is guaranteed that the list represents a number that does not have leading zeros.
+  Solution:
+/**
+* Definition for singly-linked list.
+* public class ListNode {
+* int val;
+* ListNode next;
+* ListNode() {}
+* ListNode(int val) { this.val = val; }
+* ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+* }
+*/
+class Solution {
+public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+ListNode temp1 = l1;
+ListNode temp2 = l2;
+int carry = 0;
+ListNode dummy = new ListNode(-1);
+ListNode curr = dummy;
+
+while(temp1 != null || temp2 != null || carry != 0){
+    int sum = carry;
+    if(temp1 != null) sum = sum+temp1.val;
+    if(temp2 != null) sum = sum+temp2.val;
+    ListNode newNode = new ListNode(sum % 10);
+    carry = sum/10;
+    curr.next = newNode;
+    curr = curr.next;
+
+    if(temp1 != null) temp1 = temp1.next;
+    if(temp2 != null) temp2 = temp2.next;
+
+}
+// if(carry != 0){
+//     ListNode leftOver = new ListNode(carry);
+//     curr.next = leftOver;
+
+// }
+return dummy.next;
+
+}
+}
+
+
+328. Odd Even Linked List
+
+Medium
+
+Companies:
+ Facebook ✯   Amazon ✯   Adobe ✯   eBay ✯   tiktok ✯  
+
+Given the head of a singly linked list, group all the nodes with odd indices together followed by the nodes with even indices, and return the reordered list.
+The first node is considered odd, and the second node is even, and so on.
+Note that the relative order inside both the even and odd groups should remain as it was in the input.
+You must solve the problem in O(1) extra space complexity and O(n) time complexity.
+ 
+Example 1:
+￼
+Input: head = [1,2,3,4,5]
+Output: [1,3,5,2,4]
+Example 2:
+￼
+Input: head = [2,1,3,5,6,4,7]
+Output: [2,3,6,7,1,5,4]
+ 
+Constraints:
+* The number of nodes in the linked list is in the range [0, 104].
+* -106 <= Node.val <= 106
+
+Solution:
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode oddEvenList(ListNode head) {
+        
+        if(head == null || head.next == null) return head;
+
+        ListNode even = head.next;
+        ListNode evenHead = head.next;
+        ListNode odd = head;        
+        
+        while(even != null && even.next != null){
+           odd.next = odd.next.next;
+           even.next = even.next.next;
+
+           odd = odd.next;
+           even = even.next;
+        }
+        odd.next = evenHead;
+        return head;
+    }
+}
+
+
+Sort a linked list of 0s, 1s and 2s
+
+Given a linked list where nodes can contain values 0s, 1s, and 2s only. The task is to segregate 0s, 1s, and 2s linked list such that all zeros segregate to the head side, 2s at the end of the linked list, and 1s in the middle of 0s and 2s.
+
+Examples:
+Input: LinkedList: 1->2->2->1->2->0->2->2 
+Output: 0->1->1->2->2->2->2->2 
+Explanation: All the 0s are segregated to the left end of the linked list, 2s to the right end of the list, and 1s in between.
+￼
+
+Input: LinkedList: 2->2->0->1 
+Output: 0->1->2->2 
+Explanation: After arranging all the 0s,1s and 2s in the given format, the output will be 0 1 2 2.
+￼
+
+Expected Time Complexity: O(n). Expected Auxiliary Space: O(n).
+Constraints: 1 <= no. of nodes <= 106 0 <= node->data <= 2
+Try more examples
+
+Company Tags
+Amazon,Microsoft,MakeMyTrip
+
+Soluion:
+class Solution {
+    // Function to sort a linked list of 0s, 1s and 2s.
+    static Node segregate(Node head) {
+        if (head == null || head.next == null) return head; // Edge case: empty or single-node list
+
+        // Dummy nodes to represent the start of 0s, 1s, and 2s lists
+        Node zeroH = new Node(-1);
+        Node oneH = new Node(-1);
+        Node twoH = new Node(-1);
+
+        // Pointers to traverse and build the segregated lists
+        Node z = zeroH, o = oneH, t = twoH;
+
+        Node temp = head;
+
+        // Traverse the original list and distribute nodes into separate lists
+        while (temp != null) {
+            if (temp.data == 0) {
+                z.next = temp;
+                z = z.next;
+            } else if (temp.data == 1) {
+                o.next = temp;
+                o = o.next;
+            } else {
+                t.next = temp;
+                t = t.next;
+            }
+            temp = temp.next;
+        }
+
+        // Connect the segregated lists
+        z.next = (oneH.next != null) ? oneH.next : twoH.next;
+        o.next = twoH.next;
+        t.next = null; // Ensure the last node of the 2s list points to null
+
+        // Return the head of the new list (skipping the dummy node)
+        return zeroH.next;
+    }
+}
+
+19. Remove Nth Node From End of List
+
+Medium
+
+Topics
+
+Companies:
+ Facebook ✯   Amazon ✯   Microsoft ✯   Google ✯   Bloomberg ✯   Walmart Global Tech   Apple   Uber  
+
+Hint
+Given the head of a linked list, remove the nth node from the end of the list and return its head.
+ 
+Example 1:
+￼
+Input: head = [1,2,3,4,5], n = 2
+Output: [1,2,3,5]
+Example 2:
+Input: head = [1], n = 1
+Output: []
+Example 3:
+Input: head = [1,2], n = 1
+Output: [1]
+ 
+Constraints:
+* The number of nodes in the list is sz.
+* 1 <= sz <= 30
+* 0 <= Node.val <= 100
+* 1 <= n <= sz
+
+Solution:
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        if(head == null) return head;
+        ListNode temp = head;
+        ListNode fast = head;
+        ListNode slow = head;
+
+        for(int i = 0;i<n;i++)
+            fast = fast.next;
+
+        if(fast == null)
+            return head = head.next;
+
+        while(fast.next != null){
+            fast = fast.next;
+            slow = slow.next;
+        }
+
+        ListNode delNode = slow.next;
+        slow.next = slow.next.next;
+        return head;        
+    }
+}
+
+206. Reverse Linked List
+
+Companies:
+ Amazon ✯   Microsoft ✯   Apple ✯   Bloomberg ✯   Facebook ✯   Google   Yandex   Intuit   Nvidia  
+
+Given the head of a singly linked list, reverse the list, and return the reversed list.
+ 
+Example 1:
+￼
+Input: head = [1,2,3,4,5]
+Output: [5,4,3,2,1]
+Example 2:
+￼
+Input: head = [1,2]
+Output: [2,1]
+Example 3:
+Input: head = []
+Output: []
+ 
+Constraints:
+* The number of nodes in the list is the range [0, 5000].
+* -5000 <= Node.val <= 5000
+ 
+Follow up: A linked list can be reversed either iteratively or recursively. Could you implement both?
+  Solution:
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode temp = head;
+        ListNode prev = null;
+
+        while(temp != null){
+            ListNode front = temp.next;
+            temp.next = prev;
+            prev = temp;
+            temp = front;            
+        }
+        return prev;
+        
+    }
+}
+
+
+234. Palindrome Linked List
+
+Companies:
+ Facebook ✯   Amazon ✯   Microsoft ✯   Apple ✯   Bloomberg ✯   Google   Adobe   ServiceNow   VMware   Yahoo   Intuit  
+
+Given the head of a singly linked list, return true if it is a 
+palindrome
+
+ or false otherwise.
+
+ 
+Example 1:
+￼
+Input: head = [1,2,2,1]
+Output: true
+Example 2:
+￼
+Input: head = [1,2]
+Output: false
+ 
+Constraints:
+* The number of nodes in the list is in the range [1, 105].
+* 0 <= Node.val <= 9
+ 
+Follow up: Could you do it in O(n) time and O(1) space?
+
+Solution:
+ class Solution {
+    public ListNode reverse(ListNode head){
+        ListNode temp = head;
+        ListNode prev = null;
+        while(temp != null){
+            ListNode front = temp.next;
+            temp.next = prev;
+            prev = temp;
+            temp = front;
+        }
+        return prev;
+    }
+    public boolean isPalindrome(ListNode head) {
+        
+        ListNode temp = head;
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast.next != null && fast.next.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        ListNode newHead = reverse(slow.next);
+        ListNode first = head;
+        ListNode second = newHead;
+
+        while(second != null){
+            if(first.val  != second.val){
+                reverse(newHead);
+                return false;     
+            }
+            first = first.next;
+            second = second.next;
+        }
+        reverse(newHead);
+        return true;
+    }
+}
+
+
+Add 1 to a Linked List Number
+
+Difficulty: Medium
+
+You are given a linked list where each element in the list is a node and have an integer data. You need to add 1 to the number formed by concatinating all the list node numbers together and return the head of the modified linked list. 
+
+Note: The head represents the first element of the given array.
+Examples :
+Input: LinkedList: 4->5->6 
+Output: 457
+￼
+Explanation: 4->5->6 represents 456 and when 1 is added it becomes 457.
+Input: LinkedList: 1->2->3 
+Output: 124
+￼
+ 
+Explanation: 1->2->3 represents 123 and when 1 is added it becomes 124.
+Expected Time Complexity: O(n) Expected Auxiliary Space: O(1)
+Constraints: 1 <= len(list) <= 105 0 <= list[i] <= 9
+Try more examples
+Company Tags
+
+Amazon
+
+Solution:  class Solution {
+    public int recursive(Node temp){
+        if(temp == null) return 1;
+        int carry = recursive(temp.next);
+        temp.data = temp.data + carry;
+        if(temp.data <10){
+            return 0;
+        }
+        temp.data = 0;
+        return 1;
+    }
+    public Node addOne(Node head) {
+        
+        int carry = recursive(head);
+        if(carry ==1){
+            Node newNode = new Node(1);
+            newNode.next = head;
+            return newNode;
+        }
+        return head;
+    }
+}   160. Intersection of Two Linked Lists
+Solved
+
+Topics
+
+Companies:
+Microsoft ✯   Amazon ✯   LinkedIn ✯   Facebook ✯   Adobe ✯   Nvidia   tiktok   Airbnb  
+
+Given the heads of two singly linked-lists headA and headB, return the node at which the two lists intersect. If the two linked lists have no intersection at all, return null.
+For example, the following two linked lists begin to intersect at node c1:
+￼
+The test cases are generated such that there are no cycles anywhere in the entire linked structure.
+Note that the linked lists must retain their original structure after the function returns.
+Custom Judge:
+The inputs to the judge are given as follows (your program is not given these inputs):
+* intersectVal - The value of the node where the intersection occurs. This is 0 if there is no intersected node.
+* listA - The first linked list.
+* listB - The second linked list.
+* skipA - The number of nodes to skip ahead in listA (starting from the head) to get to the intersected node.
+* skipB - The number of nodes to skip ahead in listB (starting from the head) to get to the intersected node.
+The judge will then create the linked structure based on these inputs and pass the two heads, headA and headB to your program. If you correctly return the intersected node, then your solution will be accepted.
+ 
+Example 1:
+￼
+Input: intersectVal = 8, listA = [4,1,8,4,5], listB = [5,6,1,8,4,5], skipA = 2, skipB = 3
+Output: Intersected at '8'
+Explanation: The intersected node's value is 8 (note that this must not be 0 if the two lists intersect).
+From the head of A, it reads as [4,1,8,4,5]. From the head of B, it reads as [5,6,1,8,4,5]. There are 2 nodes before the intersected node in A; There are 3 nodes before the intersected node in B.
+- Note that the intersected node's value is not 1 because the nodes with value 1 in A and B (2nd node in A and 3rd node in B) are different node references. In other words, they point to two different locations in memory, while the nodes with value 8 in A and B (3rd node in A and 4th node in B) point to the same location in memory.
+Example 2:
+￼
+Input: intersectVal = 2, listA = [1,9,1,2,4], listB = [3,2,4], skipA = 3, skipB = 1
+Output: Intersected at '2'
+Explanation: The intersected node's value is 2 (note that this must not be 0 if the two lists intersect).
+From the head of A, it reads as [1,9,1,2,4]. From the head of B, it reads as [3,2,4]. There are 3 nodes before the intersected node in A; There are 1 node before the intersected node in B.
+Example 3:
+￼
+Input: intersectVal = 0, listA = [2,6,4], listB = [1,5], skipA = 3, skipB = 2
+Output: No intersection
+Explanation: From the head of A, it reads as [2,6,4]. From the head of B, it reads as [1,5]. Since the two lists do not intersect, intersectVal must be 0, while skipA and skipB can be arbitrary values.
+Explanation: The two lists do not intersect, so return null.
+ 
+Constraints:
+* The number of nodes of listA is in the m.
+* The number of nodes of listB is in the n.
+* 1 <= m, n <= 3 * 104
+* 1 <= Node.val <= 105
+* 0 <= skipA <= m
+* 0 <= skipB <= n
+* intersectVal is 0 if listA and listB do not intersect.
+* intersectVal == listA[skipA] == listB[skipB] if listA and listB intersect.
+ 
+Follow up: Could you write a solution that runs in O(m + n) time and use only O(1) memory?
+
+
+Solution:
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+
+        if(headA == null || headB == null) return null;
+
+        ListNode temp1 = headA;
+        ListNode temp2 = headB;
+
+        while(temp1 != temp2){
+            temp1 = temp1.next;
+            temp2 = temp2.next;
+
+            if(temp1 == temp2) return temp1;
+
+            if(temp1 == null) temp1 = headB;
+            if(temp2 == null) temp2 = headA;
+        }
+        return temp1;
+    }
+}
+
+
+2095. Delete the Middle Node of a Linked List
+
+Medium
+
+Companies:
+ Adobe ✯   Amazon ✯  
+
+Hint
+You are given the head of a linked list. Delete the middle node, and return the head of the modified linked list.
+The middle node of a linked list of size n is the ⌊n / 2⌋th node from the start using 0-based indexing, where ⌊x⌋ denotes the largest integer less than or equal to x.
+* For n = 1, 2, 3, 4, and 5, the middle nodes are 0, 1, 1, 2, and 2, respectively.
+ 
+Example 1:
+￼
+Input: head = [1,3,4,7,1,2,6]
+Output: [1,3,4,1,2,6]
+Explanation:
+The above figure represents the given linked list. The indices of the nodes are written below.
+Since n = 7, node 3 with value 7 is the middle node, which is marked in red.
+We return the new list after removing this node. 
+Example 2:
+￼
+Input: head = [1,2,3,4]
+Output: [1,2,4]
+Explanation:
+The above figure represents the given linked list.
+For n = 4, node 2 with value 3 is the middle node, which is marked in red.
+Example 3:
+￼
+Input: head = [2,1]
+Output: [2]
+Explanation:
+The above figure represents the given linked list.
+For n = 2, node 1 with value 1 is the middle node, which is marked in red.
+Node 0 with value 2 is the only node remaining after removing node 1.
+ 
+Constraints:
+* The number of nodes in the list is in the range [1, 105].
+* 1 <= Node.val <= 105
+
+Solution:
+
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        if(head == null || head.next == null) return null;
+        ListNode slow = head;
+        ListNode fast = head;
+        ListNode temp = head;
+        fast = fast.next.next;
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        slow.next = slow.next.next;
+        return temp;
+    }
+}
+
+142. Linked List Cycle II
+
+Medium
+
+Companies
+ Amazon ✯   Microsoft ✯  
+
+
+Given the head of a linked list, return the node where the cycle begins. If there is no cycle, return null.
+There is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the next pointer. Internally, pos is used to denote the index of the node that tail's next pointer is connected to (0-indexed). It is -1 if there is no cycle. Note that pos is not passed as a parameter.
+Do not modify the linked list.
+ 
+Example 1:
+￼
+Input: head = [3,2,0,-4], pos = 1
+Output: tail connects to node index 1
+Explanation: There is a cycle in the linked list, where tail connects to the second node.
+Example 2:
+￼
+Input: head = [1,2], pos = 0
+Output: tail connects to node index 0
+Explanation: There is a cycle in the linked list, where tail connects to the first node.
+Example 3:
+￼
+Input: head = [1], pos = -1
+Output: no cycle
+Explanation: There is no cycle in the linked list.
+ 
+Constraints:
+* The number of the nodes in the list is in the range [0, 104].
+* -105 <= Node.val <= 105
+* pos is -1 or a valid index in the linked-list.
+ 
+Follow up: Can you solve it using O(1) (i.e. constant) memory?
+
+Solution:
+ public class Solution {
+    public ListNode firstNode(ListNode slow ,ListNode fast){
+        ListNode ret = null;
+        while(slow != fast){
+            slow = slow.next;
+            fast = fast.next;
+        }
+        return slow;        
+    }
+    public ListNode detectCycle(ListNode head) {
+        ListNode temp = head;
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+            if(slow == fast){
+                slow = head;
+                return firstNode(slow,fast);
+            }
+        }
+        return null;
+    }
+}
+
+Delete all occurrences of a given key in a doubly linked list
+
+
+Difficulty: Medium
+
+You are given the head_ref of a doubly Linked List and a Key. Your task is to delete all occurrences of the given key if it is present and return the new DLL.
+Example1:
+Input: 2<->2<->10<->8<->4<->2<->5<->2 2 Output: 10<->8<->4<->5 Explanation: All Occurences of 2 have been deleted.
+
+Example2:
+Input: 9<->1<->3<->4<->5<->1<->8<->4 9 Output: 1<->3<->4<->5<->1<->8<->4 Explanation: All Occurences of 9 have been deleted.
+Your Task:
+Complete the function void deleteAllOccurOfX(struct Node** head_ref, int key), which takes the reference of the head pointer and an integer value key. Delete all occurrences of the key from the given DLL.
+Expected Time Complexity: O(N).
+Expected Auxiliary Space: O(1).
+Constraints:
+1<=Number of Nodes<=105
+0<=Node Value <=109
+
+Solution:
+
+class Solution {
+    static Node deleteAllOccurOfX(Node head, int x) {
+        if (head == null) return null; // Edge case: Empty list
+
+        Node dummy = new Node(); 
+        dummy.next = head;
+        head.prev = dummy;
+        
+        Node temp = head;
+        
+        while (temp != null) {
+            if (temp.data == x) {
+                if (temp.prev != null) temp.prev.next = temp.next;
+                if (temp.next != null) temp.next.prev = temp.prev;
+            }
+            temp = temp.next; 
+        }
+        return dummy.next;
+    }
+}
+
+
+
+
+Find pairs with given sum in doubly linked list
+
+Given a sorted doubly linked list of positive distinct elements, the task is to find pairs in a doubly-linked list whose sum is equal to given value target.
+ 
+Example 1:
+Input: 1 <-> 2 <-> 4 <-> 5 <-> 6 <-> 8 <-> 9 target = 7 
+Output: (1, 6), (2,5) 
+Explanation: We can see that there are two pairs (1, 6) and (2,5) with sum 7.
+ 
+Example 2:
+Input: 1 <-> 5 <-> 6 target = 6 
+Output: (1,5) 
+Explanation: We can see that there is one pairs (1, 5) with sum 6.
+ 
+Your Task: You don't need to read input or print anything. Your task is to complete the function findPairsWithGivenSum() which takes head node of the doubly linked list and an integer target as input parameter and returns an array of pairs. If there is no such pair return empty array.
+Expected Time Complexity: O(N) Expected Auxiliary Space: O(1) Constraints: 1 <= N <= 105 1 <= target <= 105
+Try more examples
+
+class Solution {
+    public static Node findTail(Node head){
+        Node temp = head;
+        while(temp.next != null){
+            temp =  temp.next;
+        }
+        return temp;
+        
+    }
+    public static ArrayList<ArrayList<Integer>> findPairsWithGivenSum(int target, Node head) {
+        if(head == null) return null;
+        
+        ArrayList<ArrayList<Integer>> ret = new ArrayList<>();
+        
+        Node tail =  findTail(head);
+        Node left = head;
+        Node right = tail;
+        while(left.data < right.data){
+            if(left.data + right.data == target){
+                
+                ArrayList<Integer> lst = new ArrayList<>();
+                lst.add(left.data);
+                lst.add(right.data);
+                ret.add(lst);
+                left = left.next;
+                right = right.prev;
+                
+            }
+            else if(left.data + right.data < target){
+                left = left.next;
+            }
+            else
+                right = right.prev;
+        }
+        return ret;
+        
+    }
+} 
+
+25. Reverse Nodes in k-Group
+
+Hard
+
+
+Companies:
+ Amazon ✯   Microsoft ✯   Capital One ✯   Facebook ✯   Google ✯   Bloomberg   Yahoo   ByteDance   Zoom   
+Given the head of a linked list, reverse the nodes of the list k at a time, and return the modified list.
+k is a positive integer and is less than or equal to the length of the linked list. If the number of nodes is not a multiple of k then left-out nodes, in the end, should remain as it is.
+You may not alter the values in the list's nodes, only nodes themselves may be changed.
+ 
+Example 1:
+￼
+Input: head = [1,2,3,4,5], k = 2
+Output: [2,1,4,3,5]
+Example 2:
+￼
+Input: head = [1,2,3,4,5], k = 3
+Output: [3,2,1,4,5]
+ 
+Constraints:
+* The number of nodes in the list is n.
+* 1 <= k <= n <= 5000
+* 0 <= Node.val <= 1000
+ 
+Follow-up: Can you solve the problem in O(1) extra memory space?
+
+
+
+
+class Solution {
+    public ListNode getKthNode(ListNode head,int k){
+        ListNode temp = head;
+        while(temp !=null && k >1){
+            temp = temp.next;
+            k--;
+        }
+        return temp;
+
+    }
+    public ListNode reverseNodes(ListNode head){
+        ListNode temp = head;
+        ListNode prev = null;
+        while(temp!= null){
+            ListNode front = temp.next;
+            temp.next = prev;
+            prev = temp;
+            temp = front;
+        }
+        return prev;
+
+    }
+    public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode temp = head;
+        ListNode prevLast = null;
+        while(temp != null){
+
+            ListNode kthNode = getKthNode(temp,k);
+            if(kthNode == null){
+                if(prevLast != null)
+                    prevLast.next = temp;
+                break;
+            }
+            ListNode nextNode = kthNode.next;
+            kthNode.next = null;
+
+            ListNode rev = reverseNodes(temp);
+            if(temp == head){
+                head = kthNode;
+            }
+            else{
+                prevLast.next = kthNode;
+            }
+            prevLast = temp;
+            temp = nextNode;
+
+        }
+        return head;
+    }
+}  61. Rotate List
+
+Medium
+
+Companies:
+ Microsoft ✯   Bloomberg ✯  
+
+Given the head of a linked list, rotate the list to the right by k places.
+ 
+Example 1:
+￼
+Input: head = [1,2,3,4,5], k = 2
+Output: [4,5,1,2,3]
+Example 2:
+￼
+Input: head = [0,1,2], k = 4
+Output: [2,0,1]
+ 
+Constraints:
+* The number of nodes in the list is in the range [0, 500].
+* -100 <= Node.val <= 100
+* 0 <= k <= 2 * 109
+
+Solution:
+
+class Solution {
+    public ListNode findNewLast(ListNode head,int beforeLast){
+        int count = 1;
+        while(head !=null){
+            if(count == beforeLast) return head;
+            count++;
+            head = head.next;
+        }
+        return head;
+    }
+    public ListNode rotateRight(ListNode head, int k) {
+        if(head == null || k == 0) return head;
+        ListNode tail = head;
+        int len = 1;
+        while(tail.next != null){
+            len++;
+            tail = tail.next;
+        }
+        if(k % len == 0) return head;
+        k = k % len;
+        tail.next = head;
+        ListNode newTail = findNewLast(head,len-k);
+        head = newTail.next;
+        newTail.next = null;
+        return head;
+    }
+}   21. Merge Two Sorted Lists
+
+Companies:
+ Amazon ✯   Microsoft ✯   Facebook ✯   Adobe ✯   Oracle ✯   Uber   Google   Bloomberg   Shopee   Accenture  
+
+You are given the heads of two sorted linked lists list1 and list2.
+Merge the two lists into one sorted list. The list should be made by splicing together the nodes of the first two lists.
+Return the head of the merged linked list.
+ 
+Example 1:
+￼
+Input: list1 = [1,2,4], list2 = [1,3,4]
+Output: [1,1,2,3,4,4]
+Example 2:
+Input: list1 = [], list2 = []
+Output: []
+Example 3:
+Input: list1 = [], list2 = [0]
+Output: [0]
+ 
+Constraints:
+* The number of nodes in both lists is in the range [0, 50].
+* -100 <= Node.val <= 100
+* Both list1 and list2 are sorted in non-decreasing order
+
+
+Solution:
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        if(list1 == null) return list2;
+        if(list1 == null) return list1;
+        if(list1 == null && list2 == null) return null;
+
+        ListNode temp1 = list1;
+        ListNode temp2 = list2;
+        ListNode dummy = new ListNode(-1);
+        ListNode temp = dummy;
+        
+        while(temp1 != null && temp2 != null){
+            if(temp1.val < temp2.val){
+                temp.next = temp1;
+                temp = temp.next;
+                temp1 = temp1.next;
+            }
+            else{
+                temp.next = temp2;
+                temp = temp.next;
+                temp2 = temp2.next;
+
+            }
+        }
+        if(temp1 != null){
+            temp.next = temp1;
+        }
+        else{
+            temp.next= temp2;
+        }
+
+        return dummy.next;
+        
+    }
+}
+
+
+
+
+Flattening a Linked List
+
+
+Difficulty: Medium
+
+Given a linked list containing n head nodes where every node in the linked list contains two pointers: (i) next points to the next node in the list. (ii) bottom pointer to a sub-linked list where the current node is the head. Each of the sub-linked lists nodes and the head nodes are sorted in ascending order based on their data. Your task is to flatten the linked list such that all the nodes appear in a single level while maintaining the sorted order.
+Note: 1. ↓ represents the bottom pointer and -> represents the next pointer. 2. The flattened list will be printed using the bottom pointer instead of the next pointer.
+Examples:
+Input:
+￼
+ Output: 5-> 7-> 8-> 10 -> 19-> 20-> 22-> 28-> 30-> 35-> 40-> 45-> 50. Explanation: 
+Bottom pointer of 5 is pointing to 7.
+Bottom pointer of 7 is pointing to 8.
+Bottom pointer of 8 is pointing to 10 and so on.
+Input:
+￼
+ 
+Output: 5-> 7-> 8-> 10-> 19-> 22-> 28-> 30-> 50 Explanation:
+Bottom pointer of 5 is pointing to 7.
+Bottom pointer of 7 is pointing to 8.
+Bottom pointer of 8 is pointing to 10 and so on.
+Constraints: 0 <= n <= 100 1 <= number of nodes in sub-linked list(mi) <= 50 1 <= node->data <= 104
+Try more examples
+
+Companies:
+
+Paytm,Flipkart,Amazon,Microsoft,Snapdeal,24*7 Innovation Labs,Payu,Visa,Goldman Sachs,Qualcomm,Drishti-Soft
+
+
+
+Solution:
+class Solution {
+    public static Node mergeLinkedLists(Node list1,Node list2){
+        Node dummy = new Node(-1);
+        Node temp = dummy;
+        while(list1 != null && list2 != null){
+            if(list1.data < list2.data){
+                temp.bottom = list1;
+                temp = list1;
+                list1 = list1.bottom;
+            }
+            else{
+                temp.bottom = list2;
+                temp = list2;
+                list2 = list2.bottom;
+            }
+            temp.next = null;
+        }
+        
+        if(list1 != null) 
+                temp.bottom = list1;
+            else
+                temp.bottom = list2;
+                
+        return dummy.bottom;
+        
+    }
+    Node flatten(Node root) {
+        if(root == null || root.next == null) return root;
+        Node mergedHead = flatten(root.next);
+        return mergeLinkedLists(root,mergedHead);
+    }
+}  
+
+23. Merge k Sorted Lists
+
+Hard
+
+Companies:
+ Facebook ✯   Amazon ✯   Microsoft ✯   Apple ✯   Google ✯   ByteDance   VMware   Adobe   Indeed   LinkedIn   Oracle   Yandex   Bloomberg   Walmart Global Tech   Shopee   tiktok   Sprinklr   TuSimple  
+
+You are given an array of k linked-lists lists, each linked-list is sorted in ascending order.
+Merge all the linked-lists into one sorted linked-list and return it.
+ 
+Example 1:
+Input: lists = [[1,4,5],[1,3,4],[2,6]]
+Output: [1,1,2,3,4,4,5,6]
+Explanation: The linked-lists are:
+[
+  1->4->5,
+  1->3->4,
+  2->6
+]
+merging them into one sorted list:
+1->1->2->3->4->4->5->6
+Example 2:
+Input: lists = []
+Output: []
+Example 3:
+Input: lists = [[]]
+Output: []
+ 
+Constraints:
+* k == lists.length
+* 0 <= k <= 104
+* 0 <= lists[i].length <= 500
+* -104 <= lists[i][j] <= 104
+* lists[i] is sorted in ascending order.
+* The sum of lists[i].length will not exceed 104
+
+
+Solution:  /**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+
+class Solution {
+    public ListNode mergeKLists(ListNode[] lists) {
+        if(lists == null || lists.length == 0) return null;
+        
+        PriorityQueue<ListNode> minHeap = new PriorityQueue<>((a,b)->a.val-b.val);
+        for(ListNode node : lists){
+            if(node != null)
+                minHeap.offer(node);
+        }
+        ListNode dummy = new ListNode(0);
+        ListNode temp = dummy;
+        while(!minHeap.isEmpty()){
+            ListNode minNode =  minHeap.poll();
+            temp.next = minNode;
+            temp = minNode;
+
+            if(minNode.next != null)
+                minHeap.offer(minNode.next);
+        }
+
+        return dummy.next;
+         
+    }
+}
+
+148. Sort List
+
+Medium
+
+Companies:
+ Facebook ✯   Microsoft ✯   Amazon ✯   ByteDance ✯   Apple ✯  
+
+Given the head of a linked list, return the list after sorting it in ascending order.
+ 
+Example 1:
+￼
+Input: head = [4,2,1,3]
+Output: [1,2,3,4]
+Example 2:
+￼
+Input: head = [-1,5,3,4,0]
+Output: [-1,0,3,4,5]
+Example 3:
+Input: head = []
+Output: []
+ 
+Constraints:
+* The number of nodes in the list is in the range [0, 5 * 104].
+* -105 <= Node.val <= 105
+ 
+Follow up: Can you sort the linked list in O(n logn) time and O(1) memory (i.e. constant space)?
+
+Solution:
+class Solution {
+    public ListNode findMiddle(ListNode head){
+        ListNode temp = head;
+        ListNode slow = temp;
+        ListNode fast = temp.next;
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+    public ListNode mergeLists(ListNode left,ListNode right){
+        ListNode dummy = new ListNode(1);
+        ListNode temp = dummy;
+        while(left != null && right != null){
+            if(left.val < right.val){
+                temp.next = left;
+                temp = left;
+                left = left.next;
+            }
+            else{
+                temp.next = right;
+                temp = right;
+                right = right.next;
+            }
+        }
+        if(left != null)
+            temp.next = left;
+        else
+            temp.next = right;
+        return dummy.next;
+    }
+    public ListNode sortList(ListNode head) {
+        if(head == null || head.next == null) return head;
+
+        ListNode midHead = findMiddle(head);
+
+        ListNode slowHead = head;
+        ListNode fastHead = midHead.next;
+        midHead.next = null;
+
+        ListNode left =  sortList(slowHead);
+        ListNode right =  sortList(fastHead);
+        return mergeLists(left,right);
+    }
+}
+
+138. Copy List with Random Pointer
+Solved
+
+Medium
+
+Topics
+
+Companies:
+ Facebook ✯   Flipkart ✯   Morgan Stanley ✯   OYO ✯   Snapdeal ✯   DE Shaw   MakeMyTrip   Ola   Walmart   Adobe   BankBazaar   Amazon   Myntra   Cars 24   Paytm   Meesho   UrbanClap   Goldman Sachs   Sprinklr   Pegasystems   Western Digital   Times Internet   Credit Suisse   Greatwits Services Pvt Ltd   Citrix   Cargo Flash pvt   Aditya Birla group   Microsoft   Bloomberg   Google   Apple  
+
+
+Hint
+A linked list of length n is given such that each node contains an additional random pointer, which could point to any node in the list, or null.
+Construct a deep copy of the list. The deep copy should consist of exactly n brand new nodes, where each new node has its value set to the value of its corresponding original node. Both the next and random pointer of the new nodes should point to new nodes in the copied list such that the pointers in the original list and copied list represent the same list state. None of the pointers in the new list should point to nodes in the original list.
+For example, if there are two nodes X and Y in the original list, where X.random --> Y, then for the corresponding two nodes x and y in the copied list, x.random --> y.
+Return the head of the copied linked list.
+The linked list is represented in the input/output as a list of n nodes. Each node is represented as a pair of [val, random_index] where:
+* val: an integer representing Node.val
+* random_index: the index of the node (range from 0 to n-1) that the random pointer points to, or null if it does not point to any node.
+Your code will only be given the head of the original linked list.
+ 
+Example 1:
+￼
+Input: head = [[7,null],[13,0],[11,4],[10,2],[1,0]]
+Output: [[7,null],[13,0],[11,4],[10,2],[1,0]]
+Example 2:
+￼
+Input: head = [[1,1],[2,1]]
+Output: [[1,1],[2,1]]
+Example 3:
+￼
+Input: head = [[3,null],[3,0],[3,null]]
+Output: [[3,null],[3,0],[3,null]]
+ 
+Constraints:
+* 0 <= n <= 1000
+* -104 <= Node.val <= 104
+* Node.random is null or is pointing to some node in the linked list.
+
+Solution:
+/*
+// Definition for a Node.
+class Node {
+    int val;
+    Node next;
+    Node random;
+
+    public Node(int val) {
+        this.val = val;
+        this.next = null;
+        this.random = null;
+    }
+}
+*/
+
+class Solution {
+    public void connectRandomPointers(Node head){
+        Node temp = head;
+        while(temp != null){
+            Node ran = temp.random;
+            temp.next.random =  ran != null ? ran.next : null;
+            temp = temp.next.next;
+        }
+
+    }
+    public void createDeepCopy(Node head){
+        Node temp = head;
+        while(temp != null){
+            Node nextEle = temp.next;
+            Node copy = new Node(temp.val);
+            copy.next = nextEle;
+            temp.next = copy;
+            temp = nextEle;
+        }
+
+    }
+    public Node getDeepCopy(Node head){
+        Node dummy = new Node(1);
+        Node temp = head;
+        Node res = dummy;
+        
+        while(temp != null){
+            res.next = temp.next;
+            res = res.next;
+            temp.next = temp.next != null ? temp.next.next:null;
+            temp = temp.next;
+        }
+        return dummy.next;
+    }
+    public Node copyRandomList(Node head) {
+        if(head == null) return null;
+        createDeepCopy(head);
+        connectRandomPointers(head);
+        return getDeepCopy(head);
+
+    }
+}
+
+1472. Design Browser History
+
+Medium
+
+Topics
+
+Companies:
+ Bloomberg ✯   Roblox ✯   Amazon ✯   Oracle ✯  
+
+Hint
+You have a browser of one tab where you start on the homepage and you can visit another url, get back in the history number of steps or move forward in the history number of steps.
+Implement the BrowserHistory class:
+* BrowserHistory(string homepage) Initializes the object with the homepage of the browser.
+* void visit(string url) Visits url from the current page. It clears up all the forward history.
+* string back(int steps) Move steps back in history. If you can only return x steps in the history and steps > x, you will return only x steps. Return the current url after moving back in history at most steps.
+* string forward(int steps) Move steps forward in history. If you can only forward x steps in the history and steps > x, you will forward only x steps. Return the current url after forwarding in history at most steps.
+ 
+Example:
+Input:
+["BrowserHistory","visit","visit","visit","back","back","forward","visit","forward","back","back"]
+[["leetcode.com"],["google.com"],["facebook.com"],["youtube.com"],[1],[1],[1],["linkedin.com"],[2],[2],[7]]
+Output:
+[null,null,null,null,"facebook.com","google.com","facebook.com",null,"linkedin.com","google.com","leetcode.com"]
+
+Explanation:
+BrowserHistory browserHistory = new BrowserHistory("leetcode.com");
+browserHistory.visit("google.com");       // You are in "leetcode.com". Visit "google.com"
+browserHistory.visit("facebook.com");     // You are in "google.com". Visit "facebook.com"
+browserHistory.visit("youtube.com");      // You are in "facebook.com". Visit "youtube.com"
+browserHistory.back(1);                   // You are in "youtube.com", move back to "facebook.com" return "facebook.com"
+browserHistory.back(1);                   // You are in "facebook.com", move back to "google.com" return "google.com"
+browserHistory.forward(1);                // You are in "google.com", move forward to "facebook.com" return "facebook.com"
+browserHistory.visit("linkedin.com");     // You are in "facebook.com". Visit "linkedin.com"
+browserHistory.forward(2);                // You are in "linkedin.com", you cannot move forward any steps.
+browserHistory.back(2);                   // You are in "linkedin.com", move back two steps to "facebook.com" then to "google.com". return "google.com"
+browserHistory.back(7);                   // You are in "google.com", you can move back only one step to "leetcode.com". return "leetcode.com"
+ 
+Constraints:
+* 1 <= homepage.length <= 20
+* 1 <= url.length <= 20
+* 1 <= steps <= 100
+* homepage and url consist of  '.' or lower case English letters.
+* At most 5000 calls will be made to visit, back, and forward.
+
+Solution:
+class Node {
+        String data;
+        Node next;
+        Node back;
+        Node(String url){
+            this.data = url;
+            this.next = null;
+            this.back = null;
+        }
+
+        Node(String url,Node next,Node back){
+            this.data = url;
+            this.next = next;
+            this.back = back;
+        }
+    }
+class BrowserHistory {
+
+    Node currentPage;
+    public BrowserHistory(String homepage) {
+
+        this.currentPage = new Node(homepage);
+    }
+    
+    public void visit(String url) {
+        Node visit = new Node(url);
+        currentPage.next = visit;
+        visit.back = currentPage;
+        currentPage = visit;
+    }
+    
+    public String back(int steps) {
+        while(steps > 0){
+            if(currentPage.back != null){
+                currentPage = currentPage.back;
+            }
+            else
+                break;
+            steps--;
+        }
+        return currentPage.data;
+    }
+    
+    public String forward(int steps) {
+        while(steps > 0){
+            if(currentPage.next != null){
+                currentPage = currentPage.next;
+            }
+            else
+                break;
+            steps--;
+        }
+        return currentPage.data;
+    }
+}
+
+/**
+ * Your BrowserHistory object will be instantiated and called as such:
+ * BrowserHistory obj = new BrowserHistory(homepage);
+ * obj.visit(url);
+ * String param_2 = obj.back(steps);
+ * String param_3 = obj.forward(steps);
+ */
+
+
+							STACKS&QUEUES
+  225. Implement Stack using Queues
+Solved
+
+Companies:
+ Amazon ✯   Accolite ✯   Microsoft ✯   OYO ✯   Snapdeal ✯   DE Shaw   Oracle   Adobe   Cisco   Grofers   CouponDunia   Kritikal Solutions   Paypal   Accenture   Big Basket   LinkedIn   Intuit   Samsung   American Express   Qualcomm   Dunzo   MakeMyTrip   Tata Consultancy Services (TCS)   Red Hat   JPMorgan Chase and Co.   Publicis Sapient   SAP Labs   Twilio   Kempston Global   Nagarro   IHS Markit   Incedo Inc.   Paytm   HashedIn   Nsquare   Bharti Airtel   Teradata   Nutanix   InMobi   Mindfire Solutions   Jio Platforms Limited   Philips   Docquity   Airtel   Blue Yonder   Guardian Life   Oportun   Attentive AI Solutions Pvt Ltd.   Windmill Smart Solution Pvt Limited   Impact Analytics   Cloudera   Navis   Indiamart   Genpact Pvt Ltd   Raja software  
+
+
+Implement a last-in-first-out (LIFO) stack using only two queues. The implemented stack should support all the functions of a normal stack (push, top, pop, and empty).
+Implement the MyStack class:
+* void push(int x) Pushes element x to the top of the stack.
+* int pop() Removes the element on the top of the stack and returns it.
+* int top() Returns the element on the top of the stack.
+* boolean empty() Returns true if the stack is empty, false otherwise.
+Notes:
+* You must use only standard operations of a queue, which means that only push to back, peek/pop from front, size and is empty operations are valid.
+* Depending on your language, the queue may not be supported natively. You may simulate a queue using a list or deque (double-ended queue) as long as you use only a queue's standard operations.
+ 
+Example 1:
+Input
+["MyStack", "push", "push", "top", "pop", "empty"]
+[[], [1], [2], [], [], []]
+Output
+[null, null, null, 2, 2, false]
+
+Explanation
+MyStack myStack = new MyStack();
+myStack.push(1);
+myStack.push(2);
+myStack.top(); // return 2
+myStack.pop(); // return 2
+myStack.empty(); // return False
+ 
+Constraints:
+* 1 <= x <= 9
+* At most 100 calls will be made to push, pop, top, and empty.
+* All the calls to pop and top are valid.
+ 
+Follow-up: Can you implement the stack using only one queue?
+
+Solution:
+
+class MyStack {
+
+    Queue<Integer> q = new LinkedList<Integer>();
+
+    public MyStack() {
+    }
+    
+    public void push(int x) {
+        q.add(x);
+        for(int i = 0;i<q.size()-1;i++){
+            q.add(q.remove());
+        }
+    }
+    
+    public int pop() {
+        return q.remove();
+    }
+    
+    public int top() {
+        return q.peek();
+    }
+    
+    public boolean empty() {
+        return q.size() == 0; 
+    }
+}  232. Implement Queue using Stacks
+
+Companies:
+ Amazon ✯   Microsoft ✯   Goldman Sachs ✯   eBay ✯   Google ✯  
+
+Implement a first in first out (FIFO) queue using only two stacks. The implemented queue should support all the functions of a normal queue (push, peek, pop, and empty).
+Implement the MyQueue class:
+* void push(int x) Pushes element x to the back of the queue.
+* int pop() Removes the element from the front of the queue and returns it.
+* int peek() Returns the element at the front of the queue.
+* boolean empty() Returns true if the queue is empty, false otherwise.
+Notes:
+* You must use only standard operations of a stack, which means only push to top, peek/pop from top, size, and is empty operations are valid.
+* Depending on your language, the stack may not be supported natively. You may simulate a stack using a list or deque (double-ended queue) as long as you use only a stack's standard operations.
+ 
+Example 1:
+Input
+["MyQueue", "push", "push", "peek", "pop", "empty"]
+[[], [1], [2], [], [], []]
+Output
+[null, null, null, 1, 1, false]
+
+Explanation
+MyQueue myQueue = new MyQueue();
+myQueue.push(1); // queue is: [1]
+myQueue.push(2); // queue is: [1, 2] (leftmost is front of the queue)
+myQueue.peek(); // return 1
+myQueue.pop(); // return 1, queue is [2]
+myQueue.empty(); // return false
+ 
+Constraints:
+* 1 <= x <= 9
+* At most 100 calls will be made to push, pop, peek, and empty.
+* All the calls to pop and peek are valid.
+ 
+Follow-up: Can you implement the queue such that each operation is amortized O(1) time complexity? In other words, performing n operations will take overall O(n) time even if one of those operations may take longer.
+
+Solution: class MyQueue {
+
+    Stack<Integer> input = new Stack<>();
+    Stack<Integer> output = new Stack<>();
+
+    public MyQueue() {
+        
+    }
+    
+    public void push(int x) {
+        while(!input.empty()){
+            output.push(input.pop());
+        }
+        input.push(x);
+        while(!output.empty()){
+            input.push(output.pop());
+        }
+        
+    }
+    
+    public int pop() {
+        return input.pop();
+    }
+    
+    public int peek() {
+        return input.peek();
+    }
+    
+    public boolean empty() {
+        return input.empty();
+    }
+}
+
+
+Difficulty: Medium
+
+Given an infix expression in the form of string s. Convert this infix expression to a postfix expression.
+* Infix expression: The expression of the form a op b. When an operator is in between every pair of operands.
+* Postfix expression: The expression of the form a b op. When an operator is followed for every pair of operands.
+Note: The order of precedence is: ^ greater than * equals to / greater than + equals to -. Ignore the right associativity of ^.
+Examples :
+Input: s = "a+b*(c^d-e)^(f+g*h)-i" 
+Output: abcd^e-fgh*+^*+i- 
+
+Explanation: After converting the infix expression into postfix expression, the resultant expression will be abcd^e-fgh*+^*+i-
+
+Input: s = "A*(B+C)/D" 
+Output: ABC+*D/ 
+Explanation: After converting the infix expression into postfix expression, the resultant expression will be ABC+*D/
+
+Input: s = "(a+b)*(c+d)" 
+Output: ab+cd+*
+Constraints: 1 ≤ s.length ≤ 30
+Try more examples
+
+Company Tags
+
+Paytm,VMWare,Microsoft
+
+Solution: class Solution {
+    public static int findPriority(char ch){
+        if(ch == '^')
+            return 3;
+        else if(ch == '*' || ch == '/')
+            return 2;
+        else if(ch == '+' || ch == '-')
+            return 1;
+        return -1;
+        
+    }
+    // Function to convert an infix expression to a postfix expression.
+    public static String infixToPostfix(String s) {
+       Stack<Character> st = new Stack<>();
+       int i = 0;
+       int len = s.length();
+       String res = "";
+       while(i<len){
+           if(s.charAt(i) >= 'A' && s.charAt(i) <='Z' ||
+              s.charAt(i) >= 'a' && s.charAt(i) <= 'z' ||
+              s.charAt(i) >= '0' && s.charAt(i) <= '9'){
+                  res+= s.charAt(i);
+              }
+            else if(s.charAt(i) == '('){
+                st.push(s.charAt(i));
+            }
+            else if(s.charAt(i) == ')'){
+                while(!st.isEmpty() && st.peek() != '('){
+                    res += st.peek();
+                    st.pop();
+                }
+                st.pop();
+                
+            }
+            else{
+                while(!st.isEmpty() && findPriority(s.charAt(i)) <= findPriority(st.peek())){
+                    res += st.peek();
+                    st.pop();
+                }
+                st.push(s.charAt(i));
+            }
+            i++;
+       }
+       
+       while(!st.isEmpty()){
+           res += st.pop();
+       }
+       
+       return res;
+     
+    }
+}
+
+
+155. Min Stack
+
+Medium
+
+Companies:
+ Amazon ✯   Microsoft ✯   Bloomberg ✯   Facebook ✯   Google ✯   Salesforce   Adobe   Oracle  
+
+Hint
+Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.
+Implement the MinStack class:
+* MinStack() initializes the stack object.
+* void push(int val) pushes the element val onto the stack.
+* void pop() removes the element on the top of the stack.
+* int top() gets the top element of the stack.
+* int getMin() retrieves the minimum element in the stack.
+You must implement a solution with O(1) time complexity for each function.
+ 
+Example 1:
+Input
+["MinStack","push","push","push","getMin","pop","top","getMin"]
+[[],[-2],[0],[-3],[],[],[],[]]
+
+Output
+[null,null,null,null,-3,null,0,-2]
+
+Explanation
+MinStack minStack = new MinStack();
+minStack.push(-2);
+minStack.push(0);
+minStack.push(-3);
+minStack.getMin(); // return -3
+minStack.pop();
+minStack.top();    // return 0
+minStack.getMin(); // return -2
+ 
+Constraints:
+* -231 <= val <= 231 - 1
+* Methods pop, top and getMin operations will always be called on non-empty stacks.
+* At most 3 * 104 calls will be made to push, pop, top, and getMin.
+* 
+
+Solution: 
+class MinStack {
+    Stack<Long> st = new Stack<>();
+    Long mini =Long.MAX_VALUE;
+    public MinStack() {
+        
+    }
+    
+    public void push(int value) {
+        Long val = Long.valueOf(value);
+        if(st.isEmpty()){
+            st.push(val);
+            mini = val;
+        }
+        else{
+            if(val < mini){
+                st.push(2*val - mini);
+                mini = val;
+            }
+            else
+                st.push(val);
+        }
+    }
+    
+    public void pop() {
+        if(st.isEmpty()) return;
+        Long val = st.pop();
+        if(val < mini){
+            mini = 2*mini - val;
+        }
+    }
+    
+    public int top() {
+       Long val = st.peek();
+       if(val < mini)
+            return mini.intValue();
+        return val.intValue();
+    }
+    
+    public int getMin() {
+        return mini.intValue();
+    }
+}
+
+/**
+ * Your MinStack object will be instantiated and called as such:
+ * MinStack obj = new MinStack();
+ * obj.push(val);
+ * obj.pop();
+ * int param_3 = obj.top();
+ * int param_4 = obj.getMin();
+ */
+ 
+496. Next Greater Element I
+
+Companies:
+ Amazon ✯   Apple ✯   Bloomberg ✯   Microsoft ✯   Adobe ✯   Google   Uber   Facebook   Yahoo   Goldman Sachs  
+
+The next greater element of some element x in an array is the first greater element that is to the right of x in the same array.
+You are given two distinct 0-indexed integer arrays nums1 and nums2, where nums1 is a subset of nums2.
+For each 0 <= i < nums1.length, find the index j such that nums1[i] == nums2[j] and determine the next greater element of nums2[j] in nums2. If there is no next greater element, then the answer for this query is -1.
+Return an array ans of length nums1.length such that ans[i] is the next greater element as described above.
+ 
+Example 1:
+Input: nums1 = [4,1,2], nums2 = [1,3,4,2]
+Output: [-1,3,-1]
+Explanation: The next greater element for each value of nums1 is as follows:
+- 4 is underlined in nums2 = [1,3,4,2]. There is no next greater element, so the answer is -1.
+- 1 is underlined in nums2 = [1,3,4,2]. The next greater element is 3.
+- 2 is underlined in nums2 = [1,3,4,2]. There is no next greater element, so the answer is -1.
+Example 2:
+Input: nums1 = [2,4], nums2 = [1,2,3,4]
+Output: [3,-1]
+Explanation: The next greater element for each value of nums1 is as follows:
+- 2 is underlined in nums2 = [1,2,3,4]. The next greater element is 3.
+- 4 is underlined in nums2 = [1,2,3,4]. There is no next greater element, so the answer is -1.
+ 
+Constraints:
+* 1 <= nums1.length <= nums2.length <= 1000
+* 0 <= nums1[i], nums2[i] <= 104
+* All integers in nums1 and nums2 are unique.
+* All the integers of nums1 also appear in nums2.
+ 
+Follow up: Could you find an O(nums1.length + nums2.length) solution?
+
+Solution:
+ class Solution {
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        Stack<Integer> st = new Stack<>();
+        int[] nge = new int[nums1.length];
+        int[] mp = new int[1000000];
+        for(int i = 0;i<nums2.length;i++){
+            while(!st.isEmpty() && st.peek() < nums2[i]){
+                mp[st.pop()] = nums2[i];
+            }
+            st.push(nums2[i]);
+        }
+
+        for(int i = 0;i<nums1.length;i++){
+            int val = mp[nums1[i]];
+            if(val == 0)
+                nge[i] = -1;
+            else
+                nge[i] = val;
+        }
+        return nge;
+    }
+}
+
+
+503. Next Greater Element II
+
+Medium
+
+Topics
+
+Companies:
+ Amazon ✯   TikTok ✯   Yahoo ✯   Apple ✯   Facebook ✯   Adobe   Google   Bloomberg   Microsoft   Samsung  
+
+Given a circular integer array nums (i.e., the next element of nums[nums.length - 1] is nums[0]), return the next greater number for every element in nums.
+The next greater number of a number x is the first greater number to its traversing-order next in the array, which means you could search circularly to find its next greater number. If it doesn't exist, return -1 for this number.
+ 
+Example 1:
+Input: nums = [1,2,1]
+Output: [2,-1,2]
+Explanation: The first 1's next greater number is 2; 
+The number 2 can't find next greater number. 
+The second 1's next greater number needs to search circularly, which is also 2.
+Example 2:
+Input: nums = [1,2,3,4,3]
+Output: [2,3,4,-1,4]
+ 
+Constraints:
+* 1 <= nums.length <= 104
+* -109 <= nums[i] <= 109
+* 
+
+Solution:
+
+class Solution {
+    public int[] nextGreaterElements(int[] nums) {
+        Stack<Integer> st = new Stack<>();
+        int len = nums.length;
+        int[] nge = new int[len];
+        for(int i = 2*len - 1;i >= 0;i--){
+            while(!st.isEmpty() && st.peek() <= nums[i % len]){
+                st.pop();
+            }
+            if(i < len){
+                nge[i%len] = st.isEmpty() ? -1:st.peek();
+            }
+            st.push(nums[i%len]);
+        }
+        return nge;
+    }
+}
+ 
+Smaller on Left
+
+Difficulty: Medium  Companies:
+Not asked just for practice
+
+Given an array a of integers of length n, find the nearest smaller number for every element such that the smaller element is on left side.If no small element present on the left print -1.
+
+Example 1:
+Input: n = 3 a = {1, 6, 2} 
+Output: -1 1 1 
+Explaination: There is no number at the left of 1. Smaller number than 6 and 2 is 1.
+
+Example 2:
+Input: n = 6 a = {1, 5, 0, 3, 4, 5} 
+Output: -1 1 -1 0 3 4 
+Explaination: Upto 3 it is easy to see the smaller numbers. But for 4 the smaller numbers are 1, 0 and 3. But among them 3 is closest. Similary for 5 it is 4.
+
+Your Task: You do not need to read input or print anything. Your task is to complete the function leftSmaller() which takes n and a as input parameters and returns the list of smaller numbers.
+
+Expected Time Complexity: O(n) Expected Auxiliary Space: O(n)
+Constraints: 1 ≤ n ≤ 10000 0 ≤ a[i] ≤ 104  
+Try more examples
+
+Solution:
+class Solution{
+    static List<Integer> leftSmaller(int n, int a[])
+    {
+        int len = a.length;
+        Stack<Integer> st = new Stack<>();
+        List<Integer> nse = new ArrayList<>();
+        for(int i = 0;i<len;i++){
+            while(!st.isEmpty() && st.peek() >= a[i]){
+                st.pop();
+            }
+            nse.add(st.isEmpty() ? -1 : st.peek());
+            st.push(a[i]);
+        }
+        return nse;
+    }
+}
+  42. Trapping Rain Water
+
+Hard
+
+Topics
+
+Companies:
+ Amazon ✯   Goldman Sachs ✯   Facebook ✯   Bloomberg ✯   Microsoft ✯   Google   Apple   Adobe   Uber   Qualtrics   Rubrik   Snapchat   Intel   Oracle   Paypal   Tesla   Intuit   Citadel   Visa   ServiceNow   National Instruments   Sapient 
+
+Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.
+ 
+Example 1:
+￼
+Input: height = [0,1,0,2,1,0,1,3,2,1,2,1]
+Output: 6
+Explanation: The above elevation map (black section) is represented by array [0,1,0,2,1,0,1,3,2,1,2,1]. In this case, 6 units of rain water (blue section) are being trapped.
+Example 2:
+Input: height = [4,2,0,3,2,5]
+Output: 9
+ 
+Constraints:
+* n == height.length
+* 1 <= n <= 2 * 104
+* 0 <= height[i] <= 105
+
+Solution:
+class Solution {
+    public int trap(int[] height) {
+        int len = height.length;
+        int left = 0,right = len-1;
+        int lMax = 0,rMax = 0,tot = 0;
+        while(left <= right){
+            if(height[left] < height[right]){
+                if(lMax > height[left]){
+                    tot += lMax - height[left];
+                }
+                else
+                    lMax = height[left];
+                left++;
+            }
+            else{
+                if(rMax > height[right]){
+                    tot += rMax-height[right];
+                }
+                else
+                    rMax = height[right];
+
+                right--;
+            }
+            
+        }
+        return tot;
+    }
+}
+
+907. Sum of Subarray Minimums
+
+Medium
+
+Companies:
+ Amazon ✯   Microsoft ✯   Apple ✯   Bloomberg ✯   Yahoo ✯   Google   Dunzo   DE Shaw   PhonePe  
+
+Given an array of integers arr, find the sum of min(b), where b ranges over every (contiguous) subarray of arr. Since the answer may be large, return the answer modulo 109 + 7.
+ 
+Example 1:
+Input: arr = [3,1,2,4]
+Output: 17
+Explanation: 
+Subarrays are [3], [1], [2], [4], [3,1], [1,2], [2,4], [3,1,2], [1,2,4], [3,1,2,4]. 
+Minimums are 3, 1, 2, 4, 1, 1, 2, 1, 1, 1.
+Sum is 17.
+Example 2:
+Input: arr = [11,81,94,43,3]
+Output: 444
+ 
+Constraints:
+* 1 <= arr.length <= 3 * 104
+* 1 <= arr[i] <= 3 * 104
+
+Solution:
+class Solution {
+    public int[] findPsee(int[] arr){
+        Stack<Integer> st = new Stack<>();
+        int[] psee = new int[arr.length];
+        for(int i = 0;i<arr.length;i++){
+            while(!st.isEmpty() && arr[st.peek()] > arr[i]){
+                st.pop();
+            }
+            psee[i] = st.isEmpty() ? -1 : st.peek();
+            st.push(i);
+        }
+        return psee;
+    }
+    public int[] findNse(int[] arr){
+        Stack<Integer> st = new Stack<>();
+        int[] nse = new int[arr.length];
+
+        for(int i = arr.length-1;i>=0;i--){
+            while(!st.isEmpty() && arr[st.peek()] >= arr[i]){
+                st.pop();
+            }
+            nse[i] = st.isEmpty() ? arr.length : st.peek();
+            st.push(i);
+        }
+
+        return nse;
+    }
+    public int sumSubarrayMins(int[] arr) {
+        int len = arr.length;
+        long tot = 0;
+        int MOD = 1000000007;
+        int[] psee = findPsee(arr);
+        int[] nse  = findNse(arr);
+
+        for(int i = 0;i<len;i++){
+            int left = i - psee[i];
+            int right = nse[i] - i;
+            tot = (tot + (long) left * right * arr[i]) % MOD;
+        }
+        return (int)tot;
+    }
+}  2104. Sum of Subarray Ranges
+Medium
+
+Companies:
+ JPMorgan ✯   Amazon ✯   Apple ✯  
+
+Hint
+You are given an integer array nums. The range of a subarray of nums is the difference between the largest and smallest element in the subarray.
+Return the sum of all subarray ranges of nums.
+A subarray is a contiguous non-empty sequence of elements within an array.
+ 
+Example 1:
+Input: nums = [1,2,3]
+Output: 4
+Explanation: The 6 subarrays of nums are the following:
+[1], range = largest - smallest = 1 - 1 = 0 
+[2], range = 2 - 2 = 0
+[3], range = 3 - 3 = 0
+[1,2], range = 2 - 1 = 1
+[2,3], range = 3 - 2 = 1
+[1,2,3], range = 3 - 1 = 2
+So the sum of all ranges is 0 + 0 + 0 + 1 + 1 + 2 = 4.
+Example 2:
+Input: nums = [1,3,3]
+Output: 4
+Explanation: The 6 subarrays of nums are the following:
+[1], range = largest - smallest = 1 - 1 = 0
+[3], range = 3 - 3 = 0
+[3], range = 3 - 3 = 0
+[1,3], range = 3 - 1 = 2
+[3,3], range = 3 - 3 = 0
+[1,3,3], range = 3 - 1 = 2
+So the sum of all ranges is 0 + 0 + 0 + 2 + 0 + 2 = 4.
+Example 3:
+Input: nums = [4,-2,-3,4,1]
+Output: 59
+Explanation: The sum of all subarray ranges of nums is 59.
+ 
+Constraints:
+* 1 <= nums.length <= 1000
+* -109 <= nums[i] <= 109
+
+Solution:
+class Solution {
+    public long sumOfMinSubArrays(int[] arr){
+        Stack<Integer> st = new Stack<>();
+        long sum = 0;
+        for(int i = 0;i<= arr.length;i++){
+            while(!st.isEmpty() && (i == arr.length || arr[st.peek()] > arr[i])){
+                int ind = st.pop();
+                int left = st.isEmpty() ? -1 : st.peek();
+                int right = i;
+                sum += (long)arr[ind] * (ind - left) * (right - ind);
+            }   
+            st.push(i);
+        }
+        return sum;
+    }
+
+    public long sumOfMaxSubArrays(int[] arr){
+        Stack<Integer> st = new Stack<>();
+        long sum = 0;
+        for(int i = 0;i<= arr.length;i++){
+            while(!st.isEmpty() && (i == arr.length || arr[st.peek()] < arr[i])){
+                int ind = st.pop();
+                int left = st.isEmpty() ? -1 : st.peek();
+                int right = i;
+                sum += (long)arr[ind] * (ind - left) * (right - ind);
+            }
+            st.push(i);   
+        }
+        return sum;
+    }
+    public long subArrayRanges(int[] nums) {
+        
+        return sumOfMaxSubArrays(nums) - sumOfMinSubArrays(nums);
+    }
+}
+
+
+735. Asteroid Collision
+
+Medium
+
+Topics
+
+Companies:
+ Amazon ✯   Dunzo ✯   Flipkart ✯   Chegg ✯   Quizizz Inc. ✯   Facebook   De Shaw India   Cerner Corporation   Josh Technology Group   DoorDash   tiktok   Lyft   Microsoft   Oracle   Hotstar   Goldman Sachs  
+
+
+We are given an array asteroids of integers representing asteroids in a row. The indices of the asteriod in the array represent their relative position in space.
+For each asteroid, the absolute value represents its size, and the sign represents its direction (positive meaning right, negative meaning left). Each asteroid moves at the same speed.
+Find out the state of the asteroids after all collisions. If two asteroids meet, the smaller one will explode. If both are the same size, both will explode. Two asteroids moving in the same direction will never meet.
+ 
+Example 1:
+Input: asteroids = [5,10,-5]
+Output: [5,10]
+Explanation: The 10 and -5 collide resulting in 10. The 5 and 10 never collide.
+Example 2:
+Input: asteroids = [8,-8]
+Output: []
+Explanation: The 8 and -8 collide exploding each other.
+Example 3:
+Input: asteroids = [10,2,-5]
+Output: [10]
+Explanation: The 2 and -5 collide resulting in -5. The 10 and -5 collide resulting in 10.
+ 
+Constraints:
+* 2 <= asteroids.length <= 104
+* -1000 <= asteroids[i] <= 1000
+* asteroids[i] != 0
+
+Solution:
+
+class Solution {
+    public int[] asteroidCollision(int[] asteroids) {
+        List<Integer> st = new ArrayList<>();
+        for (int asteroid : asteroids) {
+            boolean destroyed = false;
+            while (!st.isEmpty() && asteroid < 0 && st.get(st.size() - 1) > 0) {
+                if (st.get(st.size() - 1) < -asteroid) {
+                    st.remove(st.size() - 1);
+                    continue;
+                }
+
+                else if (st.get(st.size() - 1) == -asteroid)
+                    st.remove(st.size() - 1);
+                destroyed = true;
+                break;
+            }
+            if (!destroyed) {
+                st.add(asteroid);
+            }
+        }
+        int[] res = new int[st.size()];
+        for (int i = 0; i < st.size(); i++) {
+            res[i] = st.get(i);
+        }
+        return res;
+    }
+}  84. Largest Rectangle in Histogram
+
+Hard
+
+Companies:
+ Amazon ✯   Microsoft ✯   Adobe ✯   Facebook ✯   Uber ✯   Bloomberg   ByteDance   DoorDash  
+
+Given an array of integers heights representing the histogram's bar height where the width of each bar is 1, return the area of the largest rectangle in the histogram.
+ 
+Example 1:
+￼
+Input: heights = [2,1,5,6,2,3]
+Output: 10
+Explanation: The above is a histogram where width of each bar is 1.
+The largest rectangle is shown in the red area, which has an area = 10 units.
+Example 2:
+￼
+Input: heights = [2,4]
+Output: 4
+ 
+Constraints:
+* 1 <= heights.length <= 105
+* 0 <= heights[i] <= 104
+
+Solution:
+
+class Solution {
+    public int largestRectangleArea(int[] heights) {
+        int len = heights.length;
+        int maxArea = 0;
+        Stack<Integer> st = new Stack<>();
+        for(int i = 0;i<len;i++){
+            while(!st.isEmpty() && heights[st.peek()] > heights[i]){
+                int ele = st.pop();                
+                int pse = st.isEmpty() ? -1 : st.peek();
+                int nse = i;
+                maxArea = Math.max(maxArea,heights[ele]*(nse-pse-1));
+            }
+            st.push(i);
+        }
+        while(!st.isEmpty()){
+            int ele = st.pop();            
+            int nse = len;
+            int pse = st.isEmpty()?-1:st.peek();
+            maxArea = Math.max(maxArea,heights[ele]*(nse-pse-1));
+        }
+        return maxArea;
+    }
+}
+
+
+85. Maximal Rectangle
+
+Hard
+
+Topics
+
+Companies:
+ Google ✯   Amazon ✯   Apple ✯  
+
+Given a rows x cols binary matrix filled with 0's and 1's, find the largest rectangle containing only 1's and return its area.
+ 
+Example 1:
+￼
+Input: matrix = [["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]
+Output: 6
+Explanation: The maximal rectangle is shown in the above picture.
+Example 2:
+Input: matrix = [["0"]]
+Output: 0
+Example 3:
+Input: matrix = [["1"]]
+Output: 1
+ 
+Constraints:
+* rows == matrix.length
+* cols == matrix[i].length
+* 1 <= row, cols <= 200
+* matrix[i][j] is '0' or '1'.
+
+
+class Solution {
+    public int largestHistogram(int[] arr) {
+        int len = arr.length;
+        Stack<Integer> st = new Stack<>();
+        int maxArea = 0;
+        for (int i = 0; i < len; i++) {
+            while (!st.isEmpty() && arr[st.peek()] > arr[i]) {
+                int ele = st.pop();
+                int pse = st.isEmpty() ? -1 : st.peek();
+                int nse = i;
+                maxArea = Math.max(maxArea, arr[ele] * (nse - pse - 1));
+            }
+            st.push(i);
+        }
+        while (!st.isEmpty()) {
+            int nse = len;
+            int ele = st.pop();
+            int pse = st.isEmpty() ? -1 : st.peek();
+            maxArea = Math.max(maxArea, arr[ele] * (nse - pse - 1));
+        }
+        return maxArea;
+    }
+
+    public int maximalRectangle(char[][] matrix) {
+        int len = matrix[0].length;
+        int bred = matrix.length;
+        int maxRec = 0;
+        // System.out.println("len : "+len + " bred : "+ bred);
+
+        int[] heights = new int[len];
+
+        for (int i = 0; i < bred; i++) {
+            for (int j = 0; j < len; j++) {
+                if (matrix[i][j] == '1')
+                    heights[j] += 1;
+                else
+                    heights[j] = 0;
+                
+            }
+            maxRec = Math.max(maxRec, largestHistogram(heights));
+        }
+        return maxRec;
+    }
+}
+
+
+402. Remove K Digits
+
+Medium
+
+Companies:
+ Amazon ✯   Microsoft ✯   Bloomberg ✯   Google ✯   Adobe ✯   Facebook   MakeMyTrip  
+
+Given string num representing a non-negative integer num, and an integer k, return the smallest possible integer after removing k digits from num.
+ 
+Example 1:
+Input: num = "1432219", k = 3
+Output: "1219"
+Explanation: Remove the three digits 4, 3, and 2 to form the new number 1219 which is the smallest.
+Example 2:
+Input: num = "10200", k = 1
+Output: "200"
+Explanation: Remove the leading 1 and the number is 200. Note that the output must not contain leading zeroes.
+Example 3:
+Input: num = "10", k = 2
+Output: "0"
+Explanation: Remove all the digits from the number and it is left with nothing which is 0.
+ 
+Constraints:
+* 1 <= k <= num.length <= 105
+* num consists of only digits.
+* num does not have any leading zeros except for the zero itself.
+
+Solution:
+ class Solution {
+    public String removeKdigits(String num, int k) {
+        if(num.length() == k) return "0";
+
+        Stack<Character> st = new Stack<>();
+        
+        for(char digit : num.toCharArray()){
+            while(!st.isEmpty() && k>0 && st.peek() > digit){
+                st.pop();
+                k--;
+            }
+            st.push(digit);
+        }
+        while(k > 0 && !st.isEmpty()){
+            st.pop();
+            k--;
+        }
+        
+        StringBuilder res = new StringBuilder();
+        while(!st.isEmpty()){
+            res.append(st.pop());
+        }
+        res.reverse();
+        while(res.length() > 0 && res.charAt(0) == '0'){
+            res.deleteCharAt(0);
+        }
+        return res.length() > 0 ? res.toString() : "0";
+    }
+}
+
+901. Online Stock Span
+
+Medium
+
+Topics
+
+Companies:
+ Amazon ✯   Bloomberg ✯   Adobe ✯  
+
+Design an algorithm that collects daily price quotes for some stock and returns the span of that stock's price for the current day.
+The span of the stock's price in one day is the maximum number of consecutive days (starting from that day and going backward) for which the stock price was less than or equal to the price of that day.
+* For example, if the prices of the stock in the last four days is [7,2,1,2] and the price of the stock today is 2, then the span of today is 4 because starting from today, the price of the stock was less than or equal 2 for 4 consecutive days.
+* Also, if the prices of the stock in the last four days is [7,34,1,2] and the price of the stock today is 8, then the span of today is 3 because starting from today, the price of the stock was less than or equal 8 for 3 consecutive days.
+Implement the StockSpanner class:
+* StockSpanner() Initializes the object of the class.
+* int next(int price) Returns the span of the stock's price given that today's price is price.
+ 
+Example 1:
+Input
+["StockSpanner", "next", "next", "next", "next", "next", "next", "next"]
+[[], [100], [80], [60], [70], [60], [75], [85]]
+Output
+[null, 1, 1, 1, 2, 1, 4, 6]
+
+Explanation
+StockSpanner stockSpanner = new StockSpanner();
+stockSpanner.next(100); // return 1
+stockSpanner.next(80);  // return 1
+stockSpanner.next(60);  // return 1
+stockSpanner.next(70);  // return 2
+stockSpanner.next(60);  // return 1
+stockSpanner.next(75);  // return 4, because the last 4 prices (including today's price of 75) were less than or equal to today's price.
+stockSpanner.next(85);  // return 6
+ 
+Constraints:
+* 1 <= price <= 105
+* At most 104 calls will be made to next.
+
+Solution:
+class Pair{
+        int value;
+        int ind;
+        Pair(int ind,int value){
+            this.value = value;
+            this.ind = ind;
+        }
+    }
+class StockSpanner {
+    
+    Stack<Pair> st;
+    int ind = -1;
+    public StockSpanner() {
+        st = new Stack<>();
+        ind = -1;
+    }
+    
+    public int next(int price) {
+        ind = ind+1;
+        while(!st.isEmpty() && st.peek().value<=price){
+            st.pop();
+        }
+        int ans = ind - (st.isEmpty()?-1:st.peek().ind);
+        st.push(new Pair(ind,price));
+        return ans;   
+    }
+}
+
+/**
+ * Your StockSpanner object will be instantiated and called as such:
+ * StockSpanner obj = new StockSpanner();
+ * int param_1 = obj.next(price);
+ */
+   239. Sliding Window Maximum
+
+Hard
+
+Companies:
+ Amazon ✯   Akuna Capital ✯   Databricks ✯   Dropbox ✯   Expedia ✯   IBM   American Express   Intel   LinkedIn   Mathworks   Oracle   PayPal   Splunk   Tesla   Twitter   Two Sigma   Yelp   Cruise Automation   Instacart   Goldman Sachs   Quikr   Morgan Stanley   Google   Cisco   Innovaccer   HSBC   Razorpay   Samsung   Flipkart   Walmart   OYO   Soroco   Lifesight   Hughes Systique Corporation (HSC)   Microsoft   HCL Tech   MSCI   Mercer Mettl   Incedo Inc.   Virtusa   MobiKwik   Hashedin   Cognizant   Practo   Nagarro   Wadhwani AI   Salesforce   PayTM   EPAM Systems   Cashfree Payments   Accion Labs India   Byte Bonding Tech   Emerson electric co.   Uber   Facebook   Adobe   Citadel   ByteDance   Apple   Twilio   tiktok   Bloomberg   VMware   Booking.com   DoorDash   DE Shaw   Quora  
+
+
+Hint
+You are given an array of integers nums, there is a sliding window of size k which is moving from the very left of the array to the very right. You can only see the k numbers in the window. Each time the sliding window moves right by one position.
+Return the max sliding window.
+ 
+Example 1:
+Input: nums = [1,3,-1,-3,5,3,6,7], k = 3
+Output: [3,3,5,5,6,7]
+Explanation: 
+Window position                Max
+---------------               -----
+[1  3  -1] -3  5  3  6  7       3
+ 1 [3  -1  -3] 5  3  6  7       3
+ 1  3 [-1  -3  5] 3  6  7       5
+ 1  3  -1 [-3  5  3] 6  7       5
+ 1  3  -1  -3 [5  3  6] 7       6
+ 1  3  -1  -3  5 [3  6  7]      7
+Example 2:
+Input: nums = [1], k = 1
+Output: [1]
+ 
+Constraints:
+* 1 <= nums.length <= 105
+* -104 <= nums[i] <= 104
+* 1 <= k <= nums.length
+
+
+Solution:
+class Solution {
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        int len = nums.length;
+        int[] res = new int[len - k + 1];
+        int it = 0;
+        Deque<Integer> dq = new ArrayDeque<>();
+        for (int i = 0; i < len; i++) {
+            if (!dq.isEmpty() && dq.peek() <= i - k) {
+                dq.poll();
+            }
+            while (!dq.isEmpty() && nums[dq.peekLast()] < nums[i]) {
+                dq.pollLast();
+            }
+            dq.offer(i);
+            if (i >= k - 1) {
+                res[it++] = nums[dq.peek()];
+            }
+        }
+        return res;
+
+    }
+}
+
+  The Celebrity Problem
+
+
+Difficulty: Medium
+
+A celebrity is a person who is known to all but does not know anyone at a party. A party is being organized by some people.  A square matrix mat (n*n) is used to represent people at the party such that if an element of row i and column j is set to 1 it means ith person knows jth person. You need to return the index of the celebrity in the party, if the celebrity does not exist, return -1.
+
+Note: Follow 0-based indexing.
+
+Examples:
+Input: mat[][] = [[0 1 0], [0 0 0], [0 1 0]] 
+Output: 1 
+Explanation: 0th and 2nd person both know 1. Therefore, 1 is the celebrity.
+
+Input: mat[][] = [[0 1], [1 0]] 
+Output: -1 
+Explanation: The two people at the party both know each other. None of them is a celebrity.
+
+Input: mat[][] = [[0]] 
+Output: 0
+
+Constraints: 1 <= mat.size()<= 3000 0 <= mat[i][j]<= 1
+Try more examples
+
+Companies
+
+Zoho,Flipkart,Amazon,Microsoft,Google,Fab.com,One97,United Health Group.
+
+Solution:
+
+class Solution {
+    // Function to find if there is a celebrity in the party or not.
+    public int celebrity(int mat[][]) {
+        int len = mat.length;
+        int top = 0,bottom = len-1;
+        
+        while(top < bottom){
+            if(mat[top][bottom] == 1)
+                top++;
+            else
+                bottom--;
+            
+        }
+        
+        int candidate = top;
+        
+        for(int i = 0;i<len;i++){
+            if(i == candidate)
+                continue;
+            if(mat[candidate][i] == 1 || mat[i][candidate] == 0)
+                return -1;
+        }
+        return candidate;
+        
+        
+    }
+}
+
+ Binary Trees and Binary Search Trees    144. Binary Tree Preorder Traversal
+Solved
+
+Companies:
+ TCS ✯   Adobe ✯   Google ✯  
+Given the root of a binary tree, return the preorder traversal of its nodes' values.
+ 
+Example 1:
+Input: root = [1,null,2,3]
+Output: [1,2,3]
+Explanation:
+￼
+Example 2:
+Input: root = [1,2,3,4,5,null,8,null,null,6,7,9]
+Output: [1,2,4,5,6,7,3,8,9]
+Explanation:
+￼
+Example 3:
+Input: root = []
+Output: []
+Example 4:
+Input: root = [1]
+Output: [1]
+ 
+Constraints:
+* The number of nodes in the tree is in the range [0, 100].
+* -100 <= Node.val <= 100
+ 
+Follow up: Recursive solution is trivial, could you do it iteratively?
+
+Solution:
+
+class Solution {
+    public List<Integer> preOrder(TreeNode node, List<Integer> lst) {
+        if (node == null)
+            return lst;
+        else {
+            lst.add(node.val);
+            preOrder(node.left,lst);
+            preOrder(node.right,lst);
+        }
+        return lst;
+    }
+
+    public List<Integer> preorderTraversal(TreeNode root) {
+        List<Integer> lst = new ArrayList<>();
+        return preOrder(root,lst);
+    }
+}   94. Binary Tree Inorder Traversal
+Solved
+
+Companies:
+ Microsoft ✯   Snapdeal ✯   Amazon ✯   Bloomberg ✯   Facebook ✯   Goldman Sachs   Google   Oracle   Yahoo   Garena   Jane Street   Arista Networks   Apple   Adobe  
+
+Given the root of a binary tree, return the inorder traversal of its nodes' values.
+ 
+Example 1:
+Input: root = [1,null,2,3]
+Output: [1,3,2]
+Explanation:
+￼
+Example 2:
+Input: root = [1,2,3,4,5,null,8,null,null,6,7,9]
+Output: [4,2,6,5,7,1,3,9,8]
+Explanation:
+￼
+Example 3:
+Input: root = []
+Output: []
+Example 4:
+Input: root = [1]
+Output: [1]
+ 
+Constraints:
+* The number of nodes in the tree is in the range [0, 100].
+* -100 <= Node.val <= 100
+ 
+Follow up: Recursive solution is trivial, could you do it iteratively?
+
+Solution:
+
+class Solution {
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> lst = new ArrayList<>();
+        Stack<TreeNode> st = new Stack<>();
+        TreeNode node = root;
+        while(true){
+            if(node != null){
+                st.push(node);
+                node = node.left;
+            }
+            else{
+                if(st.isEmpty())
+                    break;
+                else{
+                    node = st.pop();
+                    lst.add(node.val);
+                    node = node.right;
+                }
+            }
+        }
+        return lst;
+        
+    }
+}    145. Binary Tree Postorder Traversal
+Solved
+
+Companies:
+ Facebook ✯   TuSimple ✯  
+Given the root of a binary tree, return the postorder traversal of its nodes' values.
+ 
+Example 1:
+Input: root = [1,null,2,3]
+Output: [3,2,1]
+Explanation:
+￼
+Example 2:
+Input: root = [1,2,3,4,5,null,8,null,null,6,7,9]
+Output: [4,6,7,5,2,9,8,3,1]
+Explanation:
+￼
+Example 3:
+Input: root = []
+Output: []
+Example 4:
+Input: root = [1]
+Output: [1]
+ 
+Constraints:
+* The number of the nodes in the tree is in the range [0, 100].
+* -100 <= Node.val <= 100
+ 
+Follow up: Recursive solution is trivial, could you do it iteratively?
+
+Solution:
+class Solution {
+    public List<Integer> postOrder(TreeNode node,List<Integer> lst){
+        if(node == null)
+            return lst;
+        else{
+            postOrder(node.left,lst);
+            postOrder(node.right,lst);
+            lst.add(node.val);
+        }
+        return lst;
+    }
+    public List<Integer> postorderTraversal(TreeNode root) {
+        List<Integer> lst = new ArrayList<>();
+        return postOrder(root,lst);
+    }
+}
+
+102. Binary Tree Level Order Traversal
+Solved
+
+Medium
+
+Companies:
+ LinkedIn ✯   Amazon ✯   Microsoft ✯   Facebook ✯   Bloomberg ✯   Oracle   Google   ServiceNow   Apple  
+
+Hint
+Given the root of a binary tree, return the level order traversal of its nodes' values. (i.e., from left to right, level by level).
+ 
+Example 1:
+￼
+Input: root = [3,9,20,null,null,15,7]
+Output: [[3],[9,20],[15,7]]
+Example 2:
+Input: root = [1]
+Output: [[1]]
+Example 3:
+Input: root = []
+Output: []
+ 
+Constraints:
+* The number of nodes in the tree is in the range [0, 2000].
+* -1000 <= Node.val <= 1000
+
+Solution:
+class Solution {
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        Queue<TreeNode> que = new LinkedList<>();
+        List<List<Integer>> retLst = new LinkedList<>();
+        if(root == null)
+            return retLst;
+        else{
+            que.offer(root);
+            while(!que.isEmpty()){
+                List<Integer> lst = new ArrayList<>();
+                int len = que.size();
+                for(int i = 0;i<len;i++){
+                    if(que.peek().left != null) que.offer(que.peek().left);
+                    if(que.peek().right != null) que.offer(que.peek().right);
+                    lst.add(que.poll().val);
+                }
+                retLst.add(lst);
+            }
+        }
+        return retLst;
+        
+    }
+}
+  104. Maximum Depth of Binary Tree
+
+Companies:
+ LinkedIn ✯   Amazon ✯   Spotify ✯   Google ✯   Microsoft ✯   Bloomberg   Apple   Facebook  
+
+Given the root of a binary tree, return its maximum depth.
+A binary tree's maximum depth is the number of nodes along the longest path from the root node down to the farthest leaf node.
+ 
+Example 1:
+￼
+Input: root = [3,9,20,null,null,15,7]
+Output: 3
+Example 2:
+Input: root = [1,null,2]
+Output: 2
+ 
+Constraints:
+* The number of nodes in the tree is in the range [0, 104].
+* -100 <= Node.val <= 100
+
+
+Solution:
+class Solution {
+    public int maxDepth(TreeNode root) {
+        if(root == null)
+            return 0;
+        int depth = 0;
+        Queue<TreeNode> que = new LinkedList<>();
+        que.offer(root);
+        while(!que.isEmpty()){
+            int len = que.size();
+            for(int i =0;i<len;i++){
+                TreeNode node = que.poll();
+                if(node.left != null)
+                    que.offer(node.left);
+                if(node.right != null)
+                    que.offer(node.right);
+            }
+            depth++;
+        }
+        return depth;
+        
+    }
+}
+ 
