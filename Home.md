@@ -5662,3 +5662,46 @@ class Solution {
         rightSideTraverse(root.left,lst,level+1);
     }
 }
+
+[101. Symmetric Tree](https://leetcode.com/problems/symmetric-tree/)
+Solved
+
+Companies:
+ Facebook ✯   Amazon ✯   LinkedIn ✯   Google ✯   Microsoft ✯   Bloomberg   Uber   Adobe  
+
+Given the root of a binary tree, check whether it is a mirror of itself (i.e., symmetric around its center).
+
+Example 1:
+
+Input: root = [1,2,2,3,4,4,3]
+Output: true
+Example 2:
+
+
+Input: root = [1,2,2,null,3,null,3]
+Output: false
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 1000].
+-100 <= Node.val <= 100
+ 
+
+Follow up: Could you solve it both recursively and iteratively?
+
+Solution:
+class Solution {
+    public boolean isSymmetric(TreeNode root) {
+        return (root == null || isSymmetricCheck(root.left,root.right));
+    }
+
+    public boolean isSymmetricCheck(TreeNode leftNode,TreeNode rightNode){
+        if(leftNode == null || rightNode == null)
+            return leftNode == rightNode;
+        if(leftNode.val != rightNode.val)
+            return false;
+        return isSymmetricCheck(leftNode.left,rightNode.right) 
+        && isSymmetricCheck(leftNode.right,rightNode.left);
+    }
+}
