@@ -5515,3 +5515,83 @@ class Solution {
         return lst;
     }
 }
+
+
+Top View of Binary Tree
+
+Difficulty: Medium
+You are given a binary tree, and your task is to return its top view. The top view of a binary tree is the set of nodes visible when the tree is viewed from the top.
+
+Note: 
+
+Return the nodes from the leftmost node to the rightmost node.
+If two nodes are at the same position (horizontal distance) and are outside the shadow of the tree, consider the leftmost node only. 
+Examples:
+
+Input: root[] = [1, 2, 3] 
+ 
+Output: [2, 1, 3]
+Input: root[] = [10, 20, 30, 40, 60, 90, 100]
+ 
+Output: [40, 20, 10, 30, 100]
+Explaination: The root 10 is visible.
+On the left, 40 is the leftmost node and visible, followed by 20.
+On the right, 30 and 100 are visible. Thus, the top view is 40 20 10 30 100.
+Input: root[] = [1, 2, 3, N, 4, N, N, N, 5, N, 6]
+       1
+     /   \
+    2     3
+     \   
+      4
+       \
+        5
+         \
+          6
+Output: [2, 1, 3, 6]
+Explaination: Node 1 is the root and visible.
+Node 2 is the left child and visible from the left side.
+Node 3 is the right child and visible from the right side.
+Nodes 4, 5, and 6 are vertically aligned, but only the lowest node 6 is visible from the top view. Thus, the top view is 2 1 3 6.
+Constraints:
+1 ≤ number of nodes ≤ 105
+1 ≤ node->data ≤ 105
+
+Company Tags
+[Paytm][Ola Cabs][Walmart]
+
+Solution:
+
+class Pair{
+    int level;
+    Node node;
+    public Pair(Node node,int level){
+        this.level = level;
+        this.node = node;
+    }
+}
+class Solution {
+    
+    // Function to return a list of nodes visible from the top view
+    // from left to right in Binary Tree.
+    static ArrayList<Integer> topView(Node root) {
+        ArrayList<Integer> ans = new ArrayList<Integer>();
+        Map<Integer,Integer> map = new TreeMap<>();
+        Queue<Pair> que = new LinkedList<>();
+        que.offer(new Pair(root,0));
+        while(!que.isEmpty()){
+            Pair pair = que.poll();
+            int level =  pair.level;
+            Node node = pair.node;
+            if(map.get(level) == null)
+                map.put(level,node.data);
+            if(node.left != null)
+                que.offer(new Pair(node.left,level-1));
+            if(node.right != null)
+                que.offer(new Pair(node.right,level+1));
+            
+        }
+        for(Map.Entry<Integer,Integer> entry : map.entrySet())
+            ans.add(entry.getValue());
+        return ans;
+    }
+}
