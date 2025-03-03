@@ -5705,3 +5705,59 @@ class Solution {
         && isSymmetricCheck(leftNode.right,rightNode.left);
     }
 }
+
+
+Root to Leaf Paths
+Difficulty: Medium
+Given a Binary Tree, you need to find all the possible paths from the root node to all the leaf nodes of the binary tree.
+
+Note: The paths should be returned such that paths from the left subtree of any node are listed first, followed by paths from the right subtree.
+
+Examples:
+
+Input: root[] = [1, 2, 3, 4, 5]
+ex-3
+Output: [[1, 2, 4], [1, 2, 5], [1, 3]] 
+Explanation: All possible paths: 1->2->4, 1->2->5 and 1->3
+Input: root[] = [1, 2, 3]
+       1
+    /     \
+   2       3
+Output: [[1, 2], [1, 3]] 
+Explanation: All possible paths: 1->2 and 1->3
+Input: root[] = [10, 20, 30, 40, 60]
+         10
+       /    \
+      20    30
+     /  \
+    40   60
+Output: [[10, 20, 40], [10, 20, 60], [10, 30]]
+Explanation: All possible paths: 10->20 ->40, 10->20->60 and 10->30
+Constraints:
+1<=number of nodes<=104
+1<=node->data<=104
+
+Company Tags
+[Paytm][Amazon]
+
+class Solution {
+    public static ArrayList<ArrayList<Integer>> Paths(Node root) {
+       ArrayList<ArrayList<Integer>> res = new ArrayList<>();
+       ArrayList<Integer> curr = new ArrayList<>();
+       findAllPaths(res,root,curr);
+       return res;
+    }
+    
+    public static void findAllPaths(ArrayList<ArrayList<Integer>> res,Node root,ArrayList<Integer> curr){
+        if(root == null)
+            return;
+        curr.add(root.data);
+        if(root.left == null && root.right == null)
+            res.add(new ArrayList<>(curr));
+        else{
+            findAllPaths(res,root.left,curr);
+            findAllPaths(res,root.right,curr);
+        }
+        curr.remove(curr.size()-1);
+    }
+}
