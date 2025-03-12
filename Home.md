@@ -6101,19 +6101,16 @@ Solution:
 class Solution {
     // returns the inorder successor of the Node x in BST (rooted at 'root')
     public int inorderSuccessor(Node root, Node x) {
-        Node ret = travese(root,x);
-        return  ret != null ? ret.data: -1;
-    }
-    
-    public Node travese(Node root,Node x){
-        
-        if(root == null)
-            return root;
-        if(root.data <= x.data)
-            return travese(root.right,x);
-        else{
-            Node res = travese(root.left,x);
-            return res != null ? res:root;
+        int res = -1;
+        while(root != null){
+            if(root.data <= x.data){
+                root = root.right;
+            }
+            else{
+                res = root.data;
+                root = root.left;
+            }
         }
+        return res;
     }
 }
