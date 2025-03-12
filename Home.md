@@ -6060,3 +6060,60 @@ class Solution {
         return floor;
     }
 }
+
+
+Inorder Successor in BST
+Difficulty: Easy
+
+Given a BST, and a reference to a Node k in the BST. Find the Inorder Successor of the given node in the BST. If there is no successor, return -1. 
+
+Examples :
+
+Input: root = [2, 1, 3], k = 2
+      2
+    /   \
+   1     3
+Output: 3 
+Explanation: Inorder traversal : 1 2 3 Hence, inorder successor of 2 is 3.
+Input: root = [20, 8, 22, 4, 12, N, N, N, N, 10, 14], k = 8
+             20
+            /   \
+           8     22
+          / \
+         4   12
+            /  \
+           10   14
+Output: 10
+Explanation: Inorder traversal: 4 8 10 12 14 20 22. Hence, successor of 8 is 10.
+Input: root = [2, 1, 3], k = 3
+      2
+    /   \
+   1     3
+Output: -1 
+Explanation: Inorder traversal : 1 2 3 Hence, inorder successor of 3 is null.
+Constraints:
+1 <= n <= 105, where n is the number of nodes
+
+Company Tags
+[Morgan Stanley][Amazon][Microsoft]
+
+Solution:
+class Solution {
+    // returns the inorder successor of the Node x in BST (rooted at 'root')
+    public int inorderSuccessor(Node root, Node x) {
+        Node ret = travese(root,x);
+        return  ret != null ? ret.data: -1;
+    }
+    
+    public Node travese(Node root,Node x){
+        
+        if(root == null)
+            return root;
+        if(root.data <= x.data)
+            return travese(root.right,x);
+        else{
+            Node res = travese(root.left,x);
+            return res != null ? res:root;
+        }
+    }
+}
