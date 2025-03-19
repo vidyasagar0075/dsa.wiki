@@ -5117,7 +5117,8 @@ class Solution {
     }
 }
 
- Binary Trees and Binary Search Trees    144. Binary Tree Preorder Traversal
+                                                ### Binary Trees and Binary Search Trees  
+144. Binary Tree Preorder Traversal
 Solved
 
 Companies:
@@ -5165,7 +5166,9 @@ class Solution {
         List<Integer> lst = new ArrayList<>();
         return preOrder(root,lst);
     }
-}   94. Binary Tree Inorder Traversal
+}  
+
+94. Binary Tree Inorder Traversal
 Solved
 
 Companies:
@@ -5221,7 +5224,9 @@ class Solution {
         return lst;
         
     }
-}    145. Binary Tree Postorder Traversal
+}    
+
+145. Binary Tree Postorder Traversal
 Solved
 
 Companies:
@@ -5319,7 +5324,8 @@ class Solution {
         
     }
 }
-  104. Maximum Depth of Binary Tree
+ 
+104. Maximum Depth of Binary Tree
 
 Companies:
  LinkedIn ✯   Amazon ✯   Spotify ✯   Google ✯   Microsoft ✯   Bloomberg   Apple   Facebook  
@@ -5408,6 +5414,392 @@ class Solution {
     }
     public boolean isBalanced(TreeNode root) {
         return checkForBalanced(root) != -1;
+    }
+}
+
+
+[543. Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+Solved
+
+Companies:
+ Facebook ✯   Amazon ✯   Bloomberg ✯   Google ✯   Microsoft ✯   Apple  
+
+Given the root of a binary tree, return the length of the diameter of the tree.
+
+The diameter of a binary tree is the length of the longest path between any two nodes in a tree. This path may or may not pass through the root.
+
+The length of a path between two nodes is represented by the number of edges between them.
+
+Example 1:
+
+
+Input: root = [1,2,3,4,5]
+Output: 3
+Explanation: 3 is the length of the path [4,2,1,3] or [5,2,1,3].
+Example 2:
+
+Input: root = [1,2]
+Output: 1
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 104].
+-100 <= Node.val <= 100
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int diameterOfBinaryTree(TreeNode root) {
+        int[] dia = new int[1];
+        height(root,dia);
+        return dia[0];
+    }
+    public int height(TreeNode node,int[] dia){
+        if(node == null)
+            return 0;
+        int left = height(node.left,dia);
+        int right = height(node.right,dia);
+        dia[0] = Math.max(left+right,dia[0]);
+        return 1+(Math.max(left,right));
+    }
+}
+
+
+[124. Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
+Solved
+Hard
+Companies:
+ DoorDash ✯   Amazon ✯   Facebook ✯   Microsoft ✯   Google ✯   ByteDance   tiktok   Oracle   Snapchat   Bloomberg   Adobe   Twitter   Twilio   Sprinklr   TuSimple  
+
+A path in a binary tree is a sequence of nodes where each pair of adjacent nodes in the sequence has an edge connecting them. A node can only appear in the sequence at most once. Note that the path does not need to pass through the root.
+
+The path sum of a path is the sum of the node's values in the path.
+
+Given the root of a binary tree, return the maximum path sum of any non-empty path.
+
+Example 1:
+
+
+Input: root = [1,2,3]
+Output: 6
+Explanation: The optimal path is 2 -> 1 -> 3 with a path sum of 2 + 1 + 3 = 6.
+Example 2:
+
+
+Input: root = [-10,9,20,null,null,15,7]
+Output: 42
+Explanation: The optimal path is 15 -> 20 -> 7 with a path sum of 15 + 20 + 7 = 42.
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 3 * 104].
+-1000 <= Node.val <= 1000
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int maxPathSum(TreeNode root) {
+        int[] maxArr = new int[1];
+        maxArr[0] = Integer.MIN_VALUE;
+        maxWeight(root,maxArr);
+        return maxArr[0];
+        
+    }
+    public int maxWeight(TreeNode node,int[] arr){
+        if(node == null)
+            return 0;
+        int left = Math.max(0,maxWeight(node.left,arr));
+        int right = Math.max(0,maxWeight(node.right,arr));
+        arr[0] = Math.max(left+right+node.val,arr[0]);
+        return Math.max(left,right)+node.val;
+    }
+}
+
+[100. Same Tree](https://leetcode.com/problems/same-tree/)
+Solved
+Companies:
+ LinkedIn ✯   Amazon ✯   Google ✯   Apple ✯   Facebook ✯   Bloomberg  
+
+Given the roots of two binary trees p and q, write a function to check if they are the same or not.
+
+Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.
+
+ 
+
+Example 1:
+
+
+Input: p = [1,2,3], q = [1,2,3]
+Output: true
+Example 2:
+
+
+Input: p = [1,2], q = [1,null,2]
+Output: false
+Example 3:
+
+
+Input: p = [1,2,1], q = [1,1,2]
+Output: false
+ 
+
+Constraints:
+
+The number of nodes in both trees is in the range [0, 100].
+-104 <= Node.val <= 104
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+
+     if(p == null || q == null)
+        return p == q;
+    
+    return(p.val == q.val) &&(isSameTree(p.left,q.left)) && (isSameTree(p.right,q.right));
+        
+    }
+}
+
+[103. Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/)
+Solved
+Medium
+
+Companies:
+ Amazon ✯   Facebook ✯   Microsoft ✯   Bloomberg ✯   Google ✯   Apple   LinkedIn   Oracle   Adobe  
+
+Given the root of a binary tree, return the zigzag level order traversal of its nodes' values. (i.e., from left to right, then right to left for the next level and alternate between).
+
+ 
+
+Example 1:
+
+
+Input: root = [3,9,20,null,null,15,7]
+Output: [[3],[20,9],[15,7]]
+Example 2:
+
+Input: root = [1]
+Output: [[1]]
+Example 3:
+
+Input: root = []
+Output: []
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [0, 2000].
+-100 <= Node.val <= 100
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        List<List<Integer>> ret = new ArrayList<>();
+        if(root == null)
+            return ret;
+        Queue<TreeNode> que = new LinkedList<>();
+        que.offer(root);
+        boolean leftToRight = true;
+        while(!que.isEmpty()){
+            LinkedList<Integer> nodes = new LinkedList<>();
+            
+            int len = que.size();
+            for(int i = 0;i<len;i++){
+                TreeNode node = que.poll();
+
+                if(leftToRight)
+                    nodes.addLast(node.val);
+                else
+                    nodes.addFirst(node.val);
+
+                if(node.left != null)
+                    que.offer(node.left);
+
+                if(node.right != null)
+                    que.offer(node.right);
+                
+            }
+            ret.add(nodes);
+            leftToRight = !leftToRight;
+        }
+        return ret;
+    }
+}
+
+[987. Vertical Order Traversal of a Binary Tree](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/)
+Solved
+Hard
+Companies:
+ Facebook ✯   Amazon ✯   Bloomberg ✯   Microsoft ✯   Uber ✯  
+
+Given the root of a binary tree, calculate the vertical order traversal of the binary tree.
+
+For each node at position (row, col), its left and right children will be at positions (row + 1, col - 1) and (row + 1, col + 1) respectively. The root of the tree is at (0, 0).
+
+The vertical order traversal of a binary tree is a list of top-to-bottom orderings for each column index starting from the leftmost column and ending on the rightmost column. There may be multiple nodes in the same row and same column. In such a case, sort these nodes by their values.
+
+Return the vertical order traversal of the binary tree.
+
+ 
+
+Example 1:
+
+
+Input: root = [3,9,20,null,null,15,7]
+Output: [[9],[3,15],[20],[7]]
+Explanation:
+Column -1: Only node 9 is in this column.
+Column 0: Nodes 3 and 15 are in this column in that order from top to bottom.
+Column 1: Only node 20 is in this column.
+Column 2: Only node 7 is in this column.
+Example 2:
+
+
+Input: root = [1,2,3,4,5,6,7]
+Output: [[4],[2],[1,5,6],[3],[7]]
+Explanation:
+Column -2: Only node 4 is in this column.
+Column -1: Only node 2 is in this column.
+Column 0: Nodes 1, 5, and 6 are in this column.
+          1 is at the top, so it comes first.
+          5 and 6 are at the same position (2, 0), so we order them by their value, 5 before 6.
+Column 1: Only node 3 is in this column.
+Column 2: Only node 7 is in this column.
+Example 3:
+
+
+Input: root = [1,2,3,4,6,5,7]
+Output: [[4],[2],[1,5,6],[3],[7]]
+Explanation:
+This case is the exact same as example 2, but with nodes 5 and 6 swapped.
+Note that the solution remains the same since 5 and 6 are in the same location and should be ordered by their values.
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 1000].
+0 <= Node.val <= 1000
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Tuple{
+    TreeNode node;
+    int row;
+    int col;
+
+    public Tuple(TreeNode node,int row,int col){
+        this.node = node;
+        this.row = row;
+        this.col = col;
+    }
+}
+class Solution {
+    public List<List<Integer>> verticalTraversal(TreeNode root) {
+        TreeMap<Integer,TreeMap<Integer,PriorityQueue<Integer>>> map = new TreeMap<>();
+        //  vertical    level     List of nodes
+
+        Queue<Tuple> q = new LinkedList<>();
+        q.offer(new Tuple(root,0,0));
+        while(!q.isEmpty()){
+            Tuple tup = q.poll();
+            TreeNode node = tup.node;
+            int row = tup.row;
+            int col = tup.col;
+
+            if(!map.containsKey(row))
+                map.put(row,new TreeMap<>());
+            if(!map.get(row).containsKey(col))
+                map.get(row).put(col,new PriorityQueue<>());
+            map.get(row).get(col).offer(node.val);
+            if(node.left != null)
+                q.offer(new Tuple(node.left,row-1,col+1));
+            if(node.right != null)
+                q.offer(new Tuple(node.right,row+1,col+1));
+        }
+        List<List<Integer>> lst = new ArrayList<>();
+        for(TreeMap<Integer,PriorityQueue<Integer>> levels : map.values()){
+            lst.add(new ArrayList<>());
+            for(PriorityQueue<Integer> nodes : levels.values()){
+                while(!nodes.isEmpty()){
+                    lst.get(lst.size()-1).add(nodes.poll());
+                }
+            }
+        }
+        return lst;
     }
 }
 
@@ -5889,6 +6281,831 @@ class Solution
     }
 }
 
+[662. Maximum Width of Binary Tree](https://leetcode.com/problems/maximum-width-of-binary-tree/)
+Solved
+Medium
+Companies:
+ Amazon ✯   Google ✯   Microsoft ✯   Facebook ✯   Bloomberg ✯  
+Given the root of a binary tree, return the maximum width of the given tree.
+
+The maximum width of a tree is the maximum width among all levels.
+
+The width of one level is defined as the length between the end-nodes (the leftmost and rightmost non-null nodes), where the null nodes between the end-nodes that would be present in a complete binary tree extending down to that level are also counted into the length calculation.
+
+It is guaranteed that the answer will in the range of a 32-bit signed integer.
+
+ 
+
+Example 1:
+
+
+Input: root = [1,3,2,5,3,null,9]
+Output: 4
+Explanation: The maximum width exists in the third level with length 4 (5,3,null,9).
+Example 2:
+
+
+Input: root = [1,3,2,5,null,null,9,6,null,7]
+Output: 7
+Explanation: The maximum width exists in the fourth level with length 7 (6,null,null,null,null,null,7).
+Example 3:
+
+
+Input: root = [1,3,2,5]
+Output: 2
+Explanation: The maximum width exists in the second level with length 2 (3,2).
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 3000].
+-100 <= Node.val <= 100
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Pair{
+    int level;
+    TreeNode node;
+    public Pair(TreeNode node,int level){
+        this.level = level;
+        this.node = node;
+    }
+}
+class Solution {
+    public int widthOfBinaryTree(TreeNode root) {
+        if(root == null)
+            return 0;
+
+        Queue<Pair> que = new LinkedList<>();
+        int ans = 0;
+        que.offer(new Pair(root,0));
+        while(!que.isEmpty()){
+           
+            int size = que.size();
+            int min =  que.peek().level;
+            int first = 0,last = 0;
+            for(int i = 0;i<size;i++){
+                Pair pair =  que.poll();
+                TreeNode node = pair.node;
+                int currId = pair.level-min;
+
+                if(i == 0)
+                    first = currId;
+                if(i == size-1)
+                    last = currId;
+                if(node.left != null)
+                    que.offer(new Pair(node.left,2*currId+1));
+                if(node.right != null)
+                    que.offer(new Pair(node.right,2*currId+2));
+
+            }
+            ans = Math.max(ans,last - first + 1);
+        }
+        return ans;
+    }
+}
+
+[136. Single Number](https://leetcode.com/problems/single-number/)
+Solved
+Topics
+Companies:
+
+Hint
+Given a non-empty array of integers nums, every element appears twice except for one. Find that single one.
+
+You must implement a solution with a linear runtime complexity and use only constant extra space.
+
+ 
+
+Example 1:
+
+Input: nums = [2,2,1]
+
+Output: 1
+
+Example 2:
+
+Input: nums = [4,1,2,1,2]
+
+Output: 4
+
+Example 3:
+
+Input: nums = [1]
+
+Output: 1
+
+ 
+
+Constraints:
+
+1 <= nums.length <= 3 * 104
+-3 * 104 <= nums[i] <= 3 * 104
+Each element in the array appears twice except for one element which appears only once.
+
+class Solution {
+    public int singleNumber(int[] nums) {
+        int result = 0;
+        for(int num : nums)
+            result ^= num;
+        return result;
+    }
+}
+
+[863. All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/)
+Solved
+Medium
+Topics
+Companies:
+ Amazon ✯   Google ✯   Facebook ✯   Microsoft ✯   Flipkart ✯   Samsung   PayTM   Uber   Apple   Goldman Sachs   Naukri   Tower Research Capital   Morgan Stanley   Twilio   Drawinbox   Nutanix   Byjus   Flash Tech   Josh Technologies  
+Given the root of a binary tree, the value of a target node target, and an integer k, return an array of the values of all nodes that have a distance k from the target node.
+
+You can return the answer in any order.
+
+ 
+
+Example 1:
+
+
+Input: root = [3,5,1,6,2,0,8,null,null,7,4], target = 5, k = 2
+Output: [7,4,1]
+Explanation: The nodes that are a distance 2 from the target node (with value 5) have values 7, 4, and 1.
+Example 2:
+
+Input: root = [1], target = 1, k = 3
+Output: []
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 500].
+0 <= Node.val <= 500
+All the values Node.val are unique.
+target is the value of one of the nodes in the tree.
+0 <= k <= 1000
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode(int x) { val = x; }
+ * }
+ */
+class Solution {
+    public void parentTrack(Map<TreeNode,TreeNode> parentTrac,TreeNode root){
+        Queue<TreeNode> que = new LinkedList<>();
+        que.offer(root);
+        while(!que.isEmpty()){
+            TreeNode node =  que.poll();
+            if(node.left != null){
+                parentTrac.put(node.left,node);
+                que.offer(node.left);
+            }
+            if(node.right != null){
+                parentTrac.put(node.right,node);
+                que.offer(node.right);
+            }
+        }
+
+    }
+    public List<Integer> distanceK(TreeNode root, TreeNode target, int k) {
+        Map<TreeNode,TreeNode> parentTrac = new HashMap<>();
+
+        parentTrack(parentTrac,root);
+
+        Map<TreeNode,Boolean> vis = new HashMap<>();
+        int curr = 0;
+        vis.put(target,true);
+        Queue<TreeNode> que = new LinkedList<>();
+        que.offer(target);
+        while(!que.isEmpty()){
+            int size = que.size();
+            
+            if(curr == k)
+                break;
+            curr++;
+            for(int i = 0;i<size;i++){
+                TreeNode node = que.poll();
+                if(node.left != null && vis.get(node.left) == null){
+                    que.offer(node.left);
+                    vis.put(node.left,true);
+
+                }
+                if(node.right != null && vis.get(node.right) == null){
+                    que.offer(node.right);
+                    vis.put(node.right,true);
+                    
+                }
+                if(parentTrac.get(node) != null && vis.get(parentTrac.get(node)) == null){
+                    que.offer(parentTrac.get(node));
+                    vis.put(parentTrac.get(node),true);
+                    
+                }
+            }
+        }
+        List<Integer> res = new ArrayList<>();
+        while(!que.isEmpty()){
+            TreeNode node =  que.poll();
+            res.add(node.val);
+        }
+        return res;
+    }
+}
+
+[2385. Amount of Time for Binary Tree to Be Infected](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/)
+Solved
+Medium
+
+Companies:
+ Amazon ✯   Bloomberg ✯   Adobe ✯   Apple ✯   PayPal ✯   Microsoft   ShareChat  
+Hint
+You are given the root of a binary tree with unique values, and an integer start. At minute 0, an infection starts from the node with value start.
+
+Each minute, a node becomes infected if:
+
+The node is currently uninfected.
+The node is adjacent to an infected node.
+Return the number of minutes needed for the entire tree to be infected.
+
+ 
+
+Example 1:
+
+
+Input: root = [1,5,3,null,4,10,6,9,2], start = 3
+Output: 4
+Explanation: The following nodes are infected during:
+- Minute 0: Node 3
+- Minute 1: Nodes 1, 10 and 6
+- Minute 2: Node 5
+- Minute 3: Node 4
+- Minute 4: Nodes 9 and 2
+It takes 4 minutes for the whole tree to be infected so we return 4.
+Example 2:
+
+
+Input: root = [1], start = 1
+Output: 0
+Explanation: At minute 0, the only node in the tree is infected so we return 0.
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 105].
+1 <= Node.val <= 105
+Each node has a unique value.
+A node with a value of start exists in the tree.
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ * int val;
+ * TreeNode left;
+ * TreeNode right;
+ * TreeNode() {}
+ * TreeNode(int val) { this.val = val; }
+ * TreeNode(int val, TreeNode left, TreeNode right) {
+ * this.val = val;
+ * this.left = left;
+ * this.right = right;
+ * }
+ * }
+ */
+class Solution {
+    public TreeNode mapToParent(Map<TreeNode,TreeNode> parentMaping, int start,TreeNode root){
+        Queue<TreeNode> que = new LinkedList<>();
+        que.offer(root);
+        TreeNode res = new TreeNode();
+        while(!que.isEmpty()){
+            int size = que.size();
+            for(int i = 0;i<size;i++){
+                TreeNode node = que.poll();
+                if(node.val == start)
+                    res = node;
+                if(node.left != null){
+                    parentMaping.put(node.left,node);
+                    que.offer(node.left);
+                }
+                if(node.right != null){
+                    parentMaping.put(node.right,node);
+                    que.offer(node.right);
+                }
+            }
+        }
+        return res;
+    }
+
+    public int amountOfTime(TreeNode root, int start) {
+        Map<TreeNode, TreeNode> parentMaping = new HashMap<>();
+        TreeNode target = mapToParent(parentMaping,start,root);
+
+        Map<TreeNode,Boolean> vis = new HashMap<>();
+        Queue<TreeNode> que = new LinkedList<>();
+        que.offer(target);
+        vis.put(target,true);
+        int max = 0;
+        
+        while(!que.isEmpty()){
+            int size = que.size();
+            int flag = 0;
+            for(int i = 0;i<size;i++){
+                TreeNode node =  que.poll();
+                if(node.left != null && vis.get(node.left) == null){
+                    flag = 1;
+                    vis.put(node.left,true);
+                    que.offer(node.left);
+                }
+
+                if(node.right != null && vis.get(node.right) == null){
+                    flag = 1;
+                    vis.put(node.right,true);
+                    que.offer(node.right);
+                }
+                
+                if(parentMaping.get(node) != null && vis.get(parentMaping.get(node)) == null){
+                    flag = 1;
+                    vis.put(parentMaping.get(node),true);
+                    que.offer(parentMaping.get(node));
+                }
+            }
+            if(flag == 1)
+                max++;
+        }
+        return max;
+    }
+}
+
+[222. Count Complete Tree Nodes](https://leetcode.com/problems/count-complete-tree-nodes/)
+Solved
+
+Companies:
+ Google ✯   Amazon ✯   tiktok ✯  
+
+Given the root of a complete binary tree, return the number of the nodes in the tree.
+
+According to [Wikipedia](http://en.wikipedia.org/wiki/Binary_tree#Types_of_binary_trees), every level, except possibly the last, is completely filled in a complete binary tree, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
+
+Design an algorithm that runs in less than O(n) time complexity.
+
+ 
+
+Example 1:
+
+
+Input: root = [1,2,3,4,5,6]
+Output: 6
+Example 2:
+
+Input: root = []
+Output: 0
+Example 3:
+
+Input: root = [1]
+Output: 1
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [0, 5 * 104].
+0 <= Node.val <= 5 * 104
+The tree is guaranteed to be complete.
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int getLeftHeight(TreeNode root){
+        int count = 0;
+        while(root.left != null){
+            count++;
+            root = root.left;
+        }
+        return count;
+    }
+
+    public int getRightHeight(TreeNode root){
+        int count = 0;
+        while(root.right != null){
+            count++;
+            root = root.right;
+        }
+        return count;
+    }
+
+    public int countNodes(TreeNode root) {
+        if(root == null)
+            return 0;
+        int leftH = getLeftHeight(root);
+        int rightH = getRightHeight(root);
+
+        if(leftH == rightH)
+            return (2<<leftH)-1;
+        else
+            return(countNodes(root.left) + countNodes(root.right) + 1);
+
+        
+    }
+}
+
+[105. Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
+Solved
+Medium
+Companies:
+ Microsoft ✯   Bloomberg ✯   Google ✯   Amazon ✯   Uber ✯   ByteDance  
+Given two integer arrays preorder and inorder where preorder is the preorder traversal of a binary tree and inorder is the inorder traversal of the same tree, construct and return the binary tree.
+
+ 
+
+Example 1:
+
+
+Input: preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]
+Output: [3,9,20,null,null,15,7]
+Example 2:
+
+Input: preorder = [-1], inorder = [-1]
+Output: [-1]
+ 
+
+Constraints:
+
+1 <= preorder.length <= 3000
+inorder.length == preorder.length
+-3000 <= preorder[i], inorder[i] <= 3000
+preorder and inorder consist of unique values.
+Each value of inorder also appears in preorder.
+preorder is guaranteed to be the preorder traversal of the tree.
+inorder is guaranteed to be the inorder traversal of the tree.
+
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public TreeNode buildTreeNow(int[] preorder,int preStart,int preEnd, int[] inorder,
+            int inStart,int inEnd,Map<Integer,Integer> inMap){
+                if(preStart > preEnd || inStart > inEnd)
+                    return null;
+
+                TreeNode root = new TreeNode(preorder[preStart]);
+                int inRoot =  inMap.get(root.val);
+                int numsLeft = inRoot-inStart;
+
+                root.left = buildTreeNow(preorder,preStart+1,preStart+numsLeft,
+                                            inorder,inStart, inRoot-1,inMap);
+                
+                root.right = buildTreeNow(preorder,preStart+numsLeft+1,preEnd,inorder,inRoot+1,inEnd,inMap);
+
+                return root;
+
+    }
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        Map<Integer,Integer> inMap = new HashMap<>();
+        for(int i = 0;i<inorder.length;i++){
+            inMap.put(inorder[i],i);
+        }
+        return buildTreeNow(preorder,0,preorder.length-1,inorder,0,inorder.length-1,inMap);
+
+        
+    }
+}
+
+[106. Construct Binary Tree from Inorder and Postorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/)
+Medium
+Companies:
+ Shopee ✯  
+Given two integer arrays inorder and postorder where inorder is the inorder traversal of a binary tree and postorder is the postorder traversal of the same tree, construct and return the binary tree.
+
+ 
+
+Example 1:
+
+
+Input: inorder = [9,3,15,20,7], postorder = [9,15,7,20,3]
+Output: [3,9,20,null,null,15,7]
+Example 2:
+
+Input: inorder = [-1], postorder = [-1]
+Output: [-1]
+ 
+
+Constraints:
+
+1 <= inorder.length <= 3000
+postorder.length == inorder.length
+-3000 <= inorder[i], postorder[i] <= 3000
+inorder and postorder consist of unique values.
+Each value of postorder also appears in inorder.
+inorder is guaranteed to be the inorder traversal of the tree.
+postorder is guaranteed to be the postorder traversal of the tree.
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public TreeNode buildTreeNow(int[] inOrder,int is,int ie,int[] postOrder,int ps,int pe,     HashMap<Integer,Integer> mp){
+
+        if(is > ie || ps > pe)
+            return null;
+        int inRoot = mp.get(postOrder[pe]);
+        int numsLeft = inRoot - is;
+        TreeNode node = new TreeNode(postOrder[pe]);
+
+        node.left = buildTreeNow(inOrder,is,inRoot-1,postOrder,ps,ps+numsLeft-1,mp);
+
+        node.right = buildTreeNow(inOrder,inRoot+1,ie,postOrder,ps+numsLeft,pe-1,mp);
+
+        return node;
+
+
+
+    }
+    public TreeNode buildTree(int[] inorder, int[] postorder) {
+        if(inorder == null || postorder == null || inorder.length != postorder.length)
+            return null;
+        HashMap<Integer,Integer> mp = new HashMap<>();
+        for(int i = 0;i<inorder.length;i++){
+            mp.put(inorder[i],i);
+        } 
+
+        return buildTreeNow(inorder,0,inorder.length-1,postorder,0,postorder.length-1,mp);
+
+    }
+}
+
+[297. Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
+Hard
+Companies:
+ Amazon ✯   Microsoft ✯   LinkedIn ✯   DoorDash ✯   Uber ✯   Nvidia   tiktok   Google   Oracle  
+
+Serialization is the process of converting a data structure or object into a sequence of bits so that it can be stored in a file or memory buffer, or transmitted across a network connection link to be reconstructed later in the same or another computer environment.
+
+Design an algorithm to serialize and deserialize a binary tree. There is no restriction on how your serialization/deserialization algorithm should work. You just need to ensure that a binary tree can be serialized to a string and this string can be deserialized to the original tree structure.
+
+Clarification: The input/output format is the same as [how LeetCode serializes a binary tree](https://support.leetcode.com/hc/en-us/articles/32442719377939-How-to-create-test-cases-on-LeetCode#h_01J5EGREAW3NAEJ14XC07GRW1A). You do not necessarily need to follow this format, so please be creative and come up with different approaches yourself.
+
+ 
+
+Example 1:
+
+
+Input: root = [1,2,3,null,null,4,5]
+Output: [1,2,3,null,null,4,5]
+Example 2:
+
+Input: root = []
+Output: []
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [0, 104].
+-1000 <= Node.val <= 1000
+Solution:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[144. Binary Tree Preorder Traversal](https://leetcode.com/problems/binary-tree-preorder-traversal/)
+
+Companies:
+ TCS ✯   Adobe ✯   Google ✯  
+Given the root of a binary tree, return the preorder traversal of its nodes' values.
+
+ 
+
+Example 1:
+
+Input: root = [1,null,2,3]
+
+Output: [1,2,3]
+
+Explanation:
+
+
+
+Example 2:
+
+Input: root = [1,2,3,4,5,null,8,null,null,6,7,9]
+
+Output: [1,2,4,5,6,7,3,8,9]
+
+Explanation:
+
+
+
+Example 3:
+
+Input: root = []
+
+Output: []
+
+Example 4:
+
+Input: root = [1]
+
+Output: [1]
+
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [0, 100].
+-100 <= Node.val <= 100
+ 
+
+Follow up: Recursive solution is trivial, could you do it iteratively?
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ * int val;
+ * TreeNode left;
+ * TreeNode right;
+ * TreeNode() {}
+ * TreeNode(int val) { this.val = val; }
+ * TreeNode(int val, TreeNode left, TreeNode right) {
+ * this.val = val;
+ * this.left = left;
+ * this.right = right;
+ * }
+ * }
+ */
+class Solution {
+   public List<Integer> preorderTraversal(TreeNode root) {
+
+        List<Integer> res = new ArrayList<>();
+        
+        TreeNode curr = root;
+        while(curr != null){
+            if(curr.left == null){
+                res.add(curr.val);
+                curr = curr.right;
+            }
+            else{
+                TreeNode prec = curr.left;
+                while(prec.right != null && prec.right != curr){
+                    prec = prec.right;
+                }
+                if(prec.right == null){
+                    res.add(curr.val);
+                    prec.right = curr;
+                    curr = curr.left;
+                }
+                else{
+                    prec.right = null;
+                    curr = curr.right;
+                }
+
+            }
+        }
+        return res;
+    }
+}
+
+[114. Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/)
+
+Medium
+
+Companies:
+ Facebook ✯   Amazon ✯   Microsoft ✯   Salesforce ✯  
+Hint
+Given the root of a binary tree, flatten the tree into a "linked list":
+
+The "linked list" should use the same TreeNode class where the right child pointer points to the next node in the list and the left child pointer is always null.
+The "linked list" should be in the same order as a [pre-order traversal](https://en.wikipedia.org/wiki/Tree_traversal#Pre-order,_NLR) of the binary tree.
+ 
+
+Example 1:
+
+
+Input: root = [1,2,5,3,4,null,6]
+Output: [1,null,2,null,3,null,4,null,5,null,6]
+Example 2:
+
+Input: root = []
+Output: []
+Example 3:
+
+Input: root = [0]
+Output: [0]
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [0, 2000].
+-100 <= Node.val <= 100
+ 
+
+Follow up: Can you flatten the tree in-place (with O(1) extra space)?
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public void flatten(TreeNode root) {
+        if(root == null)
+            return;
+        Stack<TreeNode> st = new Stack<>();
+        st.push(root);
+        while(!st.isEmpty()){
+            TreeNode node = st.pop();
+            if(node.right != null){
+                st.push(node.right);
+            }
+            if(node.left != null){
+                st.push(node.left);
+            }
+
+            if(!st.isEmpty())
+                node.right = st.peek();
+            node.left = null;
+        }
+    }
+}
+
+
 Morris Travesal algorithm for pre order traversal (very hard not easy to understand)
 /**
  * Definition for a binary tree node.
@@ -5934,6 +7151,987 @@ class Solution {
         }
         return res;
         
+    }
+}
+
+                                                           ## Binary search 
+
+[700. Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/)
+Solved
+
+Companies:
+ Amazon ✯  
+You are given the root of a binary search tree (BST) and an integer val.
+
+Find the node in the BST that the node's value equals val and return the subtree rooted with that node. If such a node does not exist, return null.
+
+Example 1:
+
+
+Input: root = [4,2,7,1,3], val = 2
+Output: [2,1,3]
+Example 2:
+
+
+Input: root = [4,2,7,1,3], val = 5
+Output: []
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 5000].
+1 <= Node.val <= 107
+root is a binary search tree.
+1 <= val <= 107
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public TreeNode searchBST(TreeNode root, int val) {
+
+        if(root == null)
+            return null;
+        if(root.val == val)
+            return root;
+        else if(val < root.val)
+            return searchBST(root.left,val);
+        else
+            return searchBST(root.right,val);
+        
+    }
+}
+
+[701. Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/)
+Solved
+Medium
+
+Companies:
+ LinkedIn ✯   Amazon ✯   Goldman Sachs ✯  
+You are given the root node of a binary search tree (BST) and a value to insert into the tree. Return the root node of the BST after the insertion. It is guaranteed that the new value does not exist in the original BST.
+
+Notice that there may exist multiple valid ways for the insertion, as long as the tree remains a BST after insertion. You can return any of them.
+
+ 
+
+Example 1:
+
+
+Input: root = [4,2,7,1,3], val = 5
+Output: [4,2,7,1,3,5]
+Explanation: Another accepted tree is:
+
+Example 2:
+
+Input: root = [40,20,60,10,30,50,70], val = 25
+Output: [40,20,60,10,30,50,70,null,null,25]
+Example 3:
+
+Input: root = [4,2,7,1,3,null,null,null,null,null,null], val = 5
+Output: [4,2,7,1,3,5]
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public TreeNode insertIntoBST(TreeNode root, int val) {
+        TreeNode curr = root;
+        if(root == null)
+            return new TreeNode(val);
+        while(true){
+            if(val < root.val){
+                if(root.left == null){
+                    root.left = new TreeNode(val);
+                    break;
+                }
+                root = root.left;
+            }
+            else{
+
+                if(root.right == null){
+                    root.right = new TreeNode(val);
+                    break;
+                }
+                root = root.right;
+            }
+        }
+        return curr;
+    }
+}
+
+[450. Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/)
+Solved
+Medium
+
+Companies:
+ Amazon ✯   Microsoft ✯   Oracle ✯   Google ✯   LinkedIn ✯  
+
+Given a root node reference of a BST and a key, delete the node with the given key in the BST. Return the root node reference (possibly updated) of the BST.
+
+Basically, the deletion can be divided into two stages:
+
+Search for a node to remove.
+If the node is found, delete the node.
+ 
+
+Example 1:
+
+
+Input: root = [5,3,6,2,4,null,7], key = 3
+Output: [5,4,6,2,null,null,7]
+Explanation: Given key to delete is 3. So we find the node with value 3 and delete it.
+One valid answer is [5,4,6,2,null,null,7], shown in the above BST.
+Please notice that another valid answer is [5,2,6,null,4,null,7] and it's also accepted.
+
+Example 2:
+
+Input: root = [5,3,6,2,4,null,7], key = 0
+Output: [5,3,6,2,4,null,7]
+Explanation: The tree does not contain a node with value = 0.
+Example 3:
+
+Input: root = [], key = 0
+Output: []
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [0, 104].
+-105 <= Node.val <= 105
+Each node has a unique value.
+root is a valid binary search tree.
+-105 <= key <= 105
+
+Solution:
+class Solution {
+    public TreeNode deleteNode(TreeNode root, int key) {
+
+        if(root == null)
+            return null;
+        TreeNode node =  root;
+    
+        if(root.val == key)
+            return getRightTree(root);
+
+        while(root != null){
+            if(key < root.val){
+                if(root.left != null && root.left.val == key){
+                    root.left = getRightTree(root.left);
+                    break;
+                }
+                else{
+                    root = root.left;
+                }
+            }
+            else{
+                if(root.right != null && root.right.val == key){
+                    root.right = getRightTree(root.right);
+                    break;
+                }
+                else
+                    root = root.right;
+            }
+        }
+        return node;
+    }
+
+    public TreeNode getRightTree(TreeNode node){
+            if(node.left == null)
+                return node.right;
+            else if(node.right == null)
+                return node.left;
+            
+            else{
+                TreeNode rightTree =  node.right;
+                TreeNode rightLast =  findRightPtr(node.left);
+                rightLast.right = rightTree;
+            }
+            return node.left;
+
+        }
+
+         public TreeNode findRightPtr(TreeNode node){
+            if(node.right == null)
+                return node;
+            return findRightPtr(node.right);
+        }
+}
+
+[230. Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+Solved
+Medium
+
+Companies:
+ Uber ✯   Amazon ✯   Facebook ✯   Microsoft ✯   LinkedIn ✯  
+
+Hint
+Given the root of a binary search tree, and an integer k, return the kth smallest value (1-indexed) of all the values of the nodes in the tree.
+
+Example 1:
+
+Input: root = [3,1,4,null,2], k = 1
+Output: 1
+Example 2:
+
+
+Input: root = [5,3,6,2,4,null,null,1], k = 3
+Output: 3
+ 
+
+Constraints:
+
+The number of nodes in the tree is n.
+1 <= k <= n <= 104
+0 <= Node.val <= 104
+ 
+
+Follow up: If the BST is modified often (i.e., we can do insert and delete operations) and you need to find the kth smallest frequently, how would you optimize?
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    int result;
+    int count;
+    public int kthSmallest(TreeNode root, int k) {
+        findElement(root,k);
+
+        return result;
+    }
+
+    public void findElement(TreeNode node,int k){
+        if(node == null)
+            return;
+        findElement(node.left,k);
+        count++;
+        if(count == k)
+            result = node.val;
+        findElement(node.right,k);
+    }
+}
+
+[98. Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/)
+Solved
+Medium
+
+Companies:
+ Amazon ✯   Bloomberg ✯   Facebook ✯   Microsoft ✯   Adobe ✯   Qualtrics   VMware   Oracle   tiktok  
+
+Given the root of a binary tree, determine if it is a valid binary search tree (BST).
+
+A valid BST is defined as follows:
+
+The left subtree of a node contains only nodes with keys less than the node's key.
+The right subtree of a node contains only nodes with keys greater than the node's key.
+Both the left and right subtrees must also be binary search trees.
+ 
+
+Example 1:
+
+
+Input: root = [2,1,3]
+Output: true
+Example 2:
+
+
+Input: root = [5,1,4,null,null,3,6]
+Output: false
+Explanation: The root node's value is 5 but its right child's value is 4.
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 104].
+-231 <= Node.val <= 231 - 1
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public boolean isValid(TreeNode root,long min,long max){
+        if(root == null)
+            return true;
+        if(root.val <= min || root.val >= max) return false;
+        return isValid(root.left,min,root.val) && isValid(root.right,root.val,max);
+        
+    }
+    public boolean isValidBST(TreeNode root) {
+
+        return isValid(root,Long.MIN_VALUE,Long.MAX_VALUE);
+        
+    }
+}
+
+[235. Lowest Common Ancestor of a Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/)
+Solved
+Medium
+Companies:
+ LinkedIn ✯   Facebook ✯   Amazon ✯   Apple ✯   Google ✯   Microsoft  
+Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes in the BST.
+
+According to the [definition of LCA on Wikipedia](https://en.wikipedia.org/wiki/Lowest_common_ancestor): “The lowest common ancestor is defined between two nodes p and q as the lowest node in T that has both p and q as descendants (where we allow a node to be a descendant of itself).”
+
+ 
+
+Example 1:
+
+
+Input: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8
+Output: 6
+Explanation: The LCA of nodes 2 and 8 is 6.
+Example 2:
+
+
+Input: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4
+Output: 2
+Explanation: The LCA of nodes 2 and 4 is 2, since a node can be a descendant of itself according to the LCA definition.
+Example 3:
+
+Input: root = [2,1], p = 2, q = 1
+Output: 2
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [2, 105].
+-109 <= Node.val <= 109
+All Node.val are unique.
+p != q
+p and q will exist in the BST.
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode(int x) { val = x; }
+ * }
+ */
+
+class Solution {
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+
+        if(root == null)
+            return null;
+        int curr = root.val;
+        if(curr < p.val && curr < q.val)
+            return lowestCommonAncestor(root.right,p,q);
+        if(curr > p.val && curr > q.val)
+            return  lowestCommonAncestor(root.left,p,q);
+        return root;
+        
+    }
+}
+[27. Remove Element](https://leetcode.com/problems/remove-element/)
+Solved
+
+
+Companies:
+ Amazon ✯   Apple ✯   Adobe ✯   Google ✯   Microsoft ✯  
+Hint
+Given an integer array nums and an integer val, remove all occurrences of val in nums [in-place](https://en.wikipedia.org/wiki/In-place_algorithm). The order of the elements may be changed. Then return the number of elements in nums which are not equal to val.
+
+Consider the number of elements in nums which are not equal to val be k, to get accepted, you need to do the following things:
+
+Change the array nums such that the first k elements of nums contain the elements which are not equal to val. The remaining elements of nums are not important as well as the size of nums.
+Return k.
+Custom Judge:
+
+The judge will test your solution with the following code:
+
+int[] nums = [...]; // Input array
+int val = ...; // Value to remove
+int[] expectedNums = [...]; // The expected answer with correct length.
+                            // It is sorted with no values equaling val.
+
+int k = removeElement(nums, val); // Calls your implementation
+
+assert k == expectedNums.length;
+sort(nums, 0, k); // Sort the first k elements of nums
+for (int i = 0; i < actualLength; i++) {
+    assert nums[i] == expectedNums[i];
+}
+If all assertions pass, then your solution will be accepted.
+
+ 
+
+Example 1:
+
+Input: nums = [3,2,2,3], val = 3
+Output: 2, nums = [2,2,_,_]
+Explanation: Your function should return k = 2, with the first two elements of nums being 2.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+Example 2:
+
+Input: nums = [0,1,2,2,3,0,4,2], val = 2
+Output: 5, nums = [0,1,4,0,3,_,_,_]
+Explanation: Your function should return k = 5, with the first five elements of nums containing 0, 0, 1, 3, and 4.
+Note that the five elements can be returned in any order.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+ 
+
+Constraints:
+
+0 <= nums.length <= 100
+0 <= nums[i] <= 50
+0 <= val <= 100
+
+Solution:
+class Solution {
+    public int removeElement(int[] nums, int val) {
+        int j = 0;
+        for(int i = 0;i<nums.length;i++){
+            if(nums[i] != val){
+                nums[j] = nums[i];
+                j++;
+            }
+        }
+        return j;
+    }
+}
+
+
+[80. Remove Duplicates from Sorted Array II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/)
+Solved
+Medium
+
+Companies:
+ Adobe ✯  
+Given an integer array nums sorted in non-decreasing order, remove some duplicates [in-place](https://en.wikipedia.org/wiki/In-place_algorithm) such that each unique element appears at most twice. The relative order of the elements should be kept the same.
+
+Since it is impossible to change the length of the array in some languages, you must instead have the result be placed in the first part of the array nums. More formally, if there are k elements after removing the duplicates, then the first k elements of nums should hold the final result. It does not matter what you leave beyond the first k elements.
+
+Return k after placing the final result in the first k slots of nums.
+
+Do not allocate extra space for another array. You must do this by modifying the input array [in-place](https://en.wikipedia.org/wiki/In-place_algorithm) with O(1) extra memory.
+
+Custom Judge:
+
+The judge will test your solution with the following code:
+
+int[] nums = [...]; // Input array
+int[] expectedNums = [...]; // The expected answer with correct length
+
+int k = removeDuplicates(nums); // Calls your implementation
+
+assert k == expectedNums.length;
+for (int i = 0; i < k; i++) {
+    assert nums[i] == expectedNums[i];
+}
+If all assertions pass, then your solution will be accepted.
+
+ 
+
+Example 1:
+
+Input: nums = [1,1,1,2,2,3]
+Output: 5, nums = [1,1,2,2,3,_]
+Explanation: Your function should return k = 5, with the first five elements of nums being 1, 1, 2, 2 and 3 respectively.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+Example 2:
+
+Input: nums = [0,0,1,1,1,1,2,3,3]
+Output: 7, nums = [0,0,1,1,2,3,3,_,_]
+Explanation: Your function should return k = 7, with the first seven elements of nums being 0, 0, 1, 1, 2, 3 and 3 respectively.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+ 
+
+Constraints:
+
+1 <= nums.length <= 3 * 104
+-104 <= nums[i] <= 104
+nums is sorted in non-decreasing order.
+
+Solution:
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int j = 1;
+        for(int i = 2;i<nums.length;i++){
+            if(nums[i] != nums[j-1]){
+                j++;
+                nums[j] = nums[i];
+            }
+        }
+        return j+1;
+    }
+}
+
+[189. Rotate Array](https://leetcode.com/problems/rotate-array/)
+
+Medium
+
+Companies:
+ Amazon ✯   Microsoft ✯   Google ✯   Facebook ✯   Yahoo ✯   tcs   Salesforce  
+
+Hint
+Given an integer array nums, rotate the array to the right by k steps, where k is non-negative.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,3,4,5,6,7], k = 3
+Output: [5,6,7,1,2,3,4]
+Explanation:
+rotate 1 steps to the right: [7,1,2,3,4,5,6]
+rotate 2 steps to the right: [6,7,1,2,3,4,5]
+rotate 3 steps to the right: [5,6,7,1,2,3,4]
+Example 2:
+
+Input: nums = [-1,-100,3,99], k = 2
+Output: [3,99,-1,-100]
+Explanation: 
+rotate 1 steps to the right: [99,-1,-100,3]
+rotate 2 steps to the right: [3,99,-1,-100]
+ 
+
+Constraints:
+
+1 <= nums.length <= 105
+-231 <= nums[i] <= 231 - 1
+0 <= k <= 105
+
+Solution:
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int len = nums.length;
+        k = k % len;
+
+        reverse(nums,0,len-1);
+        reverse(nums,0,k-1);
+        reverse(nums,k,len-1);
+        
+    }
+    public void reverse(int[] arr,int start,int end){
+        while(start < end){
+            int endVal = arr[end];
+            arr[end] = arr[start];
+            arr[start] = endVal;
+            start++;
+            end--;
+        }
+
+    }
+}
+
+[1008. Construct Binary Search Tree from Preorder Traversal](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/)
+Solved
+Medium
+
+Companies:
+ Amazon ✯   Microsoft ✯   Facebook ✯   Bloomberg ✯  
+Given an array of integers preorder, which represents the preorder traversal of a BST (i.e., binary search tree), construct the tree and return its root.
+
+It is guaranteed that there is always possible to find a binary search tree with the given requirements for the given test cases.
+
+A binary search tree is a binary tree where for every node, any descendant of Node.left has a value strictly less than Node.val, and any descendant of Node.right has a value strictly greater than Node.val.
+
+A preorder traversal of a binary tree displays the value of the node first, then traverses Node.left, then traverses Node.right.
+
+ 
+
+Example 1:
+
+
+Input: preorder = [8,5,1,7,10,12]
+Output: [8,5,10,1,7,null,12]
+Example 2:
+
+Input: preorder = [1,3]
+Output: [1,null,3]
+ 
+
+Constraints:
+
+1 <= preorder.length <= 100
+1 <= preorder[i] <= 1000
+All the values of preorder are unique.
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public TreeNode bstFromPreorder(int[] preorder) {
+        return constructBst(preorder,Integer.MAX_VALUE,Integer.MIN_VALUE,new int[]{0});
+    }
+
+    public TreeNode constructBst(int[] preOrder,int max,int min, int[] ind){
+        
+        if(ind[0] >= preOrder.length)
+            return null;
+        int val = preOrder[ind[0]];
+        
+        if(val < min || val > max)
+            return null;
+            
+        TreeNode node = new TreeNode(preOrder[ind[0]]);
+        ind[0]++;
+        node.left = constructBst(preOrder,val,min,ind);
+        node.right = constructBst(preOrder,max,val,ind);
+
+
+        return node;
+    }
+}
+
+[173. Binary Search Tree Iterator](https://leetcode.com/problems/binary-search-tree-iterator/)
+
+Medium
+Companies:
+ Facebook ✯   Microsoft ✯   Amazon ✯   Bloomberg ✯   Salesforce ✯   Google  
+Implement the BSTIterator class that represents an iterator over the [in-order traversal](https://en.wikipedia.org/wiki/Tree_traversal#In-order_(LNR)) of a binary search tree (BST):
+
+BSTIterator(TreeNode root) Initializes an object of the BSTIterator class. The root of the BST is given as part of the constructor. The pointer should be initialized to a non-existent number smaller than any element in the BST.
+boolean hasNext() Returns true if there exists a number in the traversal to the right of the pointer, otherwise returns false.
+int next() Moves the pointer to the right, then returns the number at the pointer.
+Notice that by initializing the pointer to a non-existent smallest number, the first call to next() will return the smallest element in the BST.
+
+You may assume that next() calls will always be valid. That is, there will be at least a next number in the in-order traversal when next() is called.
+
+ 
+
+Example 1:
+
+
+Input
+["BSTIterator", "next", "next", "hasNext", "next", "hasNext", "next", "hasNext", "next", "hasNext"]
+[[[7, 3, 15, null, null, 9, 20]], [], [], [], [], [], [], [], [], []]
+Output
+[null, 3, 7, true, 9, true, 15, true, 20, false]
+
+Explanation
+BSTIterator bSTIterator = new BSTIterator([7, 3, 15, null, null, 9, 20]);
+bSTIterator.next();    // return 3
+bSTIterator.next();    // return 7
+bSTIterator.hasNext(); // return True
+bSTIterator.next();    // return 9
+bSTIterator.hasNext(); // return True
+bSTIterator.next();    // return 15
+bSTIterator.hasNext(); // return True
+bSTIterator.next();    // return 20
+bSTIterator.hasNext(); // return False
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 105].
+0 <= Node.val <= 106
+At most 105 calls will be made to hasNext, and next.
+ 
+
+Follow up:
+
+Could you implement next() and hasNext() to run in average O(1) time and use O(h) memory, where h is the height of the tree?
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class BSTIterator {
+
+    Stack<TreeNode> st;
+
+    public BSTIterator(TreeNode root) {
+        st = new Stack<>();
+        pushLeft(root);
+    }
+
+    public void pushLeft(TreeNode node){
+        while(node != null){
+            st.push(node);
+            node = node.left;
+        }
+    }
+    
+    public int next() {
+       TreeNode node = st.pop();
+       if(node.right != null)
+            pushLeft(node.right);
+        return node.val;
+    }
+    
+    public boolean hasNext() {
+        return !st.isEmpty();
+    }
+}
+
+/**
+ * Your BSTIterator object will be instantiated and called as such:
+ * BSTIterator obj = new BSTIterator(root);
+ * int param_1 = obj.next();
+ * boolean param_2 = obj.hasNext();
+ */
+
+[653. Two Sum IV - Input is a BST](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/)
+Solved
+
+Companies:
+ Amazon ✯   Uber ✯  
+
+Given the root of a binary search tree and an integer k, return true if there exist two elements in the BST such that their sum is equal to k, or false otherwise.
+
+
+Example 1:
+
+
+Input: root = [5,3,6,2,4,null,7], k = 9
+Output: true
+Example 2:
+
+
+Input: root = [5,3,6,2,4,null,7], k = 28
+Output: false
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [1, 104].
+-104 <= Node.val <= 104
+root is guaranteed to be a valid binary search tree.
+-105 <= k <= 105
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+ class BSTInit{
+    Stack<TreeNode> st = new Stack<>();
+    boolean reverse = true;
+
+    public BSTInit(TreeNode node,boolean reverse){
+        this.reverse = reverse;
+        pushAll(node);
+    }
+
+    public boolean hasNext(){
+        return !st.isEmpty();
+    }
+    
+    public int next(){
+        TreeNode node = st.pop();
+        if(reverse == false){
+            pushAll(node.right);
+        }
+        else{
+            pushAll(node.left);
+        }
+        return node.val;
+    }
+
+    public void pushAll(TreeNode node){
+        while(node != null){
+            st.push(node);
+            if(reverse == false){
+                node = node.left;
+            }
+            else{
+                node = node.right;
+            }
+        }
+    }
+
+ }
+class Solution {
+    public boolean findTarget(TreeNode root, int k) {
+
+        if(root == null)
+            return false;
+        BSTInit left = new BSTInit(root,false);
+        BSTInit right = new BSTInit(root,true);
+        
+        int i = left.next();
+        int j = right.next();
+
+        while(i < j){
+            if(i + j == k)
+                return true;
+            else if(i + j < k)
+                i = left.next();
+            else
+                j = right.next();
+        }
+
+        return false;
+        
+    }
+}
+
+
+[99. Recover Binary Search Tree](https://leetcode.com/problems/recover-binary-search-tree/)
+Solved
+Medium
+
+Companies:
+ Amazon ✯   Microsoft ✯   Apple ✯   Google ✯   Adobe ✯   Bloomberg  
+You are given the root of a binary search tree (BST), where the values of exactly two nodes of the tree were swapped by mistake. Recover the tree without changing its structure.
+
+Example 1:
+
+
+Input: root = [1,3,null,null,2]
+Output: [3,1,null,null,2]
+Explanation: 3 cannot be a left child of 1 because 3 > 1. Swapping 1 and 3 makes the BST valid.
+Example 2:
+
+
+Input: root = [3,1,4,null,null,2]
+Output: [2,1,4,null,null,3]
+Explanation: 2 cannot be in the right subtree of 3 because 2 < 3. Swapping 2 and 3 makes the BST valid.
+ 
+
+Constraints:
+
+The number of nodes in the tree is in the range [2, 1000].
+-231 <= Node.val <= 231 - 1
+ 
+
+Follow up: A solution using O(n) space is pretty straight-forward. Could you devise a constant O(1) space solution?
+
+Solution:
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    private TreeNode first,middle,prev,last;
+    public void recoverTree(TreeNode root) {
+        // this problem is solved using the inorder traversal
+        //inorder    left.     root.    right.  
+        //which is a sorted traversal
+        first = middle = last = null;
+        prev = new TreeNode(Integer.MIN_VALUE);
+        inOrder(root);
+
+        if(first != null && last != null){
+            int temp = first.val;
+            first.val = last.val;
+            last.val = temp;
+        }
+        else{
+            int temp = first.val;
+            first.val = middle.val;
+            middle.val = temp;
+        }
+    }
+
+    public void inOrder(TreeNode root){
+        if(root == null)
+            return;
+        inOrder(root.left);
+        if(prev != null && root.val < prev.val){
+            if(first == null){
+                first = prev;
+                middle = root;
+            }
+            else{
+                last = root;
+            }
+        }
+        prev = root;
+        inOrder(root.right);
+
     }
 }
 
@@ -5998,6 +8196,7 @@ class Tree {
             
     }
 }
+
 
 
 Floor in BST
@@ -6291,3 +8490,508 @@ class Solution{
         return largestBSTSubTree(root).size;
     }  
 }
+
+[215. Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
+Solved
+Medium
+
+Companies:
+ Facebook ✯   VMWare ✯   Accolite ✯   Snapdeal ✯   Hike ✯   ABCO   Cisco   Amazon   Apple   ByteDance   eBay   Expedia   Oracle   Salesforce   Spotify   Walmart Labs   LinkedIn   Samsung   Infosys   JP Morgan   Paypal   McKinsey & Company   Intuit   TCS   Accenture   Sprinklr   OYO   Optum   Microsoft   Hexaware Technologies   Uber   Pristyn Care   GreenCloud   Sysvin   Alibaba   Times Internet   Newgen Software   Travclan   Google   DealShare.in   Silicon Labs   Bloomberg   Adobe   tiktok   Goldman Sachs  
+Given an integer array nums and an integer k, return the kth largest element in the array.
+
+Note that it is the kth largest element in the sorted order, not the kth distinct element.
+
+Can you solve it without sorting?
+
+ 
+
+Example 1:
+
+Input: nums = [3,2,1,5,6,4], k = 2
+Output: 5
+Example 2:
+
+Input: nums = [3,2,3,1,2,4,5,5,6], k = 4
+Output: 4
+ 
+
+Constraints:
+
+1 <= k <= nums.length <= 105
+-104 <= nums[i] <= 104
+
+Solution:
+class Solution {
+    public int findKthLargest(int[] nums, int k) {
+
+        PriorityQueue<Integer> que = new PriorityQueue<>();
+
+        for(int num : nums){
+            que.add(num);
+            if(que.size() > k)
+                que.poll();
+        }
+        return que.peek();
+    }
+}
+
+
+[846. Hand of Straights](https://leetcode.com/problems/hand-of-straights/)
+Solved
+Medium
+
+Companies:
+ Google ✯  
+Alice has some number of cards and she wants to rearrange the cards into groups so that each group is of size groupSize, and consists of groupSize consecutive cards.
+
+Given an integer array hand where hand[i] is the value written on the ith card and an integer groupSize, return true if she can rearrange the cards, or false otherwise.
+
+ 
+
+Example 1:
+
+Input: hand = [1,2,3,6,2,3,4,7,8], groupSize = 3
+Output: true
+Explanation: Alice's hand can be rearranged as [1,2,3],[2,3,4],[6,7,8]
+Example 2:
+
+Input: hand = [1,2,3,4,5], groupSize = 4
+Output: false
+Explanation: Alice's hand can not be rearranged into groups of 4.
+
+ 
+
+Constraints:
+
+1 <= hand.length <= 104
+0 <= hand[i] <= 109
+1 <= groupSize <= hand.length
+ 
+
+Note: This question is the same as 1296: https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/
+
+Solution:
+import java.util.Map;
+import java.util.TreeMap;
+
+class Solution {
+    public boolean isNStraightHand(int[] hand, int groupSize) {
+        if (hand.length % groupSize != 0) return false; // Check if division is possible
+        
+        Map<Integer, Integer> countMap = new TreeMap<>(); // TreeMap keeps keys sorted
+        
+        // Count frequency of each card
+        for (int card : hand) {
+            countMap.put(card, countMap.getOrDefault(card, 0) + 1);
+        }
+
+        // Try to form groups
+        for (int card : countMap.keySet()) {
+            int freq = countMap.get(card);
+            if (freq > 0) { // If this card is still available
+                // Try to form a sequence of groupSize
+                for (int i = 0; i < groupSize; i++) {
+                    if (countMap.getOrDefault(card + i, 0) < freq) {
+                        return false; // Not enough cards to form a sequence
+                    }
+                    countMap.put(card + i, countMap.get(card + i) - freq); // Reduce count
+                }
+            }
+        }
+        return true;
+    }
+}
+
+
+
+
+
+
+
+
+                                                ## Bit manipulation
+[2220. Minimum Bit Flips to Convert Number](https://leetcode.com/problems/minimum-bit-flips-to-convert-number/)
+Solved
+
+
+Companies:
+ persistent systems ✯  
+
+Hint
+A bit flip of a number x is choosing a bit in the binary representation of x and flipping it from either 0 to 1 or 1 to 0.
+
+For example, for x = 7, the binary representation is 111 and we may choose any bit (including any leading zeros not shown) and flip it. We can flip the first bit from the right to get 110, flip the second bit from the right to get 101, flip the fifth bit from the right (a leading zero) to get 10111, etc.
+Given two integers start and goal, return the minimum number of bit flips to convert start to goal.
+
+ 
+
+Example 1:
+
+Input: start = 10, goal = 7
+Output: 3
+Explanation: The binary representation of 10 and 7 are 1010 and 0111 respectively. We can convert 10 to 7 in 3 steps:
+- Flip the first bit from the right: 1010 -> 1011.
+- Flip the third bit from the right: 1011 -> 1111.
+- Flip the fourth bit from the right: 1111 -> 0111.
+It can be shown we cannot convert 10 to 7 in less than 3 steps. Hence, we return 3.
+Example 2:
+
+Input: start = 3, goal = 4
+Output: 3
+Explanation: The binary representation of 3 and 4 are 011 and 100 respectively. We can convert 3 to 4 in 3 steps:
+- Flip the first bit from the right: 011 -> 010.
+- Flip the second bit from the right: 010 -> 000.
+- Flip the third bit from the right: 000 -> 100.
+It can be shown we cannot convert 3 to 4 in less than 3 steps. Hence, we return 3.
+ 
+
+Constraints:
+
+0 <= start, goal <= 109
+ 
+
+Note: This question is the same as [461: Hamming Distance.](https://leetcode.com/problems/hamming-distance/description/)
+
+Solution:
+class Solution {
+    public int minBitFlips(int start, int goal) {
+        int bits = start ^ goal;
+        return Integer.bitCount(bits);
+    }
+}
+
+
+
+[202. Happy Number](https://leetcode.com/problems/happy-number/)
+Solved
+
+Companies:
+ Google ✯   Apple ✯   Amazon ✯   Adobe ✯   Paypal ✯   Uber  
+Write an algorithm to determine if a number n is happy.
+
+A happy number is a number defined by the following process:
+
+Starting with any positive integer, replace the number by the sum of the squares of its digits.
+Repeat the process until the number equals 1 (where it will stay), or it loops endlessly in a cycle which does not include 1.
+Those numbers for which this process ends in 1 are happy.
+Return true if n is a happy number, and false if not.
+
+ 
+
+Example 1:
+
+Input: n = 19
+Output: true
+Explanation:
+12 + 92 = 82
+82 + 22 = 68
+62 + 82 = 100
+12 + 02 + 02 = 1
+Example 2:
+
+Input: n = 2
+Output: false
+ 
+
+Constraints:
+
+1 <= n <= 231 - 1
+Solution:
+class Solution {
+    public boolean isHappy(int n) {
+        Set<Integer> set = new HashSet<>();
+        while(n != 1 && !set.contains(n)){
+            set.add(n);
+            n = getNextNum(n);
+        }
+        return n==1;
+    }
+
+    public int getNextNum(int num){
+        int sum = 0;
+        while(num > 0){
+            int dig = num%10;
+            sum += dig * dig;
+            num = num/10;
+        }
+        return sum;
+    }
+}
+
+[78. Subsets](https://leetcode.com/problems/subsets/)
+Solved
+Medium
+
+Companies:
+ Facebook ✯   Amazon ✯   Google ✯   Bloomberg ✯   Microsoft ✯   Apple   Twitter   Reddit   Adobe   Uber  
+
+Given an integer array nums of unique elements, return all possible subsets (the power set).
+
+The solution set must not contain duplicate subsets. Return the solution in any order.
+
+
+Example 1:
+
+Input: nums = [1,2,3]
+Output: [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]
+Example 2:
+
+Input: nums = [0]
+Output: [[],[0]]
+ 
+
+Constraints:
+
+1 <= nums.length <= 10
+-10 <= nums[i] <= 10
+All the numbers of nums are unique.
+
+Solution:
+class Solution {
+     //this is with bit manipulation very hard try with recursion
+    public List<List<Integer>> subsets(int[] nums) {
+        int len =  nums.length;
+
+        List<List<Integer>> res = new ArrayList<>();
+
+        int subSets = 1 << len;
+        for(int i = 0;i<subSets;i++){
+            List<Integer> lst = new ArrayList<>();
+            for(int j = 0;j<len;j++){
+                if((i & (1<<j)) != 0){
+                    lst.add(nums[j]);
+                }
+            }
+            res.add(lst);
+        }
+        return res;
+    }
+}
+
+[347. Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
+Solved
+Medium
+
+Companies:
+ Facebook ✯   Amazon ✯   Microsoft ✯   Google ✯   Oracle ✯   Uber   Apple   Bloomberg   Adobe   Cisco  
+
+Given an integer array nums and an integer k, return the k most frequent elements. You may return the answer in any order.
+
+ 
+
+Example 1:
+
+Input: nums = [1,1,1,2,2,3], k = 2
+Output: [1,2]
+Example 2:
+
+Input: nums = [1], k = 1
+Output: [1]
+ 
+
+Constraints:
+
+1 <= nums.length <= 105
+-104 <= nums[i] <= 104
+k is in the range [1, the number of unique elements in the array].
+It is guaranteed that the answer is unique.
+ 
+
+Follow up: Your algorithm's time complexity must be better than O(n log n), where n is the array's size.
+
+Solution:
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+
+
+        Map<Integer,Integer> map = new HashMap<>();
+        for(int num : nums){
+            map.put(num,map.getOrDefault(num,0)+1);
+        }
+        PriorityQueue<Integer> que = new PriorityQueue<>(Comparator.comparingInt(map::get));
+        for(int key : map.keySet()){
+            que.add(key);
+            if(que.size() > k)
+                que.poll();
+        }
+        int[] res = new int[k];
+        for(int i = 0;i<k;i++)
+            res[i] = que.poll();
+
+        return res;
+    }
+}
+
+
+[137. Single Number II](https://leetcode.com/problems/single-number-ii/)
+Solved
+Medium
+
+Companies:
+ Amazon ✯   Google ✯   Apple ✯   Goldman Sachs ✯   ZS Associates ✯   Myntra   TCS   Tailnode   MAQ Software   ShareChat   Testbook.com  
+
+Given an integer array nums where every element appears three times except for one, which appears exactly once. Find the single element and return it.
+
+You must implement a solution with a linear runtime complexity and use only constant extra space.
+
+ 
+
+Example 1:
+
+Input: nums = [2,2,3,2]
+Output: 3
+Example 2:
+
+Input: nums = [0,1,0,1,0,1,99]
+Output: 99
+ 
+
+Constraints:
+
+1 <= nums.length <= 3 * 104
+-231 <= nums[i] <= 231 - 1
+Each element in nums appears exactly three times except for one element which appears once.
+
+Solution:
+class Solution {
+    public int singleNumber(int[] nums) {
+        int len = nums.length;
+        Arrays.sort(nums);
+        for(int i = 1;i<len;i += 3){
+            if(nums[i-1] != nums[i]){
+                return nums[i-1];
+            }
+        }
+        return nums[len-1];
+        
+    }
+}
+
+[260. Single Number III](https://leetcode.com/problems/single-number-iii/)
+Solved
+Medium
+
+Companies:
+ Google ✯  
+
+Given an integer array nums, in which exactly two elements appear only once and all the other elements appear exactly twice. Find the two elements that appear only once. You can return the answer in any order.
+
+You must write an algorithm that runs in linear runtime complexity and uses only constant extra space.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,1,3,2,5]
+Output: [3,5]
+Explanation:  [5, 3] is also a valid answer.
+Example 2:
+
+Input: nums = [-1,0]
+Output: [-1,0]
+Example 3:
+
+Input: nums = [0,1]
+Output: [1,0]
+ 
+
+Constraints:
+
+2 <= nums.length <= 3 * 104
+-231 <= nums[i] <= 231 - 1
+Each integer in nums will appear twice, only two integers will appear once.
+
+Solution:
+class Solution {
+    public int[] singleNumber(int[] nums) {
+        int xor = 0;
+        for(int num: nums)
+            xor ^= num;
+
+        int rightBit = xor & (-xor);
+        int x = 0,y = 0;
+        for(int num : nums){
+            if((num & rightBit) == 0)
+                x^= num;
+            else
+                y ^= num;
+        }
+
+        return new int[]{x,y};
+        
+    }
+}
+
+[29. Divide Two Integers](https://leetcode.com/problems/divide-two-integers/)
+Solved
+Medium
+
+Companies:
+ Facebook ✯   Amazon ✯   Google ✯   Microsoft ✯   Yahoo ✯   Bloomberg   Adobe  
+
+Given two integers dividend and divisor, divide two integers without using multiplication, division, and mod operator.
+
+The integer division should truncate toward zero, which means losing its fractional part. For example, 8.345 would be truncated to 8, and -2.7335 would be truncated to -2.
+
+Return the quotient after dividing dividend by divisor.
+
+Note: Assume we are dealing with an environment that could only store integers within the 32-bit signed integer range: [−231, 231 − 1]. For this problem, if the quotient is strictly greater than 231 - 1, then return 231 - 1, and if the quotient is strictly less than -231, then return -231.
+
+ 
+
+Example 1:
+
+Input: dividend = 10, divisor = 3
+Output: 3
+Explanation: 10/3 = 3.33333.. which is truncated to 3.
+Example 2:
+
+Input: dividend = 7, divisor = -3
+Output: -2
+Explanation: 7/-3 = -2.33333.. which is truncated to -2.
+ 
+
+Constraints:
+
+-231 <= dividend, divisor <= 231 - 1
+divisor != 0
+
+
+Solution:
+class Solution {
+    public int divide(int dividend, int divisor) {
+
+        if (dividend == Integer.MIN_VALUE && divisor == -1) {
+            return Integer.MAX_VALUE;
+        }
+
+        boolean sign = (dividend < 0) == (divisor < 0);
+
+        long divd = Math.abs((long) dividend);
+        long divs = Math.abs((long) divisor);
+        int ans = 0;
+
+        while (divd >= divs) {
+            long temp = divs, multiple = 1;
+
+            while (divd >= (temp << 1)) {
+                temp <<= 1;
+                multiple <<= 1;
+            }
+
+            ans += multiple;
+            divd -= temp;
+        }
+
+        return sign ? ans : -ans;
+    }
+}
+
+
+
+
+
+
+
+
+
