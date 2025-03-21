@@ -8986,11 +8986,201 @@ class Solution {
         return sign ? ans : -ans;
     }
 }
+                                              ## Recursion & Backtracking
+
+[78. Subsets](https://leetcode.com/problems/subsets/)
+Solved
+Medium
+
+Companies:
+ Facebook ✯   Amazon ✯   Google ✯   Bloomberg ✯   Microsoft ✯   Apple   Twitter   Reddit   Adobe   Uber 
+
+Given an integer array nums of unique elements, return all possible subsets (the power set).
+
+The solution set must not contain duplicate subsets. Return the solution in any order.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,3]
+Output: [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]
+Example 2:
+
+Input: nums = [0]
+Output: [[],[0]]
+ 
+
+Constraints:
+
+1 <= nums.length <= 10
+-10 <= nums[i] <= 10
+All the numbers of nums are unique.
+
+Solution:
+class Solution {
+    public List<List<Integer>> possibleSubSeq(int pos, int[] nums, List<List<Integer>> lst, List<Integer> curr) {
+        if (pos >= nums.length) {
+            lst.add(new ArrayList<>(curr));
+            return lst;
+        }
+        curr.add(nums[pos]);
+        possibleSubSeq(pos + 1, nums, lst, curr);
+        curr.remove(curr.size() - 1);
+        possibleSubSeq(pos + 1, nums, lst, curr);
+        return lst;
+    }
+
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> ret = new ArrayList<>();
+        List<Integer> curr = new ArrayList<>();
+        return possibleSubSeq(0, nums, ret, curr);
+    }
+}
 
 
 
 
 
+[39. Combination Sum](https://leetcode.com/problems/combination-sum/)
+Solved
+Medium
+
+Companies:
+ Amazon ✯   Facebook ✯   Microsoft ✯   Airbnb ✯   Apple ✯   Adobe   Bloomberg   LinkedIn   ByteDance  
+
+Given an array of distinct integers candidates and a target integer target, return a list of all unique combinations of candidates where the chosen numbers sum to target. You may return the combinations in any order.
+
+The same number may be chosen from candidates an unlimited number of times. Two combinations are unique if the frequency of at least one of the chosen numbers is different.
+
+The test cases are generated such that the number of unique combinations that sum up to target is less than 150 combinations for the given input.
+
+
+Example 1:
+
+Input: candidates = [2,3,6,7], target = 7
+Output: [[2,2,3],[7]]
+Explanation:
+2 and 3 are candidates, and 2 + 2 + 3 = 7. Note that 2 can be used multiple times.
+7 is a candidate, and 7 = 7.
+These are the only two combinations.
+Example 2:
+
+Input: candidates = [2,3,5], target = 8
+Output: [[2,2,2,2],[2,3,3],[3,5]]
+Example 3:
+
+Input: candidates = [2], target = 1
+Output: []
+ 
+
+Constraints:
+
+1 <= candidates.length <= 30
+2 <= candidates[i] <= 40
+All elements of candidates are distinct.
+1 <= target <= 40
+
+Solution:
+class Solution {
+    public void countAll(int ind,int[] candidates,int target,int sum,List<List<Integer>> ret,List<Integer> curr){
+
+        if(target == sum){
+            ret.add(new ArrayList<>(curr));
+            return;
+        }
+
+        if(ind == candidates.length || sum > target)
+            return;
+
+        curr.add(candidates[ind]);
+
+        countAll(ind,candidates,target,sum+candidates[ind],ret,curr);
+        curr.remove(curr.size()-1);
+        countAll(ind+1,candidates,target,sum,ret,curr); 
+    }
+
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+
+        List<List<Integer>> ret = new ArrayList<>();
+        List<Integer> curr = new ArrayList<>();
+        countAll(0,candidates,target,0,ret,curr);
+        return ret;    
+    }
+}
+
+
+
+[40. Combination Sum II](https://leetcode.com/problems/combination-sum-ii/)
+Solved
+Medium
+
+Companies: 
+Facebook ✯   Amazon ✯   Reddit ✯   Bloomberg ✯   Oracle ✯  
+
+Given a collection of candidate numbers (candidates) and a target number (target), find all unique combinations in candidates where the candidate numbers sum to target.
+
+Each number in candidates may only be used once in the combination.
+
+Note: The solution set must not contain duplicate combinations.
+
+ 
+
+Example 1:
+
+Input: candidates = [10,1,2,7,6,1,5], target = 8
+Output: 
+[
+[1,1,6],
+[1,2,5],
+[1,7],
+[2,6]
+]
+Example 2:
+
+Input: candidates = [2,5,2,1,2], target = 5
+Output: 
+[
+[1,2,2],
+[5]
+]
+ 
+
+Constraints:
+
+1 <= candidates.length <= 100
+1 <= candidates[i] <= 50
+1 <= target <= 30
+
+Solution:
+class Solution {
+    public void findAllCombinations(int ind, int[] candidates, int target, int sum,
+            List<Integer> curr, List<List<Integer>> ret) {
+
+        int len = candidates.length;
+
+        if(sum == target){
+            ret.add(new ArrayList<>(curr));
+        }
+        for(int i = ind;i<len;i++){
+            if(i > ind && candidates[i] == candidates[i-1])
+                continue;
+            if(sum > target)    
+                break;
+            curr.add(candidates[i]);
+            findAllCombinations(i+1,candidates,target,sum+candidates[i],curr,ret);
+            curr.remove(curr.size()-1);
+        }
+    }
+
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+
+        List<List<Integer>> ret = new ArrayList<>();
+        Arrays.sort(candidates);
+        findAllCombinations(0, candidates, target, 0, new ArrayList<>(), ret);
+        return ret;
+    }
+}
 
 
 
