@@ -9300,3 +9300,45 @@ class Solution {
         return ret;
     }
 }
+
+Solution2:
+// here we have removed the used array and used the swap technique so that the space complexity for used array is reduced
+class Solution {
+    public void allCombinations(int ind,int[] nums,List<List<Integer>> ret){
+        
+        int len = nums.length;
+        if(len == ind){
+            List<Integer> curr = new ArrayList<>();
+            for(int num : nums){
+                curr.add(num);
+            }
+            ret.add(curr);
+            return;
+        }
+        
+        for(int i = ind;i<len;i++){
+
+            swap(ind,i,nums);
+           
+            allCombinations(ind+1,nums,ret);
+            swap(i,ind,nums);
+        }
+
+    }
+
+    public void swap(int ind, int i, int[] arr) {
+        int temp = arr[ind];
+        arr[ind] = arr[i];
+        arr[i] = temp;
+
+    }
+
+    public List<List<Integer>> permute(int[] nums) {
+
+        List<List<Integer>> ret = new ArrayList<>();
+        boolean[] used = new boolean[nums.length];
+
+        allCombinations(0,nums,ret);
+        return ret;
+    }
+}
