@@ -8986,7 +8986,7 @@ class Solution {
         return sign ? ans : -ans;
     }
 }
-                                              ## Recursion & Backtracking
+                                              ##Recursion & Backtracking
 
 [78. Subsets](https://leetcode.com/problems/subsets/)
 Solved
@@ -9182,6 +9182,121 @@ class Solution {
     }
 }
 
+[90. Subsets II](https://leetcode.com/problems/subsets-ii/)
+Solved
+Medium
+
+Companies:
+ Facebook ✯   Amazon ✯   Bloomberg ✯   Adobe ✯  
+
+Given an integer array nums that may contain duplicates, return all possible subsets (the power set).
+
+The solution set must not contain duplicate subsets. Return the solution in any order.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,2]
+Output: [[],[1],[1,2],[1,2,2],[2],[2,2]]
+Example 2:
+
+Input: nums = [0]
+Output: [[],[0]]
+ 
+
+Constraints:
+
+1 <= nums.length <= 10
+-10 <= nums[i] <= 10
+
+Solution:
+class Solution {
+    public void findSubSets(int ind,int[] arr,List<Integer> curr,List<List<Integer>> ret){
+        ret.add(new ArrayList<>(curr));
+
+        for(int i = ind;i<arr.length;i++){
+            if(i > ind && arr[i] == arr[i-1])
+                continue;
+
+            curr.add(arr[i]);
+            findSubSets(i+1,arr,curr,ret);
+            curr.remove(curr.size()-1);
+        }
+        
+    }
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+
+        List<List<Integer>> ret = new ArrayList<>();
+        Arrays.sort(nums);
+        findSubSets(0,nums,new ArrayList<>(),ret);
+        return ret;
+        
+    }
+}
+
+
+[46. Permutations](https://leetcode.com/problems/permutations/)
+Solved
+Medium
+
+Companies:
+ Amazon ✯   Atlassian ✯   ByteDance ✯   eBay ✯   Garena ✯   GoDaddy   Oracle   Salesforce   SAP   Uber   VMware   Walmart Labs   Yahoo   Facebook   Flipkart   PayTM   Infosys   TCS   Publicis Sapient   BirdEye   Hyundai Mobis   Accolite   Cvent   DTCC   Coalition Tech   LinkedIn   Oyo   Accenture   Barclays   Dunzo   Indiamart   Cognizant   Gray Orange   Thought Works   Google   Microsoft   Apple   Adobe   Bloomberg   Goldman Sachs  
+
+Given an array nums of distinct integers, return all the possible permutations. You can return the answer in any order.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,3]
+Output: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]
+Example 2:
+
+Input: nums = [0,1]
+Output: [[0,1],[1,0]]
+Example 3:
+
+Input: nums = [1]
+Output: [[1]]
+ 
+
+Constraints:
+
+1 <= nums.length <= 6
+-10 <= nums[i] <= 10
+All the integers of nums are unique.
 
 
 
+
+Solution:
+class Solution {
+    public void allCombinations(int[] nums,List<Integer> curr,boolean[] used,List<List<Integer>> ret){
+        
+        int len = nums.length;
+        if(len == curr.size()){
+            ret.add(new ArrayList<>(curr));
+            return;
+        }
+        
+        for(int i = 0;i<len;i++){
+            if(used[i])
+                continue;
+            used[i] = true;
+            curr.add(nums[i]);
+            allCombinations(nums,curr,used,ret);
+            curr.remove(curr.size()-1);
+            used[i] = false;
+        }
+
+    }
+    public List<List<Integer>> permute(int[] nums) {
+
+        List<List<Integer>> ret = new ArrayList<>();
+        boolean[] used = new boolean[nums.length];
+
+        allCombinations(nums,new ArrayList<>(),used,ret);
+        return ret;
+    }
+}
