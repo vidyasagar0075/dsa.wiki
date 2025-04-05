@@ -9342,3 +9342,139 @@ class Solution {
         return ret;
     }
 }
+
+                                                             ## Strings
+[921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/)
+
+Medium
+
+Companies:
+ Facebook ✯   Microsoft ✯   Amazon ✯   Twitter ✯  
+
+A parentheses string is valid if and only if:
+
+It is the empty string,
+It can be written as AB (A concatenated with B), where A and B are valid strings, or
+It can be written as (A), where A is a valid string.
+You are given a parentheses string s. In one move, you can insert a parenthesis at any position of the string.
+
+For example, if s = "()))", you can insert an opening parenthesis to be "(()))" or a closing parenthesis to be "())))".
+Return the minimum number of moves required to make s valid.
+
+ 
+
+Example 1:
+
+Input: s = "())"
+Output: 1
+Example 2:
+
+Input: s = "((("
+Output: 3
+ 
+
+Constraints:
+
+1 <= s.length <= 1000
+s[i] is either '(' or ')'.
+
+Solution:
+class Solution {
+    public int minAddToMakeValid(String s) {
+
+        int openBrac = 0;
+        int minAdds = 0;
+
+        for(char ch : s.toCharArray()){
+            if(ch == '('){
+                openBrac++;
+            }
+            else{
+                if(openBrac > 0)
+                    openBrac--;
+                else
+                    minAdds++;
+            }
+        }
+
+        return openBrac + minAdds;
+    }
+}
+
+[38. Count and Say](https://leetcode.com/problems/count-and-say/)
+
+Medium
+
+Companies:
+ Facebook ✯   Google ✯   Amazon ✯   Apple ✯   Adobe ✯   Walmart Global Tech   eBay  
+
+Hint
+The count-and-say sequence is a sequence of digit strings defined by the recursive formula:
+
+countAndSay(1) = "1"
+countAndSay(n) is the run-length encoding of countAndSay(n - 1).
+[Run-length encoding](http://en.wikipedia.org/wiki/Run-length_encoding) (RLE) is a string compression method that works by replacing consecutive identical characters (repeated 2 or more times) with the concatenation of the character and the number marking the count of the characters (length of the run). For example, to compress the string "3322251" we replace "33" with "23", replace "222" with "32", replace "5" with "15" and replace "1" with "11". Thus the compressed string becomes "23321511".
+
+Given a positive integer n, return the nth element of the count-and-say sequence.
+
+ 
+
+Example 1:
+
+Input: n = 4
+
+Output: "1211"
+
+Explanation:
+
+countAndSay(1) = "1"
+countAndSay(2) = RLE of "1" = "11"
+countAndSay(3) = RLE of "11" = "21"
+countAndSay(4) = RLE of "21" = "1211"
+Example 2:
+
+Input: n = 1
+
+Output: "1"
+
+Explanation:
+
+This is the base case.
+
+ 
+
+Constraints:
+
+1 <= n <= 30
+ 
+
+Follow up: Could you solve it iteratively?
+
+Solution:
+class Solution {
+    public String countAndSay(int n) {
+
+        if(n == 1) return "1";
+
+        String result = "1";        
+        for(int i = 2;i<=n;i++){
+            int count = 1;
+            char prev = result.charAt(0);
+            StringBuilder sb = new StringBuilder();
+
+            for(int j = 1;j < result.length();j++){
+                if(result.charAt(j) == prev){
+                    count++;
+                }
+                else{
+                    sb.append(count).append(prev);
+                    prev = result.charAt(j);
+                    count = 1;
+                }
+            }
+            sb.append(count).append(prev);
+            result = sb.toString();
+        }
+        return result;
+    }
+}
