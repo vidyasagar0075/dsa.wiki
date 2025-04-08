@@ -9478,3 +9478,67 @@ class Solution {
         return result;
     }
 }
+
+
+[214. Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/)
+
+Hard
+
+Companies:
+ Bloomberg ✯   Microsoft ✯   Apple ✯   eBay ✯ 
+ 
+You are given a string s. You can convert s to a palindrome by adding characters in front of it.
+
+Return the shortest palindrome you can find by performing this transformation.
+
+ 
+
+Example 1:
+
+Input: s = "aacecaaa"
+Output: "aaacecaaa"
+Example 2:
+
+Input: s = "abcd"
+Output: "dcbabcd"
+ 
+
+Constraints:
+
+0 <= s.length <= 5 * 104
+s consists of lowercase English letters only.
+
+Solution:
+class Solution {
+    public String shortestPalindrome(String s) {
+
+        int[] lps = computeLps(s+'#'+new StringBuilder(s).reverse().toString());
+
+        String suffix = s.substring(lps[lps.length-1]);
+        String prefix = new StringBuffer(suffix).reverse().toString();
+
+        return prefix+s;
+    }
+
+    public int[] computeLps(String s){
+        int len = 0;
+        int[] lps = new int[s.length()];
+        for(int i =1;i<s.length();){
+            if(s.charAt(i) == s.charAt(len)){
+                len++;
+                lps[i] =len;
+                i++;
+            }
+            else{
+                if(len != 0){
+                    len = lps[len-1];
+                }
+                else{
+                    lps[i] = 0;
+                    i++;
+                }
+            }
+        }
+        return lps;
+    }  
+}
