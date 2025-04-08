@@ -9401,6 +9401,249 @@ class Solution {
     }
 }
 
+[451. Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/)
+
+Medium
+
+Companies:
+Microsoft ✯   Facebook ✯   Amazon ✯   Bloomberg ✯   Apple ✯  
+
+Given a string s, sort it in decreasing order based on the frequency of the characters. The frequency of a character is the number of times it appears in the string.
+
+Return the sorted string. If there are multiple answers, return any of them.
+
+Example 1:
+
+Input: s = "tree"
+Output: "eert"
+Explanation: 'e' appears twice while 'r' and 't' both appear once.
+So 'e' must appear before both 'r' and 't'. Therefore "eetr" is also a valid answer.
+Example 2:
+
+Input: s = "cccaaa"
+Output: "aaaccc"
+Explanation: Both 'c' and 'a' appear three times, so both "cccaaa" and "aaaccc" are valid answers.
+Note that "cacaca" is incorrect, as the same characters must be together.
+Example 3:
+
+Input: s = "Aabb"
+Output: "bbAa"
+Explanation: "bbaA" is also a valid answer, but "Aabb" is incorrect.
+Note that 'A' and 'a' are treated as two different characters.
+ 
+
+Constraints:
+
+1 <= s.length <= 5 * 105
+s consists of uppercase and lowercase English letters and digits.
+
+class Solution {
+    public String frequencySort(String s) {
+
+        Map<Character, Integer> freqMap = new HashMap<>();
+        for (char ch : s.toCharArray()) {
+            freqMap.put(ch, freqMap.getOrDefault(ch, 0) + 1);
+        }
+
+        List<Character>[] buc = new List[s.length() + 1];
+
+        for (Map.Entry<Character, Integer> mpp : freqMap.entrySet()) {
+
+            int freq = mpp.getValue();
+            if (buc[freq] == null) {
+                buc[freq] = new ArrayList<>();
+            }
+            buc[freq].add(mpp.getKey());
+        }
+
+        StringBuilder str = new StringBuilder();
+        for (int i = buc.length - 1; i >= 0; i--) {
+            if (buc[i] != null) {
+                for (char c : buc[i]) {
+                    str.append(String.valueOf(c).repeat(i));
+                }
+            }
+        }
+
+        return str.toString();
+    }
+}
+
+
+[1614. Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/)
+
+Easy
+
+Companies:
+Bloomberg ✯   Facebook ✯  
+Hint
+Given a valid parentheses string s, return the nesting depth of s. The nesting depth is the maximum number of nested parentheses.
+
+Example 1:
+
+Input: s = "(1+(2*3)+((8)/4))+1"
+
+Output: 3
+
+Explanation:
+
+Digit 8 is inside of 3 nested parentheses in the string.
+
+Example 2:
+
+Input: s = "(1)+((2))+(((3)))"
+
+Output: 3
+
+Explanation:
+
+Digit 3 is inside of 3 nested parentheses in the string.
+
+Example 3:
+
+Input: s = "()(())((()()))"
+
+Output: 3
+
+ 
+
+Constraints:
+
+1 <= s.length <= 100
+s consists of digits 0-9 and characters '+', '-', '*', '/', '(', and ')'.
+It is guaranteed that parentheses expression s is a VPS.
+
+Solution:
+class Solution {
+    public int maxDepth(String s) {
+
+        int maxDepth = 0;
+        int currDepth = 0;
+
+        for(char ch : s.toCharArray()){
+            if(ch == '('){
+                currDepth++;
+            }
+            else if(ch == ')'){
+                currDepth--;
+            }
+            maxDepth = Math.max(currDepth,maxDepth);
+        }
+        return maxDepth;
+        
+    }
+}
+
+
+[5. Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/)
+
+Medium
+
+Companies:
+ Amazon ✯   Microsoft ✯   Google ✯   Adobe ✯   Facebook ✯   Apple   Oracle   Bloomberg   Goldman Sachs   Zoho   Accolite   Samsung   MakeMyTrip   Visa   Walmart   Qualcomm   Groupon   Intel   HSBC   Innovaccer   Morgan Stanley   HCL Technologies   Flipkart   JPMorgan Chase   SAP Labs   Intuit   Sprinklr   Acko   Quikr   Accenture   Big Basket   ServiceNow   RxLogix   Commvault   Increff   BYJUS   Nykaa   Daffodil Software   FiftyFive Technologies   Sapient Corporation   Cuemath   Nutanix   MagicPIN   NCR Corporation   Unthinkable Solutions   Nagarro   Jupiter Money   GeeksForGeeks   Biz2   Indiamart   IBM  
+
+Hint
+Given a string s, return the longest palindromic substring in s.
+
+Example 1:
+
+Input: s = "babad"
+Output: "bab"
+Explanation: "aba" is also a valid answer.
+Example 2:
+
+Input: s = "cbbd"
+Output: "bb"
+ 
+
+Constraints:
+
+1 <= s.length <= 1000
+s consist of only digits and English letters.
+
+Solution:
+class Solution {
+    private int start,max;
+    public String longestPalindrome(String s) {
+        int len = s.length();
+
+        for(int i = 0;i<len;i++){
+            extendPalindrome(s,i,i);
+            extendPalindrome(s,i,i+1);
+
+
+        }
+        return s.substring(start,start+max);  
+    }
+    public void extendPalindrome(String s,int i,int j){
+        while(i >=0 && j<s.length() && s.charAt(i) == s.charAt(j)){
+            i--;
+            j++;
+        }
+        if(max < j-i-1){
+            start = i+1;
+            max = j-i-1;
+        }
+    }
+}
+
+[151. Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/)
+
+Medium
+
+Companies:
+ Microsoft ✯   Apple ✯   LinkedIn ✯   Amazon ✯   Google ✯   Visa  
+Given an input string s, reverse the order of the words.
+
+A word is defined as a sequence of non-space characters. The words in s will be separated by at least one space.
+
+Return a string of the words in reverse order concatenated by a single space.
+
+Note that s may contain leading or trailing spaces or multiple spaces between two words. The returned string should only have a single space separating the words. Do not include any extra spaces.
+
+ 
+
+Example 1:
+
+Input: s = "the sky is blue"
+Output: "blue is sky the"
+Example 2:
+
+Input: s = "  hello world  "
+Output: "world hello"
+Explanation: Your reversed string should not contain leading or trailing spaces.
+Example 3:
+
+Input: s = "a good   example"
+Output: "example good a"
+Explanation: You need to reduce multiple spaces between two words to a single space in the reversed string.
+ 
+
+Constraints:
+
+1 <= s.length <= 104
+s contains English letters (upper-case and lower-case), digits, and spaces ' '.
+There is at least one word in s.
+ 
+
+Follow-up: If the string data type is mutable in your language, can you solve it in-place with O(1) extra space?
+
+Solution:
+class Solution {
+    public String reverseWords(String s) {
+
+        String[] words = s.trim().split("\\s+");
+
+        StringBuilder str = new StringBuilder();
+
+        for(int i = words.length-1;i >= 0;i--){
+            str.append(words[i]).append(" ");
+        }
+        return str.toString().trim();
+    }
+}
+
+
 [38. Count and Say](https://leetcode.com/problems/count-and-say/)
 
 Medium
