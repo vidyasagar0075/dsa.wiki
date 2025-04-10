@@ -1,5 +1,5 @@
 
-                                    SORTING
+                                    ## SORTING
 
 
 Selection sort:
@@ -9469,6 +9469,204 @@ class Solution {
     }
 }
 
+[13. Roman to Integer](https://leetcode.com/problems/roman-to-integer/)
+
+Companies:
+ Amazon ✯   Adobe ✯   Apple ✯   Google ✯   Bloomberg ✯   Facebook   Microsoft   tiktok   Yahoo  
+
+Hint
+Roman numerals are represented by seven different symbols: I, V, X, L, C, D and M.
+
+Symbol       Value
+I             1
+V             5
+X             10
+L             50
+C             100
+D             500
+M             1000
+For example, 2 is written as II in Roman numeral, just two ones added together. 12 is written as XII, which is simply X + II. The number 27 is written as XXVII, which is XX + V + II.
+
+Roman numerals are usually written largest to smallest from left to right. However, the numeral for four is not IIII. Instead, the number four is written as IV. Because the one is before the five we subtract it making four. The same principle applies to the number nine, which is written as IX. There are six instances where subtraction is used:
+
+I can be placed before V (5) and X (10) to make 4 and 9. 
+X can be placed before L (50) and C (100) to make 40 and 90. 
+C can be placed before D (500) and M (1000) to make 400 and 900.
+Given a roman numeral, convert it to an integer.
+
+
+Example 1:
+
+Input: s = "III"
+Output: 3
+Explanation: III = 3.
+Example 2:
+
+Input: s = "LVIII"
+Output: 58
+Explanation: L = 50, V= 5, III = 3.
+Example 3:
+
+Input: s = "MCMXCIV"
+Output: 1994
+Explanation: M = 1000, CM = 900, XC = 90 and IV = 4.
+ 
+
+Constraints:
+
+1 <= s.length <= 15
+s contains only the characters ('I', 'V', 'X', 'L', 'C', 'D', 'M').
+It is guaranteed that s is a valid roman numeral in the range [1, 3999].
+
+Solution:
+class Solution {
+    public int romanToInt(String s) {
+        Map<Character, Integer> mp = new HashMap<>();
+        mp.put('I', 1);
+        mp.put('V', 5);
+        mp.put('X', 10);
+        mp.put('L', 50);
+        mp.put('C', 100);
+        mp.put('D', 500);
+        mp.put('M', 1000);
+
+        int tot = 0;
+        for (int i = 0; i < s.length(); i++) {
+            int curr = mp.get(s.charAt(i));
+
+            int next = (i + 1 < s.length()) ? mp.get(s.charAt(i + 1)) : 0;
+
+            if (curr < next)
+                tot -= curr;
+            else
+                tot += curr;
+        }
+        return tot;
+    }
+}
+
+[8. String to Integer (atoi)](https://leetcode.com/problems/string-to-integer-atoi/)
+
+Medium
+Topics
+
+Companies:
+ Facebook ✯   Microsoft ✯   Amazon ✯   Google ✯   Bloomberg ✯   Adobe   Goldman Sachs   Redfin   Apple  
+
+Implement the myAtoi(string s) function, which converts a string to a 32-bit signed integer.
+
+The algorithm for myAtoi(string s) is as follows:
+
+Whitespace: Ignore any leading whitespace (" ").
+Signedness: Determine the sign by checking if the next character is '-' or '+', assuming positivity if neither present.
+Conversion: Read the integer by skipping leading zeros until a non-digit character is encountered or the end of the string is reached. If no digits were read, then the result is 0.
+Rounding: If the integer is out of the 32-bit signed integer range [-231, 231 - 1], then round the integer to remain in the range. Specifically, integers less than -231 should be rounded to -231, and integers greater than 231 - 1 should be rounded to 231 - 1.
+Return the integer as the final result.
+
+ 
+
+Example 1:
+
+Input: s = "42"
+
+Output: 42
+
+Explanation:
+
+The underlined characters are what is read in and the caret is the current reader position.
+Step 1: "42" (no characters read because there is no leading whitespace)
+         ^
+Step 2: "42" (no characters read because there is neither a '-' nor '+')
+         ^
+Step 3: "42" ("42" is read in)
+           ^
+Example 2:
+
+Input: s = " -042"
+
+Output: -42
+
+Explanation:
+
+Step 1: "   -042" (leading whitespace is read and ignored)
+            ^
+Step 2: "   -042" ('-' is read, so the result should be negative)
+             ^
+Step 3: "   -042" ("042" is read in, leading zeros ignored in the result)
+               ^
+Example 3:
+
+Input: s = "1337c0d3"
+
+Output: 1337
+
+Explanation:
+
+Step 1: "1337c0d3" (no characters read because there is no leading whitespace)
+         ^
+Step 2: "1337c0d3" (no characters read because there is neither a '-' nor '+')
+         ^
+Step 3: "1337c0d3" ("1337" is read in; reading stops because the next character is a non-digit)
+             ^
+Example 4:
+
+Input: s = "0-1"
+
+Output: 0
+
+Explanation:
+
+Step 1: "0-1" (no characters read because there is no leading whitespace)
+         ^
+Step 2: "0-1" (no characters read because there is neither a '-' nor '+')
+         ^
+Step 3: "0-1" ("0" is read in; reading stops because the next character is a non-digit)
+          ^
+Example 5:
+
+Input: s = "words and 987"
+
+Output: 0
+
+Explanation:
+
+Reading stops at the first non-digit character 'w'.
+
+Constraints:
+
+0 <= s.length <= 200
+s consists of English letters (lower-case and upper-case), digits (0-9), ' ', '+', '-', and '.'.
+
+Solution:
+class Solution {
+    public int myAtoi(String s) {
+        if (s == null || s.length() == 0)
+            return 0;
+        int i = 0;
+        int sign = 1;
+        int len = s.length();
+        int res = 0;
+
+        while (i < len && s.charAt(i) == ' ')
+            i++;
+
+        if (i < len && ((s.charAt(i) == '+') || (s.charAt(i) == '-'))) {
+            sign = s.charAt(i) == '+' ? 1 : -1;
+            i++;
+        }
+        while (i < len && Character.isDigit(s.charAt(i))) {
+            int digit = s.charAt(i) - '0';
+            if (res > (Integer.MAX_VALUE - digit) / 10)
+                return (sign == 1) ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+            res = res * 10 + digit;
+            i++;
+        }
+        return res * sign;
+    }
+}
+
+
+
 
 [1614. Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/)
 
@@ -9533,6 +9731,65 @@ class Solution {
         
     }
 }
+
+[1781. Sum of Beauty of All Substrings](https://leetcode.com/problems/sum-of-beauty-of-all-substrings/)
+
+Medium
+
+Companies:
+ Google ✯  
+Hint
+The beauty of a string is the difference in frequencies between the most frequent and least frequent characters.
+
+For example, the beauty of "abaacc" is 3 - 1 = 2.
+Given a string s, return the sum of beauty of all of its substrings.
+
+ 
+
+Example 1:
+
+Input: s = "aabcb"
+Output: 5
+Explanation: The substrings with non-zero beauty are ["aab","aabc","aabcb","abcb","bcb"], each with beauty equal to 1.
+Example 2:
+
+Input: s = "aabcbaa"
+Output: 17
+ 
+
+Constraints:
+
+1 <= s.length <= 500
+s consists of only lowercase English letters.
+
+Solution:
+class Solution {
+    public int beautySum(String s) {
+
+        int tot = 0;
+
+        for (int k = 0; k < s.length(); k++) {
+            int[] freq = new int[26];
+            for (int i = k; i < s.length(); i++) {
+                freq[s.charAt(i) - 'a']++;
+
+                int max = 0;
+                int min = Integer.MAX_VALUE;
+
+                for (int j = 0; j < 26; j++) {
+                    if (freq[j] > 0) {
+                        max = Math.max(max, freq[j]);
+                        min = Math.min(min, freq[j]);
+                    }
+                }
+                tot += max - min;
+            }
+        }
+        return tot;
+    }
+}
+
+
 
 
 [5. Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/)
@@ -9643,6 +9900,265 @@ class Solution {
     }
 }
 
+[1903. Largest Odd Number in String](https://leetcode.com/problems/largest-odd-number-in-string/)
+
+Topics
+Companies:
+ Amazon ✯   Adobe ✯  
+Hint
+You are given a string num, representing a large integer. Return the largest-valued odd integer (as a string) that is a non-empty substring of num, or an empty string "" if no odd integer exists.
+
+A substring is a contiguous sequence of characters within a string.
+
+ 
+
+Example 1:
+
+Input: num = "52"
+Output: "5"
+Explanation: The only non-empty substrings are "5", "2", and "52". "5" is the only odd number.
+Example 2:
+
+Input: num = "4206"
+Output: ""
+Explanation: There are no odd numbers in "4206".
+Example 3:
+
+Input: num = "35427"
+Output: "35427"
+Explanation: "35427" is already an odd number.
+ 
+
+Constraints:
+
+1 <= num.length <= 105
+num only consists of digits and does not contain any leading zeros.
+
+Solution:
+class Solution {
+    public String largestOddNumber(String num) {
+
+        if(num.isEmpty())
+            return "";
+        
+        for(int i = num.length()-1;i>= 0;i--){
+            if((num.charAt(i) - '0') % 2 ==1)
+                return num.substring(0,i+1);
+        }
+        return "";
+    }
+}
+
+[796. Rotate String](https://leetcode.com/problems/rotate-string/)
+
+Companies:
+ Zoom ✯   Goldman Sachs ✯   Apple ✯   LinkedIn ✯   Microsoft ✯  
+
+Given two strings s and goal, return true if and only if s can become goal after some number of shifts on s.
+
+A shift on s consists of moving the leftmost character of s to the rightmost position.
+
+For example, if s = "abcde", then it will be "bcdea" after one shift.
+ 
+
+Example 1:
+
+Input: s = "abcde", goal = "cdeab"
+Output: true
+Example 2:
+
+Input: s = "abcde", goal = "abced"
+Output: false
+ 
+
+Constraints:
+
+1 <= s.length, goal.length <= 100
+s and goal consist of lowercase English letters.
+
+Solution:
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        boolean flag  = true;
+        if(s.length() != goal.length())
+            flag = false;
+        String newString = s+s;
+        if(newString.indexOf(goal) == -1)
+            flag = false;
+
+        return flag;
+        
+    }
+}
+
+[242. Valid Anagram](https://leetcode.com/problems/valid-anagram/)
+
+Companies:
+ Facebook ✯   Bloomberg ✯   Amazon ✯   Spotify ✯   Microsoft ✯   Goldman Sachs   Affirm   Google   Apple  
+
+Given two strings s and t, return true if t is an anagram of s, and false otherwise.
+
+Example 1:
+
+Input: s = "anagram", t = "nagaram"
+
+Output: true
+
+Example 2:
+
+Input: s = "rat", t = "car"
+
+Output: false
+
+
+Constraints:
+
+1 <= s.length, t.length <= 5 * 104
+s and t consist of lowercase English letters.
+
+Solution:
+class Solution {
+    public boolean isAnagram(String s, String t) {
+
+        if(s.length() != t.length())
+            return false;
+
+        int[] chars = new int[26];
+        
+        for(int i = 0;i<s.length();i++){
+            chars[s.charAt(i) - 'a']++;
+            chars[t.charAt(i) - 'a']--;
+        }
+
+        for(int i = 0;i<chars.length;i++){
+            if(chars[i] !=0)
+                return false;
+        }
+        return true;
+    }
+}
+
+
+
+
+
+
+[205. Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/)
+
+Companies:
+ Amazon ✯   LinkedIn ✯   Google ✯  
+
+Given two strings s and t, determine if they are isomorphic.
+
+Two strings s and t are isomorphic if the characters in s can be replaced to get t.
+
+All occurrences of a character must be replaced with another character while preserving the order of characters. No two characters may map to the same character, but a character may map to itself.
+
+Example 1:
+
+Input: s = "egg", t = "add"
+
+Output: true
+
+Explanation:
+
+The strings s and t can be made identical by:
+
+Mapping 'e' to 'a'.
+Mapping 'g' to 'd'.
+Example 2:
+
+Input: s = "foo", t = "bar"
+
+Output: false
+
+Explanation:
+
+The strings s and t can not be made identical as 'o' needs to be mapped to both 'a' and 'r'.
+
+Example 3:
+
+Input: s = "paper", t = "title"
+
+Output: true
+
+Constraints:
+
+1 <= s.length <= 5 * 104
+t.length == s.length
+s and t consist of any valid ascii character.
+
+Solution:
+class Solution {
+    public boolean isIsomorphic(String s, String t) {
+        
+        Map<Character,Character> mpp = new HashMap<>();
+        Map<Character,Character> mpp2 = new HashMap<>();
+
+
+        for(int i =0;i<s.length();i++){
+            if(mpp.containsKey(s.charAt(i))){
+                if(mpp.get(s.charAt(i)) != t.charAt(i))
+                    return false;
+            }
+            else if(mpp2.containsKey(t.charAt(i))){
+                if(mpp2.get(t.charAt(i)) != s.charAt(i))
+                    return false;
+            }
+            else{
+                mpp.put(s.charAt(i),t.charAt(i));
+                mpp2.put(t.charAt(i),s.charAt(i));
+            }
+        }
+        return true;
+    }
+}
+
+
+[14. Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/)
+Solved
+
+Companies:
+ Facebook ✯   Apple ✯   Google ✯   Adobe ✯   Amazon ✯   Microsoft   Bloomberg   Uber   Quora   SAP  
+
+Write a function to find the longest common prefix string amongst an array of strings.
+
+If there is no common prefix, return an empty string "".
+
+Example 1:
+
+Input: strs = ["flower","flow","flight"]
+Output: "fl"
+Example 2:
+
+Input: strs = ["dog","racecar","car"]
+Output: ""
+Explanation: There is no common prefix among the input strings.
+
+Constraints:
+
+1 <= strs.length <= 200
+0 <= strs[i].length <= 200
+strs[i] consists of only lowercase English letters if it is non-empty.
+
+Solution:
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        if(strs == null || strs.length == 0)
+            return "";
+        String prefix = strs[0];
+
+        for(int i = 1;i<strs.length;i++){
+            while(!strs[i].startsWith(prefix)){
+                prefix = prefix.substring(0,prefix.length()-1);
+                if(prefix.isEmpty())
+                    return "";
+            }
+        }
+        return prefix;   
+    }
+}
+
 
 [38. Count and Say](https://leetcode.com/problems/count-and-say/)
 
@@ -9683,8 +10199,6 @@ Output: "1"
 Explanation:
 
 This is the base case.
-
- 
 
 Constraints:
 
@@ -9733,8 +10247,6 @@ Companies:
 You are given a string s. You can convert s to a palindrome by adding characters in front of it.
 
 Return the shortest palindrome you can find by performing this transformation.
-
- 
 
 Example 1:
 
@@ -9842,3 +10354,246 @@ class Solution {
         return s.substring(0, lps[length - 1]);
     }
 }
+
+
+[1021. Remove Outermost Parentheses](https://leetcode.com/problems/remove-outermost-parentheses/)
+Solved
+
+Companies:
+ Microsoft ✯  
+Hint
+A valid parentheses string is either empty "", "(" + A + ")", or A + B, where A and B are valid parentheses strings, and + represents string concatenation.
+
+For example, "", "()", "(())()", and "(()(()))" are all valid parentheses strings.
+A valid parentheses string s is primitive if it is nonempty, and there does not exist a way to split it into s = A + B, with A and B nonempty valid parentheses strings.
+
+Given a valid parentheses string s, consider its primitive decomposition: s = P1 + P2 + ... + Pk, where Pi are primitive valid parentheses strings.
+
+Return s after removing the outermost parentheses of every primitive string in the primitive decomposition of s.
+
+ 
+
+Example 1:
+
+Input: s = "(()())(())"
+Output: "()()()"
+Explanation: 
+The input string is "(()())(())", with primitive decomposition "(()())" + "(())".
+After removing outer parentheses of each part, this is "()()" + "()" = "()()()".
+Example 2:
+
+Input: s = "(()())(())(()(()))"
+Output: "()()()()(())"
+Explanation: 
+The input string is "(()())(())(()(()))", with primitive decomposition "(()())" + "(())" + "(()(()))".
+After removing outer parentheses of each part, this is "()()" + "()" + "()(())" = "()()()()(())".
+Example 3:
+
+Input: s = "()()"
+Output: ""
+Explanation: 
+The input string is "()()", with primitive decomposition "()" + "()".
+After removing outer parentheses of each part, this is "" + "" = "".
+ 
+
+Constraints:
+
+1 <= s.length <= 105
+s[i] is either '(' or ')'.
+s is a valid parentheses string.
+
+
+Solution:
+class Solution {
+    public String removeOuterParentheses(String s) {
+        int count = 0;
+        StringBuilder str  = new StringBuilder();
+        for(int i = 0;i<s.length();i++){
+            if(s.charAt(i) == '('){
+                if(count > 0) str.append('(');
+                count++;
+            }
+            else{
+                count--;
+                if(count > 0) str.append(')');
+            }
+        }
+        return str.toString();
+    }
+}
+
+[686. Repeated String Match](https://leetcode.com/problems/repeated-string-match/)
+Medium
+
+Companies:
+ Google ✯  
+Given two strings a and b, return the minimum number of times you should repeat string a so that string b is a substring of it. If it is impossible for b​​​​​​ to be a substring of a after repeating it, return -1.
+
+Notice: string "abc" repeated 0 times is "", repeated 1 time is "abc" and repeated 2 times is "abcabc".
+
+
+Example 1:
+
+Input: a = "abcd", b = "cdabcdab"
+Output: 3
+Explanation: We return 3 because by repeating a three times "abcdabcdabcd", b is a substring of it.
+Example 2:
+
+Input: a = "a", b = "aa"
+Output: 2
+ 
+
+Constraints:
+
+1 <= a.length, b.length <= 104
+a and b consist of lowercase English letters.
+
+Solution:
+class Solution {
+    public int repeatedStringMatch(String a, String b) {
+        int base = 256;
+        int mod = 1000000007;
+
+        int m = b.length();
+        int n = a.length();
+
+        StringBuilder sb = new StringBuilder();
+        int repeat = 0;
+        while (sb.length() < m) {
+            sb.append(a);
+            repeat++;
+        }
+
+        String repeated = sb.toString();
+        if (rabinKarp(repeated, b, base, mod)) return repeat;
+
+        repeated += a;
+        if (rabinKarp(repeated, b, base, mod)) return repeat + 1;
+
+        return -1;
+    }
+
+    private boolean rabinKarp(String text, String pattern, int base, int mod) {
+        int m = pattern.length();
+        int n = text.length();
+        if (m > n) return false;
+
+        long patternHash = 0, textHash = 0, h = 1;
+
+        for (int i = 0; i < m - 1; i++) {
+            h = (h * base) % mod;
+        }
+
+        for (int i = 0; i < m; i++) {
+            patternHash = (patternHash * base + pattern.charAt(i)) % mod;
+            textHash = (textHash * base + text.charAt(i)) % mod;
+        }
+
+        for (int i = 0; i <= n - m; i++) {
+            if (patternHash == textHash &&
+                text.substring(i, i + m).equals(pattern)) {
+                return true;
+            }
+            if (i < n - m) {
+                textHash = (textHash - text.charAt(i) * h % mod + mod) % mod;
+                textHash = (textHash * base + text.charAt(i + m)) % mod;
+            }
+        }
+
+        return false;
+    }
+}
+
+
+[28. Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/)
+Solved
+
+Companies:
+ Google ✯   Meta ✯   Amazon ✯   Microsoft ✯   Qualcomm ✯  
+
+Given two strings needle and haystack, return the index of the first occurrence of needle in haystack, or -1 if needle is not part of haystack.
+
+Example 1:
+
+Input: haystack = "sadbutsad", needle = "sad"
+Output: 0
+Explanation: "sad" occurs at index 0 and 6.
+The first occurrence is at index 0, so we return 0.
+Example 2:
+
+Input: haystack = "leetcode", needle = "leeto"
+Output: -1
+Explanation: "leeto" did not occur in "leetcode", so we return -1.
+ 
+Constraints:
+
+1 <= haystack.length, needle.length <= 104
+haystack and needle consist of only lowercase English characters.
+
+Solution:
+class Solution {
+    public int strStr(String haystack, String needle) {
+        return haystack.indexOf(needle);
+    }
+}
+
+[214. Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/)
+
+Hard
+
+Companies:
+ Bloomberg ✯   Microsoft ✯   Apple ✯   eBay ✯  
+You are given a string s. You can convert s to a palindrome by adding characters in front of it.
+
+Return the shortest palindrome you can find by performing this transformation.
+
+Example 1:
+
+Input: s = "aacecaaa"
+Output: "aaacecaaa"
+Example 2:
+
+Input: s = "abcd"
+Output: "dcbabcd"
+ 
+
+Constraints:
+
+0 <= s.length <= 5 * 104
+s consists of lowercase English letters only.
+
+Solution:
+class Solution {
+    public String shortestPalindrome(String s) {
+
+        int[] lps = computeLps(s+'#'+new StringBuilder(s).reverse().toString());
+
+        String suffix = s.substring(lps[lps.length-1]);
+        String prefix = new StringBuffer(suffix).reverse().toString();
+
+        return prefix+s;
+    }
+
+    public int[] computeLps(String s){
+        int len = 0;
+        int[] lps = new int[s.length()];
+        for(int i =1;i<s.length();){
+            if(s.charAt(i) == s.charAt(len)){
+                len++;
+                lps[i] =len;
+                i++;
+            }
+            else{
+                if(len != 0){
+                    len = lps[len-1];
+                }
+                else{
+                    lps[i] = 0;
+                    i++;
+                }
+            }
+        }
+        return lps;
+    }
+}
+
