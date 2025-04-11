@@ -2201,7 +2201,7 @@ class Solution {
         
     }
 }
-                                     SLIDING WINDOW AND TWO POINTERS
+                                                                 ##SLIDING WINDOW AND TWO POINTERS
 3. Longest Substring Without Repeating Characters
 
 Medium
@@ -10956,3 +10956,382 @@ class MedianFinder {
  * obj.addNum(num);
  * double param_2 = obj.findMedian();
  */
+
+
+
+                                                             ##Greedy
+[455. Assign Cookies](https://leetcode.com/problems/assign-cookies/)
+
+Topics:
+
+ Apple ✯  
+Companies
+Assume you are an awesome parent and want to give your children some cookies. But, you should give each child at most one cookie.
+
+Each child i has a greed factor g[i], which is the minimum size of a cookie that the child will be content with; and each cookie j has a size s[j]. If s[j] >= g[i], we can assign the cookie j to the child i, and the child i will be content. Your goal is to maximize the number of your content children and output the maximum number.
+
+ 
+
+Example 1:
+
+Input: g = [1,2,3], s = [1,1]
+Output: 1
+Explanation: You have 3 children and 2 cookies. The greed factors of 3 children are 1, 2, 3. 
+And even though you have 2 cookies, since their size is both 1, you could only make the child whose greed factor is 1 content.
+You need to output 1.
+Example 2:
+
+Input: g = [1,2], s = [1,2,3]
+Output: 2
+Explanation: You have 2 children and 3 cookies. The greed factors of 2 children are 1, 2. 
+You have 3 cookies and their sizes are big enough to gratify all of the children, 
+You need to output 2.
+ 
+
+Constraints:
+
+1 <= g.length <= 3 * 104
+0 <= s.length <= 3 * 104
+1 <= g[i], s[j] <= 231 - 1
+
+Solution:
+class Solution {
+    public int findContentChildren(int[] g, int[] s) {
+        int gridS = g.length;
+        int sizeS = s.length;
+
+        Arrays.sort(g);
+        Arrays.sort(s);
+
+        int l = 0;
+        
+        int r = 0;
+        
+        int count = 0;
+        while(l < gridS && r < sizeS){
+            if(g[l] <= s[r]){               
+                count++;
+                l++;
+                r++;               
+            }
+            else
+                r++;
+        }
+        return count;    
+    }
+}
+
+Fractional Knapsack
+Difficulty: Medium
+Accuracy: 32.46%
+Companies:
+[Microsoft]
+
+Given two arrays, val[] and wt[], representing the values and weights of items, and an integer capacity representing the maximum weight a knapsack can hold, determine the maximum total value that can be achieved by putting items in the knapsack. You are allowed to break items into fractions if necessary.
+Return the maximum value as a double, rounded to 6 decimal places.
+
+Examples :
+
+Input: val[] = [60, 100, 120], wt[] = [10, 20, 30], capacity = 50
+Output: 240.000000
+Explanation: Take the item with value 60 and weight 10, value 100 and weight 20 and split the third item with value 120 and weight 30, to fit it into weight 20. so it becomes (120/30)*20=80, so the total value becomes 60+100+80.0=240.0 Thus, total maximum value of item we can have is 240.00 from the given capacity of sack. 
+Input: val[] = [60, 100], wt[] = [10, 20], capacity = 50
+Output: 160.000000
+Explanation: Take both the items completely, without breaking. Total maximum value of item we can have is 160.00 from the given capacity of sack.
+Input: val[] = [10, 20, 30], wt[] = [5, 10, 15], capacity = 100
+Output: 60.000000
+Explanation: In this case, the knapsack capacity exceeds the combined weight of all items (5 + 10 + 15 = 30). Therefore, we can take all items completely, yielding a total maximum value of 10 + 20 + 30 = 60.000000.
+Constraints:
+1 <= val.size=wt.size <= 105
+1 <= capacity <= 109
+1 <= val[i], wt[i] <= 104
+
+solution:
+
+ class Pair<U, V> {
+    public U first;
+    public V second;
+
+    public Pair(U first, V second) {
+        this.first = first;
+        this.second = second;
+    }
+}
+// User function Template for Java
+class Solution {
+    // Function to get the maximum total value in the knapsack.
+    double fractionalKnapsack(List<Integer> val, List<Integer> wt, int capacity) {
+        // code here
+        PriorityQueue<Pair<Double,Pair<Integer,Integer>>> pq = new PriorityQueue<>(
+            (a,b)-> Double.compare(b.first,a.first)
+        );
+        int n = val.size();
+        for(int i=0;i<n;i++){
+            double x = (double) val.get(i)/wt.get(i);
+            pq.offer(new Pair(x,new Pair(val.get(i),wt.get(i))));
+        }
+        double ans =0;
+        while(!pq.isEmpty() && capacity>0){
+             Pair<Double, Pair<Integer, Integer>> item = pq.poll();
+            double u = item.first;
+            int value = item.second.first;
+            int weight = item.second.second;
+            if(capacity>=weight){
+                capacity = capacity-weight;
+                ans += value;
+                
+            }
+            else{
+                ans+=  u* capacity;
+                capacity=0;
+            }
+        }
+        return ans;
+    }
+}
+
+[322. Coin Change](https://leetcode.com/problems/coin-change/)
+Solved
+Medium
+Topics
+Companies
+You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money.
+
+Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.
+
+You may assume that you have an infinite number of each kind of coin.
+
+ 
+
+Example 1:
+
+Input: coins = [1,2,5], amount = 11
+Output: 3
+Explanation: 11 = 5 + 5 + 1
+Example 2:
+
+Input: coins = [2], amount = 3
+Output: -1
+Example 3:
+
+Input: coins = [1], amount = 0
+Output: 0
+ 
+
+Constraints:
+
+1 <= coins.length <= 12
+1 <= coins[i] <= 231 - 1
+0 <= amount <= 104[322. Coin Change](https://leetcode.com/problems/coin-change/)
+
+Medium
+Topics
+Companies:
+
+ Amazon ✯   Microsoft ✯   Google ✯   Mathworks ✯   Bloomberg ✯   Facebook   Yahoo   Goldman Sachs 
+
+You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money.
+
+Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.
+
+You may assume that you have an infinite number of each kind of coin.
+
+ 
+
+Example 1:
+
+Input: coins = [1,2,5], amount = 11
+Output: 3
+Explanation: 11 = 5 + 5 + 1
+Example 2:
+
+Input: coins = [2], amount = 3
+Output: -1
+Example 3:
+
+Input: coins = [1], amount = 0
+Output: 0
+ 
+
+Constraints:
+
+1 <= coins.length <= 12
+1 <= coins[i] <= 231 - 1
+0 <= amount <= 104
+
+Solution:
+class Solution {
+    public int coinCount(int[] coins,int ind,int amount,int[][] dp){
+        if(ind == 0){
+            if(amount % coins[0] == 0) return amount / coins[0];
+            else return (int) Math.pow(10, 9);
+        }
+
+        if(dp[ind][amount] != -1)
+            return dp[ind][amount];
+            
+        int not = 0+ coinCount(coins,ind-1,amount,dp);
+        int take = (int) Math.pow(10, 9);
+        if(coins[ind]<= amount){
+            take = 1 + coinCount(coins,ind,amount-coins[ind],dp);
+        }
+        int min = Math.min(not,take);
+        dp[ind][amount] = min;
+        return min;
+    }
+    public int coinChange(int[] coins, int amount) {        
+        int n = coins.length;
+
+        if(amount == 0)
+            return 0;
+        if(n == 1)
+            return amount % coins[0] == 0 ? amount / coins[0] : -1;
+
+        int[][] dp = new int[n][amount+1];
+        for(int[] it : dp)
+            Arrays.fill(it,-1);
+        int result = coinCount(coins,n-1,amount,dp);
+        return result >= Math.pow(10,9) ? -1: result;
+    }
+}
+
+[860. Lemonade Change](https://leetcode.com/problems/lemonade-change/)
+Solved
+Easy
+Topics
+Companies:
+ Atlassian ✯   Amazon ✯   Apple ✯  
+At a lemonade stand, each lemonade costs $5. Customers are standing in a queue to buy from you and order one at a time (in the order specified by bills). Each customer will only buy one lemonade and pay with either a $5, $10, or $20 bill. You must provide the correct change to each customer so that the net transaction is that the customer pays $5.
+
+Note that you do not have any change in hand at first.
+
+Given an integer array bills where bills[i] is the bill the ith customer pays, return true if you can provide every customer with the correct change, or false otherwise.
+
+ 
+
+Example 1:
+
+Input: bills = [5,5,5,10,20]
+Output: true
+Explanation: 
+From the first 3 customers, we collect three $5 bills in order.
+From the fourth customer, we collect a $10 bill and give back a $5.
+From the fifth customer, we give a $10 bill and a $5 bill.
+Since all customers got correct change, we output true.
+Example 2:
+
+Input: bills = [5,5,10,10,20]
+Output: false
+Explanation: 
+From the first two customers in order, we collect two $5 bills.
+For the next two customers in order, we collect a $10 bill and give back a $5 bill.
+For the last customer, we can not give the change of $15 back because we only have two $10 bills.
+Since not every customer received the correct change, the answer is false.
+ 
+
+Constraints:
+
+1 <= bills.length <= 105
+bills[i] is either 5, 10, or 20.
+
+Solution:
+class Solution {
+    public boolean lemonadeChange(int[] bills) {
+        int five = 0,ten=0,twnty = 0;
+
+        for(int i = 0;i<bills.length;i++){
+            if(bills[i] == 5){
+                five += 1;
+            }
+            else if(bills[i] == 10){
+                if(five >=1){
+                    ten += 1;
+                    five -= 1;
+                }
+                else 
+                    return false;
+            }
+            else{
+                if(ten >=1 && five >=1){
+                    ten -= 1;
+                    five -= 1;
+                }
+                else if(five >= 3)
+                    five -= 3;
+                else 
+                    return false;
+            }
+        }
+        return true;
+    }
+}
+
+[678. Valid Parenthesis String](https://leetcode.com/problems/valid-parenthesis-string/)
+
+Medium
+
+Companies:
+
+ LinkedIn ✯   Amazon ✯   Facebook ✯   Google ✯   Yahoo ✯ 
+Hint
+Given a string s containing only three types of characters: '(', ')' and '*', return true if s is valid.
+
+The following rules define a valid string:
+
+Any left parenthesis '(' must have a corresponding right parenthesis ')'.
+Any right parenthesis ')' must have a corresponding left parenthesis '('.
+Left parenthesis '(' must go before the corresponding right parenthesis ')'.
+'*' could be treated as a single right parenthesis ')' or a single left parenthesis '(' or an empty string "".
+ 
+
+Example 1:
+
+Input: s = "()"
+Output: true
+Example 2:
+
+Input: s = "(*)"
+Output: true
+Example 3:
+
+Input: s = "(*))"
+Output: true
+ 
+
+Constraints:
+
+1 <= s.length <= 100
+s[i] is '(', ')' or '*'.
+
+Solution:
+class Solution {
+    public boolean checkValidString(String s) {
+        int min = 0, max = 0; 
+        
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            
+            if (ch == '(') {
+                min++; 
+                max++; 
+            } else if (ch == ')') {
+                min--; 
+                max--; 
+            } else { 
+                min--; 
+                max++; 
+            }
+
+            
+            if (min < 0) {
+                min = 0;
+            }
+
+            
+            if (max < 0) {
+                return false;
+            }
+        }
+        return min == 0;
+    }
+}
