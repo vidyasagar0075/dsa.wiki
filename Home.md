@@ -11335,3 +11335,566 @@ class Solution {
         return min == 0;
     }
 }
+
+N meetings in one room
+
+You are given timings of n meetings in the form of (start[i], end[i]) where start[i] is the start time of meeting i and end[i] is the finish time of meeting i. Return the maximum number of meetings that can be accommodated in a single meeting room, when only one meeting can be held in the meeting room at a particular time. 
+
+Note: The start time of one chosen meeting can't be equal to the end time of the other chosen meeting.
+
+Examples :
+
+Input: start[] = [1, 3, 0, 5, 8, 5], end[] =  [2, 4, 6, 7, 9, 9]
+Output: 4
+Explanation: Maximum four meetings can be held with given start and end timings. The meetings are - (1, 2), (3, 4), (5,7) and (8,9)
+Input: start[] = [10, 12, 20], end[] = [20, 25, 30]
+Output: 1
+Explanation: Only one meetings can be held with given start and end timings.
+Input: start[] = [1, 2], end[] = [100, 99]
+Output: 1
+Constraints:
+1 ≤ n ≤ 105
+0 ≤ start[i] < end[i] ≤ 106
+
+Expected Complexities
+Company Tags
+[Flipkart][Amazon][Microsoft][MakeMyTrip][Cisco]
+
+Solution:
+
+
+class Solution {
+    // Function to find the maximum number of meetings that can
+    // be performed in a meeting room.
+    class Data {
+        public int start,end,position;
+        public Data(int start,int end,int position){
+            this.start = start;
+            this.end = end;
+            this.position = position;
+        }
+    }
+    public int maxMeetings(int start[], int end[]) {
+        
+        int len = start.length;
+        List<Data> lst = new ArrayList<>();
+        for(int i = 0;i<len;i++){
+            int start1 =  start[i];
+            int end1 = end[i];
+            int position1 = i+1;
+            lst.add(new Data(start1,end1,position1));
+            
+        }
+        Collections.sort(lst,(a,b)-> (a.end-b.end));
+        // lst.stream().forEach(ele->{
+        //     System.out.println(ele.start+" "+ele.end+" "+ele.position);
+        // });
+        
+        int[] ret = new int[len];
+        int free = lst.get(0).end;
+        int count = 1;
+        ret[0] = lst.get(0).position;
+        for(int i = 1;i<len;i++){
+            if(lst.get(i).start > free){
+                free = lst.get(i).end;
+                count = count+1;
+                ret[i] = lst.get(i).position;
+            }
+        }
+        return count;
+    }
+}
+
+[55. Jump Game](https://leetcode.com/problems/jump-game/)
+Solved
+Medium
+Topics
+Companies:
+ Amazon ✯   Facebook ✯   Apple ✯   DoorDash ✯   Flipkart ✯   Google   Bloomberg   Qualtrics   Salesforce  
+
+You are given an integer array nums. You are initially positioned at the array's first index, and each element in the array represents your maximum jump length at that position.
+
+Return true if you can reach the last index, or false otherwise.
+
+ 
+
+Example 1:
+
+Input: nums = [2,3,1,1,4]
+Output: true
+Explanation: Jump 1 step from index 0 to 1, then 3 steps to the last index.
+Example 2:
+
+Input: nums = [3,2,1,0,4]
+Output: false
+Explanation: You will always arrive at index 3 no matter what. Its maximum jump length is 0, which makes it impossible to reach the last index.
+ 
+
+Constraints:
+
+1 <= nums.length <= 104
+0 <= nums[i] <= 105
+
+Solution:
+class Solution {
+    public boolean canJump(int[] nums) {
+        int max = 0,count = 0;
+        if(nums.length == 1)
+            return true;
+        for(int i =0;i<nums.length;i++){
+            if(max < i)
+                return false;
+            max = Math.max(max,i + nums[i]);
+     
+        }
+        return true;
+        
+    }
+}
+
+[45. Jump Game II](https://leetcode.com/problems/jump-game-ii/)
+Solved
+Medium
+Topics
+Companies:
+ Amazon ✯   Apple ✯   Bloomberg ✯   Google ✯   DoorDash ✯   tiktok   Microsoft   Adobe   Tesla   payu  
+You are given a 0-indexed array of integers nums of length n. You are initially positioned at nums[0].
+
+Each element nums[i] represents the maximum length of a forward jump from index i. In other words, if you are at nums[i], you can jump to any nums[i + j] where:
+
+0 <= j <= nums[i] and
+i + j < n
+Return the minimum number of jumps to reach nums[n - 1]. The test cases are generated such that you can reach nums[n - 1].
+
+ 
+
+Example 1:
+
+Input: nums = [2,3,1,1,4]
+Output: 2
+Explanation: The minimum number of jumps to reach the last index is 2. Jump 1 step from index 0 to 1, then 3 steps to the last index.
+Example 2:
+
+Input: nums = [2,3,0,1,4]
+Output: 2
+ 
+
+Constraints:
+
+1 <= nums.length <= 104
+0 <= nums[i] <= 1000
+It's guaranteed that you can reach nums[n - 1].
+
+Solution:
+class Solution {
+    public int jump(int[] nums) {
+        int jumps = 0,left = 0,right = 0,len = nums.length;
+
+        if(len == 1) return 0;
+
+        while(right<len){
+            int farthest = 0;
+            for(int i = left;i<=right;i++){
+                farthest = Math.max(farthest,i+nums[i]);
+            }
+            left = right+1;
+            right = farthest;
+            jumps = jumps+1;
+            if(right == len-1)
+                return jumps;
+        }
+        return jumps;
+    }
+}
+
+Minimum Platforms
+
+You are given the arrival times arr[] and departure times dep[] of all trains that arrive at a railway station on the same day. Your task is to determine the minimum number of platforms required at the station to ensure that no train is kept waiting.
+
+At any given time, the same platform cannot be used for both the arrival of one train and the departure of another. Therefore, when two trains arrive at the same time, or when one arrives before another departs, additional platforms are required to accommodate both trains.
+
+Examples:
+
+Input: arr[] = [900, 940, 950, 1100, 1500, 1800], dep[] = [910, 1200, 1120, 1130, 1900, 2000]
+Output: 3
+Explanation: There are three trains during the time 9:40 to 12:00. So we need a minimum of 3 platforms.
+Input: arr[] = [900, 1235, 1100], dep[] = [1000, 1240, 1200]
+Output: 1
+Explanation: All train times are mutually exclusive. So we need only one platform
+Input: arr[] = [1000, 935, 1100], dep[] = [1200, 1240, 1130]
+Output: 3
+Explanation: All 3 trains have to be there from 11:00 to 11:30
+Constraints:
+1≤ number of trains ≤ 50000
+0000 ≤ arr[i] ≤ dep[i] ≤ 2359
+Note: Time intervals are in the 24-hour format(HHMM) , where the first two characters represent hour (between 00 to 23 ) and the last two characters represent minutes (this will be <= 59 and >= 0).
+
+Expected Complexities
+Company Tags
+[Paytm][Amazon][Microsoft][D-E-Shaw][Hike][Walmart][Adobe][Google][Boomerang Commerce][Zillious][Atlassian]
+
+Solution:
+
+
+// User function Template for Java
+
+class Solution {
+    
+    static int findPlatform(int arr[], int dep[]) {
+        int len = arr.length;
+        Arrays.sort(arr);
+        Arrays.sort(dep);
+        
+        int i = 0,j = 0,count = 0,max = 0;
+        while(i < len && j < len){
+            if(arr[i] <= dep[j]){
+                i++;
+                count = count +1;
+                
+            }
+            else{
+                j++;
+                count = count -1;
+                
+            }
+            max = Math.max(max,count);
+        }
+        return max;
+    }
+}
+
+Job Sequencing Problem
+
+You are given two arrays: deadline[], and profit[], which represent a set of jobs, where each job is associated with a deadline, and a profit. Each job takes 1 unit of time to complete, and only one job can be scheduled at a time. You will earn the profit associated with a job only if it is completed by its deadline.
+
+Your task is to find:
+
+The maximum number of jobs that can be completed within their deadlines.
+The total maximum profit earned by completing those jobs.
+Examples :
+
+Input: deadline[] = [4, 1, 1, 1], profit[] = [20, 10, 40, 30]
+Output: [2, 60]
+Explanation: Job1 and Job3 can be done with maximum profit of 60 (20+40).
+Input: deadline[] = [2, 1, 2, 1, 1], profit[] = [100, 19, 27, 25, 15]
+Output: [2, 127]
+Explanation: Job1 and Job3 can be done with maximum profit of 127 (100+27).
+Input: deadline[] = [3, 1, 2, 2], profit[] = [50, 10, 20, 30]
+Output: [3, 100]
+Explanation: Job1, Job3 and Job4 can be completed with a maximum profit of 100 (50 + 20 + 30).
+Constraints:
+1 ≤ deadline.size() == profit.size() ≤ 105
+1 ≤ deadline[i] ≤ deadline.size()
+1 ≤ profit[i] ≤ 500
+
+Expected Complexities
+Company Tags
+[Flipkart][Accolite][Microsoft]
+
+Solution:
+
+class Solution {
+
+    public ArrayList<Integer> jobSequencing(int[] deadline, int[] profit) {
+        // code here
+        int n=profit.length;
+        int [][]jobs= new int[n][2];
+        for(int i=0;i<n;i++){
+            jobs[i][0]=deadline[i];
+            jobs[i][1]=profit[i];
+        }
+        
+        Arrays.sort(jobs, (a,b)-> Integer.compare(b[1],a[1]));
+        int maxDeadline = 0;
+        for (int i = 0; i < n; i++) {
+            maxDeadline = Math.max(maxDeadline, jobs[i][0]);
+        }
+        
+        boolean[] slot = new boolean[maxDeadline + 1];
+        int count = 0, totalProfit = 0;
+
+       
+        for (int i = 0; i < n; i++) {
+            int d = jobs[i][0];
+            for (int j = d; j > 0; j--) {
+                if (!slot[j]) {
+                    slot[j] = true;
+                    count++;
+                    totalProfit += jobs[i][1];
+                    break;
+                }
+            }
+        }
+        ArrayList<Integer> result = new ArrayList<>();
+        result.add(count);
+        result.add(totalProfit);
+        return result;
+    }
+}
+
+[135. Candy](https://leetcode.com/problems/candy/)
+
+Hard
+
+Companies:
+ Amazon ✯   Adobe ✯   Apple ✯   Bloomberg ✯   Flipkart ✯   Goldman Sachs   Google   IBM   Infosys   Microsoft   Uber   Walmart   Cognizant   TCS   Arcesium   Morgan Stanley   Larsen & Toubro Infotech (LTI)   OYO   Think Future Technologies   codezero2pi 
+
+There are n children standing in a line. Each child is assigned a rating value given in the integer array ratings.
+
+You are giving candies to these children subjected to the following requirements:
+
+Each child must have at least one candy.
+Children with a higher rating get more candies than their neighbors.
+Return the minimum number of candies you need to have to distribute the candies to the children.
+
+ 
+
+Example 1:
+
+Input: ratings = [1,0,2]
+Output: 5
+Explanation: You can allocate to the first, second and third child with 2, 1, 2 candies respectively.
+Example 2:
+
+Input: ratings = [1,2,2]
+Output: 4
+Explanation: You can allocate to the first, second and third child with 1, 2, 1 candies respectively.
+The third child gets 1 candy because it satisfies the above two conditions.
+ 
+
+Constraints:
+
+n == ratings.length
+1 <= n <= 2 * 104
+0 <= ratings[i] <= 2 * 104
+
+Solution:
+class Solution {
+    public int candy(int[] ratings) {
+        int len = ratings.length;
+
+        int i = 1,sum = 1;
+        while(i<len){
+            if(ratings[i] == ratings[i-1]){
+                i++;
+                sum += 1;
+                continue;
+            }
+            int peak = 1;
+            while(i < len && ratings[i] > ratings[i-1]){
+                peak += 1;
+                sum += peak;
+                i++;
+            }
+            int down = 1;
+            while(i<len && ratings[i] < ratings[i-1]){
+                
+                sum += down;
+                i++;
+                down += 1;
+            }
+            if(down > peak){
+                sum += down - peak;
+            }
+
+        }
+        return sum;
+    }
+}
+
+[57. Insert Interval](https://leetcode.com/problems/insert-interval/)
+
+Medium
+
+Companies:
+ Google ✯   LinkedIn ✯   Facebook ✯   Amazon ✯   Robinhood ✯  
+Hint
+You are given an array of non-overlapping intervals intervals where intervals[i] = [starti, endi] represent the start and the end of the ith interval and intervals is sorted in ascending order by starti. You are also given an interval newInterval = [start, end] that represents the start and end of another interval.
+
+Insert newInterval into intervals such that intervals is still sorted in ascending order by starti and intervals still does not have any overlapping intervals (merge overlapping intervals if necessary).
+
+Return intervals after the insertion.
+
+Note that you don't need to modify intervals in-place. You can make a new array and return it.
+
+ 
+
+Example 1:
+
+Input: intervals = [[1,3],[6,9]], newInterval = [2,5]
+Output: [[1,5],[6,9]]
+Example 2:
+
+Input: intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]
+Output: [[1,2],[3,10],[12,16]]
+Explanation: Because the new interval [4,8] overlaps with [3,5],[6,7],[8,10].
+ 
+
+Constraints:
+
+0 <= intervals.length <= 104
+intervals[i].length == 2
+0 <= starti <= endi <= 105
+intervals is sorted by starti in ascending order.
+newInterval.length == 2
+0 <= start <= end <= 105
+
+Solution:
+class Solution {
+    public int[][] insert(int[][] intervals, int[] newInterval) {
+
+        int len = intervals.length;
+        List<int[]> lst = new ArrayList<>();
+        // int[][] ret = new int[len][len];
+        int i = 0;
+        while(i<len && intervals[i][1] < newInterval[0]){
+
+            lst.add(intervals[i]);
+            i++;
+        }
+
+
+        while(i<len && intervals[i][0] <= newInterval[1]){
+            newInterval[0] = Math.min(intervals[i][0],newInterval[0]);       
+            newInterval[1] = Math.max(intervals[i][1],newInterval[1]);
+            i++;   
+        }
+        lst.add(newInterval);
+        
+        while(i<len){
+            lst.add(intervals[i]);
+            i++;
+        }
+        return lst.toArray(new int[lst.size()][]);
+    }
+}
+
+[56. Merge Intervals](https://leetcode.com/problems/merge-intervals/)
+
+Medium
+
+Companies:
+ Facebook ✯   Amazon ✯   Google ✯   Bloomberg ✯   Salesforce ✯   Apple   Microsoft   Uber   Adobe   IBM   LinkedIn   Snapchat   Walmart Global Tech   VMware   Oracle   Yandex   Shopee   Twitter   Cisco   Intuit   Nvidia   Morgan Stanley   ByteDance   tiktok   GEICO  
+Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.
+
+Example 1:
+
+Input: intervals = [[1,3],[2,6],[8,10],[15,18]]
+Output: [[1,6],[8,10],[15,18]]
+Explanation: Since intervals [1,3] and [2,6] overlap, merge them into [1,6].
+Example 2:
+
+Input: intervals = [[1,4],[4,5]]
+Output: [[1,5]]
+Explanation: Intervals [1,4] and [4,5] are considered overlapping.
+ 
+
+Constraints:
+
+1 <= intervals.length <= 104
+intervals[i].length == 2
+0 <= starti <= endi <= 104
+
+Solution:
+class Solution {
+    public int[][] merge(int[][] intervals) {
+        int len = intervals.length;
+        List<int[]> ret = new ArrayList<>();
+
+
+        if(len == 0) return ret.toArray(new int[0][]);
+
+        Arrays.sort(intervals,(a,b)->{
+            return a[0] - b[0];
+        });
+
+        int start = intervals[0][0];
+        int end = intervals[0][1];
+
+        for(int[] it : intervals){
+            if(it[0] <= end){
+                end = Math.max(end,it[1]);
+            }
+            else{
+                ret.add(new int[]{start,end});
+                start = it[0];
+                end = it[1];
+            }
+        }
+
+        ret.add(new int[]{start,end});
+        return ret.toArray(new int[ret.size()][]);
+    }
+}
+
+[435. Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
+
+Medium
+
+Companies:
+ Facebook ✯   Expedia Group ✯   Oracle ✯   Samsung ✯   NCR Corporation ✯   Amazon   Google   Microsoft  
+Given an array of intervals intervals where intervals[i] = [starti, endi], return the minimum number of intervals you need to remove to make the rest of the intervals non-overlapping.
+
+Note that intervals which only touch at a point are non-overlapping. For example, [1, 2] and [2, 3] are non-overlapping.
+
+ 
+
+Example 1:
+
+Input: intervals = [[1,2],[2,3],[3,4],[1,3]]
+Output: 1
+Explanation: [1,3] can be removed and the rest of the intervals are non-overlapping.
+Example 2:
+
+Input: intervals = [[1,2],[1,2],[1,2]]
+Output: 2
+Explanation: You need to remove two [1,2] to make the rest of the intervals non-overlapping.
+Example 3:
+
+Input: intervals = [[1,2],[2,3]]
+Output: 0
+Explanation: You don't need to remove any of the intervals since they're already non-overlapping.
+ 
+
+Constraints:
+
+1 <= intervals.length <= 105
+intervals[i].length == 2
+-5 * 104 <= starti < endi <= 5 * 104
+
+Solution:
+class  Data {
+        int start,end;
+        public Data(int start,int end){
+            this.start =start;
+            this.end = end;
+        }
+    }
+class Solution {
+    
+    
+    public int eraseOverlapIntervals(int[][] intervals) {
+        int len = intervals.length;
+        int cLen = intervals[0].length;
+        List<Data> lst = new ArrayList<>();
+
+        for(int i = 0;i<len;i++){
+            
+                int start = intervals[i][0];
+                int end = intervals[i][1];
+                lst.add(new Data(start,end));
+
+            
+        }
+        Collections.sort(lst,(a,b) -> a.end-b.end);
+       
+        int free = lst.get(0).end,count = 1;
+        for(int i = 1;i<len;i++){
+            if(lst.get(i).start >= free){
+                count = count+1;
+                free = lst.get(i).end;
+            }
+        }
+        return len-count;
+    }
+}
